@@ -37,7 +37,6 @@ public class DriveIOSim implements DriveIO {
     sim.setPose(FieldConstants.ROBOT_START_POSE);
   }
 
-  
   private static double comAtrito(double volts) {
     return Math.signum(volts) * Math.max(Math.abs(volts) - DriveConstants.KS, 0.0);
   }

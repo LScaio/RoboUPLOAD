@@ -15,8 +15,8 @@ public class AndarReto extends Command {
 
   private final TrapezoidProfile perfil = new TrapezoidProfile(new TrapezoidProfile.Constraints(1, 1));
   private final SimpleMotorFeedforward feedforward = new SimpleMotorFeedforward(DriveConstants.KS, DriveConstants.KV);
-  private final PIDController pidDistance = new PIDController(8, 0, 0);
-  private final PIDController pidHeading = new PIDController(0.1, 0,0);
+  private final PIDController pidDistance = new PIDController(8, 0, 0.2);
+  private final PIDController pidHeading = new PIDController(0.2, 0,0.1);
 
   private TrapezoidProfile.State posicaoAtual;
   private TrapezoidProfile.State objetivo;
@@ -24,6 +24,8 @@ public class AndarReto extends Command {
   public AndarReto(Drive tracao, double metros) {
     this.tracao = tracao;
     this.metros = metros;
+    pidDistance.setTolerance(0.5);
+    pidHeading.setTolerance(0.5);
     addRequirements(tracao);
   }
 
@@ -50,8 +52,8 @@ public class AndarReto extends Command {
   @Override
   public boolean isFinished() {
     double distancia = tracao.mediaAtual() - inicio;
-    boolean acabo = posicaoAtual.position == objetivo.position && posicaoAtual.velocity == 0;
-    return acabo && Math.abs(metros - distancia) < 0.02;
+    boolean acabo = (posicaoAtual.position - objetivo.position) < 0.1 && posicaoAtual.velocity < 0.1;
+    return acabo && Math.abs(metros - distancia) < 0.1;
   }
  
   @Override

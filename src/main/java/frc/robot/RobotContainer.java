@@ -43,8 +43,12 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     return Commands.sequence(
         Commands.runOnce(() -> tracao.resetarPose(FieldConstants.ROBOT_START_POSE)),
-        new GirarAte(tracao, 90).withTimeout(5),
-        new AndarReto(tracao, 1)
+        new GirarAte(tracao, -45),
+        new AndarReto(tracao, 1.8),
+        new GirarAte(tracao, 45),
+        new AndarReto(tracao, 2.8),
+        new GirarAte(tracao, -90),
+        new AndarReto(tracao, 4)
     );
 }
 }

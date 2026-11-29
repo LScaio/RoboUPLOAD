@@ -9,14 +9,14 @@ public class GirarAte extends Command {
  
   private final Drive tracao;
   private final double graus;
-  private final PIDController pid = new PIDController(0.15, 0, 0.02);
+  private final PIDController pid = new PIDController(0.25, 0, 0.02);
   private static final double KS_GIRO = 0.82;
   private double alvo;
 
   public GirarAte(Drive tracao, double graus) {
     this.tracao = tracao;
     this.graus = graus;
-    pid.setTolerance(2);
+    pid.setTolerance(05);
     addRequirements(tracao);
   }
 
