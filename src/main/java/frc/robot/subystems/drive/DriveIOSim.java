@@ -11,17 +11,17 @@ import edu.wpi.first.wpilibj.simulation.DifferentialDrivetrainSim;
 import frc.robot.simulation.ArenaFisica;
 import frc.robot.simulation.FieldConstants;
 
-/** Tracao simulada: mesmo contrato (DriveIO) do SPARK MAX, so que com fisica. */
+
 public class DriveIOSim implements DriveIO {
 
   private final DifferentialDrivetrainSim sim = new DifferentialDrivetrainSim(
-      DCMotor.getCIM(2),                       // 2 CIMs de cada lado
+      DCMotor.getCIM(2),                       
       DriveConstants.REDUCTION,
       DriveConstants.MOI_KG_M2,
       DriveConstants.MASS_ROBOt_KG,
       DriveConstants.WHEEL_RADIUS_METERS,
       DriveConstants.TRACK_WIDTH_METERS,
-      null);                                   // sem ruido nos sensores
+      null);                                   
 
   private final ArenaFisica arena = new ArenaFisica();
 

@@ -15,11 +15,17 @@ import frc.robot.subystems.drive.DriveIOSparkMax;
 import frc.robot.subystems.drive.GyroIOPigeon2;
 import frc.robot.subystems.drive.DriveIOSim;
 import frc.robot.subystems.drive.GyroIOSim;
+import frc.robot.subystems.elevator.Elevator;
+import frc.robot.subystems.elevator.ElevatorIOSparkMax;
+import frc.robot.subystems.elevator.ElevatorIOSim;
+import frc.robot.subystems.elevator.Elevator.ScoringMode;
 import frc.robot.simulation.FieldConstants;
 
 public class RobotContainer {
   
   Drive tracao;
+  Elevator elevator;
+
   CommandXboxController controle = new CommandXboxController(0);
 
   public RobotContainer() {
@@ -30,7 +36,16 @@ public class RobotContainer {
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
     }
     configureBindings();
-  }
+//-------------------------------------------------------------------------------
+        if (RobotBase.isReal()) {
+      tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
+      elevator = new Elevator(new ElevatorIOSparkMax());
+    } else {
+      DriveIOSim driveSim = new DriveIOSim();
+      tracao = new Drive(driveSim, new GyroIOSim(driveSim));
+      elevator = new Elevator(new ElevatorIOSim());
+    }
+      }
 
   private void configureBindings() {
     tracao.setDefaultCommand(tracao.run(() -> {
@@ -40,6 +55,14 @@ public class RobotContainer {
         }));
     controle.a().toggleOnTrue(tracao.commandTurbo());
     controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
+//-------------------------------------------------------------------------------
+        controle.povLeft().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
+        controle.povRight().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
+
+        controle.y().onTrue(elevator.goToScorePositionCommand());
+        controle.x().onTrue(elevator.goToUnloadPositionCommand());
+        controle.b().onTrue(elevator.stowCommand());
+
   }
 
   public Command getAutonomousCommand() {
