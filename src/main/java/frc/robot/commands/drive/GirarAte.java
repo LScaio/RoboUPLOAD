@@ -16,7 +16,7 @@ public class GirarAte extends Command {
   public GirarAte(Drive tracao, double graus) {
     this.tracao = tracao;
     this.graus = graus;
-    pid.setTolerance(05);
+    pid.setTolerance(1);
     addRequirements(tracao);
   }
 

@@ -1,4 +1,9 @@
 {
+  "Keyboard 0 Settings": {
+    "window": {
+      "visible": true
+    }
+  },
   "keyboardJoysticks": [
     {
       "axisConfig": [
@@ -29,7 +34,7 @@
         {
           "key0": 55,
           "key135": 323,
-          "key180": 322,
+          "key180": 75,
           "key225": 321,
           "key270": 324,
           "key315": 327,
@@ -46,8 +51,7 @@
           "incKey": 76
         },
         {
-          "decKey": 73,
-          "incKey": 75
+          "decKey": 73
         }
       ],
       "axisCount": 2,
@@ -91,8 +95,7 @@
   ],
   "robotJoysticks": [
     {
-      "guid": "030000006f0e00008c01000000000000",
-      "useGamepad": true
+      "guid": "Keyboard0"
     }
   ]
 }

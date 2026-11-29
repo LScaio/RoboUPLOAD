@@ -1,24 +1,30 @@
 package frc.robot;
 
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
+
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.RobotBase;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.commands.drive.AndarReto;
 import frc.robot.commands.drive.CaracterizarFF;
 import frc.robot.commands.drive.GirarAte;
+import frc.robot.commands.drive.MedirTrackwidth;
 import frc.robot.subystems.drive.Drive;
 import frc.robot.subystems.drive.DriveIOSparkMax;
 import frc.robot.subystems.drive.GyroIOPigeon2;
 import frc.robot.subystems.drive.DriveIOSim;
 import frc.robot.subystems.drive.GyroIOSim;
-import frc.robot.simulation.FieldConstants;
 
 public class RobotContainer {
   
   Drive tracao;
   CommandXboxController controle = new CommandXboxController(0);
+
+  private final SendableChooser<Command> autos;
 
   public RobotContainer() {
     if (RobotBase.isReal()) {
@@ -27,6 +33,12 @@ public class RobotContainer {
       DriveIOSim driveSim = new DriveIOSim();
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
     }
+    NamedCommands.registerCommand("Girar90", new GirarAte(tracao, 90));
+    NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
+
+    autos = AutoBuilder.buildAutoChooser();
+    SmartDashboard.putData("autos", autos);
+
     configureBindings();
   }
 
@@ -37,18 +49,13 @@ public class RobotContainer {
           tracao.arcade(speed, rotacao);
         }));
     controle.a().toggleOnTrue(tracao.commandTurbo());
+    
+    
     controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
+    controle.povDown().whileTrue(MedirTrackwidth.medir(tracao));
   }
 
   public Command getAutonomousCommand() {
-    return Commands.sequence(
-        Commands.runOnce(() -> tracao.resetarPose(FieldConstants.ROBOT_START_POSE)),
-        new GirarAte(tracao, -45),
-        new AndarReto(tracao, 1.8),
-        new GirarAte(tracao, 45),
-        new AndarReto(tracao, 2.8),
-        new GirarAte(tracao, -90),
-        new AndarReto(tracao, 4)
-    );
-}
+    return autos.getSelected();
+  }
 }

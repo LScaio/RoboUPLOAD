@@ -72,8 +72,14 @@ public class DriveIOSim implements DriveIO {
     this.voltsRight = MathUtil.clamp(voltsRight, -12.0, 12.0);
   }
 
-  
   public Rotation2d getAnguloReal() {
     return sim.getHeading();
+  }
+
+  @Override
+  public void resetPoseSimulation(Pose2d pose) {
+    offsetLeft += sim.getLeftPositionMeters();
+    offsetRight += sim.getRightPositionMeters();
+    sim.setPose(pose);
   }
 }

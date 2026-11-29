@@ -24,8 +24,6 @@ public class AndarReto extends Command {
   public AndarReto(Drive tracao, double metros) {
     this.tracao = tracao;
     this.metros = metros;
-    pidDistance.setTolerance(0.5);
-    pidHeading.setTolerance(0.5);
     addRequirements(tracao);
   }
 
@@ -52,7 +50,7 @@ public class AndarReto extends Command {
   @Override
   public boolean isFinished() {
     double distancia = tracao.mediaAtual() - inicio;
-    boolean acabo = (posicaoAtual.position - objetivo.position) < 0.1 && posicaoAtual.velocity < 0.1;
+    boolean acabo = Math.abs(posicaoAtual.position - objetivo.position) < 0.02 && Math.abs(posicaoAtual.velocity) < 0.05;
     return acabo && Math.abs(metros - distancia) < 0.1;
   }
  

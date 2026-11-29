@@ -7,7 +7,6 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
-import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 
 public class DriveIOSparkMax implements DriveIO{
 
@@ -16,8 +15,6 @@ public class DriveIOSparkMax implements DriveIO{
     
     private final SparkMax Leftfront = new SparkMax(DriveConstants.ID_LEFT_FRONT, MotorType.kBrushed);
     public final SparkMax Leftback = new SparkMax(DriveConstants.ID_LEFT_BACK, MotorType.kBrushed);
-
-    public final DifferentialDrive drive = new DifferentialDrive(Leftfront, Rightfront);
 
     RelativeEncoder encoderRightFront = Rightfront.getEncoder();
     RelativeEncoder encoderLeftFront = Leftfront.getEncoder();
@@ -45,6 +42,9 @@ public class DriveIOSparkMax implements DriveIO{
         LeftConfig.encoder.countsPerRevolution(8192).velocityConversionFactor(DriveConstants.CONVERSAO_METROS_POR_SEG).positionConversionFactor(DriveConstants.CONVERSAO_METROS);
         RightConfig.encoder.countsPerRevolution(8192).velocityConversionFactor(DriveConstants.CONVERSAO_METROS_POR_SEG).positionConversionFactor(DriveConstants.CONVERSAO_METROS);
 
+        LeftConfig.smartCurrentLimit(60);
+        RightConfig.smartCurrentLimit(60);
+
         Rightfront.configure(RightConfig,ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         Leftfront.configure(LeftConfig,ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
@@ -58,7 +58,7 @@ public class DriveIOSparkMax implements DriveIO{
         inputs.velocityRight = encoderRightFront.getVelocity();
 
         inputs.voltsLeft = Leftfront.getAppliedOutput() * Leftfront.getBusVoltage();
-        inputs.voltsRight = Leftfront.getAppliedOutput() * Leftfront.getBusVoltage();
+        inputs.voltsRight = Rightfront.getAppliedOutput() * Rightfront.getBusVoltage();
     }
 
     @Override 

@@ -1,14 +1,26 @@
 package frc.robot.subystems.drive;
 
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.config.RobotConfig;
+import com.pathplanner.lib.controllers.PPLTVController;
+import com.pathplanner.lib.util.PathPlannerLogging;
+
+import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import edu.wpi.first.math.kinematics.DifferentialDriveKinematics;
 import edu.wpi.first.math.kinematics.DifferentialDriveOdometry;
+import edu.wpi.first.math.kinematics.DifferentialDriveWheelSpeeds;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
 import frc.robot.simulation.FieldConstants;
 import frc.robot.subystems.drive.DriveIO.DriveIOInputs;
 import frc.robot.subystems.drive.GyroIO.GyroIOInputs;
@@ -20,6 +32,11 @@ public class Drive extends SubsystemBase{
 
     private final DriveIOInputs inputs = new DriveIO.DriveIOInputs();
     private final GyroIOInputs gyroinputs = new GyroIO.GyroIOInputs();
+
+    private final DifferentialDriveKinematics cinematica = new DifferentialDriveKinematics(DriveConstants.TRACK_WIDTH_METERS);
+    private final SimpleMotorFeedforward feedforward = new SimpleMotorFeedforward(DriveConstants.KS, DriveConstants.KV);
+    private final PIDController pidSpeedLeft = new PIDController(DriveConstants.SPEED_KP, 0, 0);
+    private final PIDController pidSpeedRight = new PIDController(DriveConstants.SPEED_KP, 0, 0);
 
     private final DifferentialDriveOdometry odometria;
     private final Field2d campo = new Field2d();
@@ -35,6 +52,41 @@ public class Drive extends SubsystemBase{
         
         odometria = new DifferentialDriveOdometry(getAngulo(), inputs.positionLeft, inputs.positonRight,FieldConstants.ROBOT_START_POSE);
         SmartDashboard.putData("Campo", campo);
+
+        configPathPlanner();
+    }
+
+    private void configPathPlanner() {
+        RobotConfig config;
+        try {
+            config = RobotConfig.fromGUISettings();
+        } catch (Exception e) {
+            DriverStation.reportError("PathPlanner: falhou ao ler settings.json", e.getStackTrace());
+            return;
+        }
+        AutoBuilder.configure(this::getPose, this::resetarPose, this::getSeedRobot, (Speed, ff) -> StraigtWithSpeed(Speed), new PPLTVController(0.02), config, () -> false, this);
+
+        PathPlannerLogging.setLogActivePathCallback(poses -> campo.getObject("caminho").setPoses(poses));
+        PathPlannerLogging.setLogTargetPoseCallback(alvo -> campo.getObject("alvo").setPose(alvo));
+    }
+
+    public ChassisSpeeds getSeedRobot() {
+        return cinematica.toChassisSpeeds(new DifferentialDriveWheelSpeeds(inputs.velocityLeft, inputs.velocityRight));
+    }
+
+    public void StraigtWithSpeed(ChassisSpeeds speed) {
+        DifferentialDriveWheelSpeeds rodas = cinematica.toWheelSpeeds(speed);
+
+        double voltsLeft = feedforward.calculate(rodas.leftMetersPerSecond) + pidSpeedLeft.calculate(inputs.velocityLeft, rodas.leftMetersPerSecond);
+        double voltsRight = feedforward.calculate(rodas.rightMetersPerSecond) + pidSpeedRight.calculate(inputs.velocityRight, rodas.rightMetersPerSecond);
+
+        drive.setVolts(voltsLeft, voltsRight);
+    }
+
+    public void resetPose(Pose2d pose) {
+        drive.resetPoseSimulation(pose);
+        gyro.updateInputs(gyroinputs);
+        odometria.resetPosition(getAngulo(),inputs.positionLeft,inputs.positonRight, pose);
     }
 
     @Override
@@ -102,6 +154,14 @@ public class Drive extends SubsystemBase{
 
     public double velocidadeMedia() {
         return (inputs.velocityLeft + inputs.velocityRight) / 2.0;
+    }
+
+    public double getpositionRight() {
+        return inputs.positonRight;
+    }
+
+    public double getPositionLeft() {
+        return inputs.positionLeft;
     }
 
 }

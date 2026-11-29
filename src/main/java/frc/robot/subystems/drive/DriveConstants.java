@@ -21,6 +21,8 @@ public class DriveConstants {
     public final static double I = 0;
     public final static double D = 0.05;
 
+    public final static double SPEED_KP= 1.0;
+
     //----------------------------------------------------------------------------
 
     public final static double KV = 3.39;
@@ -44,6 +46,8 @@ public class DriveConstants {
     public final static double MASS_ROBOt_KG = 36.0;
     public final static double REDUCTION = 10.71;
     public final static double WHEEL_RADIUS_METERS = 0.1524 / 2.0;
-    public final static double TRACK_WIDTH_METERS = 0.60;
+    public final static double TRACK_WIDTH_METERS = 0.60; // PROVISORIO
     public final static double MOI_KG_M2 = MASS_ROBOt_KG * (0.70 * 0.70 + 0.60 * 0.60) / 12.0;
+
+    //----------------------------------------------------------------------------
 }

@@ -1,5 +1,7 @@
 package frc.robot.subystems.drive;
 
+import edu.wpi.first.math.geometry.Pose2d;
+
 public interface DriveIO {
 
     class DriveIOInputs {
@@ -18,4 +20,6 @@ public interface DriveIO {
     default void setVolts(double voltsLeft,double voltsRight) {}
 
     default void periodic() {}
+
+    default void resetPoseSimulation(Pose2d pose) {}
 }

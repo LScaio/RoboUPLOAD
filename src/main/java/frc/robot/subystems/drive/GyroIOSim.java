@@ -11,6 +11,7 @@ public class GyroIOSim implements GyroIO {
 
   public GyroIOSim(DriveIOSim driveSim) {
     this.driveSim = driveSim;
+    anteriorGraus = driveSim.getAnguloReal().getDegrees();
   }
 
   @Override
