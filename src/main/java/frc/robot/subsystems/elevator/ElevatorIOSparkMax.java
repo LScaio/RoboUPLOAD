@@ -1,4 +1,4 @@
-package frc.robot.subystems.elevator;
+package frc.robot.subsystems.elevator;
 
 
 import com.revrobotics.RelativeEncoder;
@@ -22,7 +22,7 @@ public class ElevatorIOSparkMax implements ElevatorIO {
         SparkMaxConfig rightConfig = new SparkMaxConfig();
 
         leftConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(40);
-        rightConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(40).follow(leftMotor, true);    
+        rightConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(40).follow(leftMotor, true);//conferir se estão espelhados ou não antes de testar no robo real    
         
         leftConfig.encoder.positionConversionFactor(ElevatorConstants.METERS_PER_MOTOR_ROTATION)
         .velocityConversionFactor(ElevatorConstants.METERS_PER_MOTOR_ROTATION / 60.0);

@@ -7,19 +7,19 @@ import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.commands.drive.AndarReto;
-import frc.robot.commands.drive.CaracterizarFF;
-import frc.robot.commands.drive.GirarAte;
-import frc.robot.subystems.drive.Drive;
-import frc.robot.subystems.drive.DriveIOSparkMax;
-import frc.robot.subystems.drive.GyroIOPigeon2;
-import frc.robot.subystems.drive.DriveIOSim;
-import frc.robot.subystems.drive.GyroIOSim;
-import frc.robot.subystems.elevator.Elevator;
-import frc.robot.subystems.elevator.ElevatorIOSparkMax;
-import frc.robot.subystems.elevator.ElevatorIOSim;
-import frc.robot.subystems.elevator.Elevator.ScoringMode;
-import frc.robot.simulation.FieldConstants;
+import frc.robot.subsystems.drive.AndarReto;
+import frc.robot.subsystems.drive.CaracterizarFF;
+import frc.robot.subsystems.drive.GirarAte;
+import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.drive.DriveIOSparkMax;
+import frc.robot.subsystems.drive.GyroIOPigeon2;
+import frc.robot.subsystems.drive.DriveIOSim;
+import frc.robot.subsystems.drive.GyroIOSim;
+import frc.robot.subsystems.elevator.Elevator;
+import frc.robot.subsystems.elevator.ElevatorIOSparkMax;
+import frc.robot.subsystems.elevator.ElevatorIOSim;
+import frc.robot.subsystems.elevator.Elevator.ScoringMode;
+import frc.robot.FieldConstants;
 
 public class RobotContainer {
   
@@ -31,20 +31,14 @@ public class RobotContainer {
   public RobotContainer() {
     if (RobotBase.isReal()) {
       tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
-    }  else {
-      DriveIOSim driveSim = new DriveIOSim();
-      tracao = new Drive(driveSim, new GyroIOSim(driveSim));
-    }
-    configureBindings();
-//-------------------------------------------------------------------------------
-        if (RobotBase.isReal()) {
-      tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
       elevator = new Elevator(new ElevatorIOSparkMax());
-    } else {
+    }  else {
       DriveIOSim driveSim = new DriveIOSim();
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
       elevator = new Elevator(new ElevatorIOSim());
     }
+      configureBindings();
+
       }
 
   private void configureBindings() {
@@ -58,11 +52,10 @@ public class RobotContainer {
 //-------------------------------------------------------------------------------
         controle.povLeft().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
         controle.povRight().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
-
         controle.y().onTrue(elevator.goToScorePositionCommand());
         controle.x().onTrue(elevator.goToUnloadPositionCommand());
         controle.b().onTrue(elevator.stowCommand());
-
+//-------------------------------------------------------------------------------
   }
 
   public Command getAutonomousCommand() {

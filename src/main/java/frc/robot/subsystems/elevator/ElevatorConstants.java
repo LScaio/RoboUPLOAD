@@ -1,4 +1,5 @@
-package frc.robot.subystems.elevator;
+package frc.robot.subsystems.elevator;
+import frc.robot.FieldConstants;
 
 public class ElevatorConstants {
 
@@ -15,20 +16,21 @@ public class ElevatorConstants {
 //-------------------------------------------------------------------------------
     public static final double ELEVATOR_MASS_KG = 22.0;
 //-------------------------------------------------------------------------------
-    public static final double MIN_HEIGHT_METERS = 0.0;
+    public static final double MIN_HEIGHT_METERS = 0.157;
     public static final double MAX_HEIGHT_METERS = 1.12;
 //-------------------------------------------------------------------------------
-    public static final double TOLERANCE_METERS = 0.04;
+    public static final double CLEARANCE_METERS = 0.04;
+    public static final double TOLERANCE_METERS = 0.015;
 //-------------------------------------------------------------------------------
-    public static final double POSITION_OFFSET_METERS = 0.0;
+    public static final double POSITION_OFFSET_METERS = 0.157;
 //-------------------------------------------------------------------------------
-    public static final double HEIGHT_BLOCKS_METERS = 0.33;
-    public static final double HEIGHT_TABLE_METERS = 0.75;
-    public static final double HEIGHT_DOCK_METERS = 0.30;
+    public static final double HEIGHT_BLOCKS_METERS = FieldConstants.MAX_BLOCK_STACK_METERS;
+    public static final double HEIGHT_TABLE_METERS = FieldConstants.HEIGHT_TABLE_METERS;
+    public static final double HEIGHT_DOCK_METERS = FieldConstants.HEIGHT_DOCK_METERS;
 //-------------------------------------------------------------------------------
-    public static final double DOCK_SCORE_POSITION_METERS = HEIGHT_DOCK_METERS + TOLERANCE_METERS;
+    public static final double DOCK_SCORE_POSITION_METERS = HEIGHT_DOCK_METERS + CLEARANCE_METERS;
     public static final double DOCK_UNLOAD_POSITION_METERS = DOCK_SCORE_POSITION_METERS + HEIGHT_BLOCKS_METERS;
-    public static final double TABLE_SCORE_POSITION_METERS = HEIGHT_TABLE_METERS + TOLERANCE_METERS;
+    public static final double TABLE_SCORE_POSITION_METERS = HEIGHT_TABLE_METERS + CLEARANCE_METERS;
     public static final double TABLE_UNLOAD_POSITION_METERS = TABLE_SCORE_POSITION_METERS + HEIGHT_BLOCKS_METERS;
 //-------------------------------------------------------------------------------
     public static final double P = 10.0;

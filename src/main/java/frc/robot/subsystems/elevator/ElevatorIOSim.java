@@ -1,7 +1,8 @@
-package frc.robot.subystems.elevator;
+package frc.robot.subsystems.elevator;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.system.plant.DCMotor;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.simulation.ElevatorSim;
 
 public class ElevatorIOSim implements ElevatorIO {
@@ -32,6 +33,7 @@ public class ElevatorIOSim implements ElevatorIO {
     @Override
     public void setVoltage(double volts){
         appliedVolts = MathUtil.clamp(volts, -12.0, 12.0);
+        appliedVolts = DriverStation.isDisabled() ? 0.0 : MathUtil.clamp(volts, -12.0, 12.0);
         sim.setInputVoltage(appliedVolts);
     }
 

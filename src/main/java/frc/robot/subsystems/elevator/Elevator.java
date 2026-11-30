@@ -1,23 +1,24 @@
-package frc.robot.subystems.elevator;
+package frc.robot.subsystems.elevator;
 
 
 import java.util.Set;
 
-import javax.print.attribute.standard.RequestingUserName;
-
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ElevatorFeedforward;
 import edu.wpi.first.math.controller.ProfiledPIDController;
+import edu.wpi.first.math.geometry.Pose3d;
+import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.subystems.elevator.Elevator.ScoringMode;
-import frc.robot.subystems.elevator.ElevatorIO.ElevatorIOInputs;
+
+import org.littletonrobotics.junction.Logger;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
+import edu.wpi.first.wpilibj.DriverStation;
 
 public class Elevator extends SubsystemBase{
     private final ElevatorIO io;
-    private final ElevatorIOInputs inputs = new ElevatorIOInputs();
+    private final ElevatorIOInputsAutoLogged inputs = new ElevatorIOInputsAutoLogged();
     private double goalHeightMeters = ElevatorConstants.POSITION_OFFSET_METERS;
     private final ProfiledPIDController pid = new ProfiledPIDController(ElevatorConstants.P, ElevatorConstants.I, ElevatorConstants.D, 
     new TrapezoidProfile.Constraints(ElevatorConstants.MAX_VELOCITY_METERS_PER_SEC, ElevatorConstants.MAX_ACCELERATION_METERS_PER_SEC_SQ));
@@ -37,10 +38,36 @@ public class Elevator extends SubsystemBase{
 
     @Override
     public void periodic(){
+            
         io.updateInputs(inputs);
+        
+        Logger.processInputs("Elevator", inputs);
+
+        
+        if (DriverStation.isDisabled()) {
+        goalHeightMeters = inputs.positionMeters;  
+        pid.reset(inputs.positionMeters);
+    }
         double pidOutput = pid.calculate(inputs.positionMeters, goalHeightMeters);
         double ffOutput = ff.calculate(pid.getSetpoint().velocity);
         io.setVoltage(pidOutput + ffOutput);
+
+        
+        Logger.recordOutput("Elevator/GoalMeters", goalHeightMeters);
+        Logger.recordOutput("Elevator/SetpointPositionMeters", pid.getSetpoint().position);
+        Logger.recordOutput("Elevator/SetpointVelocityMetersPerSec", pid.getSetpoint().velocity);
+        Logger.recordOutput("Elevator/AtGoal", atGoal());
+        Logger.recordOutput("Elevator/PidOutputVolts", pidOutput);
+        Logger.recordOutput("Elevator/FeedforwardVolts", ffOutput);
+        Logger.recordOutput("Elevator/ScoringMode", currentMode.toString());
+
+        
+        double h = inputs.positionMeters - ElevatorConstants.POSITION_OFFSET_METERS;
+        Logger.recordOutput("Robo/Componentes", new Pose3d[] {
+            new Pose3d(0, 0, h / ElevatorConstants.STAGE_MULTIPLIER, new Rotation3d()), 
+            new Pose3d(0, 0, h, new Rotation3d()),                                      
+            new Pose3d(0, 0, h, new Rotation3d())   
+        });
     }
 
     public void setScoringMode(ScoringMode mode){

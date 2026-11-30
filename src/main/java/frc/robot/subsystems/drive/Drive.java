@@ -1,4 +1,4 @@
-package frc.robot.subystems.drive;
+package frc.robot.subsystems.drive;
 
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -11,9 +11,9 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.simulation.FieldConstants;
-import frc.robot.subystems.drive.DriveIO.DriveIOInputs;
-import frc.robot.subystems.drive.GyroIO.GyroIOInputs;
+import frc.robot.FieldConstants;
+import frc.robot.subsystems.drive.DriveIO.DriveIOInputs;
+import frc.robot.subsystems.drive.GyroIO.GyroIOInputs;
 
 public class Drive extends SubsystemBase{
 
