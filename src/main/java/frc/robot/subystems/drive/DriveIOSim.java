@@ -32,6 +32,7 @@ public class DriveIOSim implements DriveIO {
   private double voltsRight = 0.0;
   private double offsetLeft = 0.0;
   private double offsetRight = 0.0;
+  private double turnDegress = 0.0;
 
   public DriveIOSim() {
     sim.setPose(FieldConstants.ROBOT_START_POSE);
@@ -43,9 +44,10 @@ public class DriveIOSim implements DriveIO {
 
   @Override
   public void updateInputs(DriveIOInputs inputs) {
+    Rotation2d anguloAntes = sim.getHeading();
     sim.setInputs(comAtrito(voltsLeft), comAtrito(voltsRight));
     sim.update(0.02);
-
+    turnDegress += sim.getHeading().minus(anguloAntes).getDegrees();
     
     Pose2d desejada = sim.getPose();
     Pose2d permitida = arena.corrigir(desejada);
@@ -81,5 +83,13 @@ public class DriveIOSim implements DriveIO {
     offsetLeft += sim.getLeftPositionMeters();
     offsetRight += sim.getRightPositionMeters();
     sim.setPose(pose);
+  }
+
+  public double getTurnDegress() {
+    return turnDegress;
+  }
+
+  public double getSpeedTurnDegressPorSeg() {
+    return Math.toDegrees((sim.getRightVelocityMetersPerSecond() - sim.getLeftVelocityMetersPerSecond()) / DriveConstants.TRACK_WIDTH_METERS);
   }
 }

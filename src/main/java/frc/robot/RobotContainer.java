@@ -2,6 +2,7 @@ package frc.robot;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
+import com.pathplanner.lib.commands.PathPlannerAuto;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.wpilibj.RobotBase;
@@ -11,7 +12,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import frc.robot.commands.drive.CaracterizarFF;
-import frc.robot.commands.drive.GirarAte;
+import frc.robot.commands.drive.GirarPara;
 import frc.robot.commands.drive.MedirTrackwidth;
 import frc.robot.subystems.drive.Drive;
 import frc.robot.subystems.drive.DriveIOSparkMax;
@@ -33,10 +34,13 @@ public class RobotContainer {
       DriveIOSim driveSim = new DriveIOSim();
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
     }
-    NamedCommands.registerCommand("Girar90", new GirarAte(tracao, 90));
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
+    NamedCommands.registerCommand("GirarPara90", new GirarPara(tracao, 90).withTimeout(1.5));
+    NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(1.5));
+    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180));
+    NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(1.5));
 
-    autos = AutoBuilder.buildAutoChooser();
+    autos = AutoBuilder.buildAutoChooser("Teste");
     SmartDashboard.putData("autos", autos);
 
     configureBindings();
@@ -53,6 +57,16 @@ public class RobotContainer {
     
     controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
     controle.povDown().whileTrue(MedirTrackwidth.medir(tracao));
+  }
+
+  private Command lastAuto = null;
+
+  public void positionAtTheBeginningOfTheAuto() {
+    Command auto = autos.getSelected();
+    if (auto != lastAuto && auto instanceof PathPlannerAuto autoPP) {
+      tracao.resetPose(autoPP.getStartingPose());
+    }
+    lastAuto = auto;
   }
 
   public Command getAutonomousCommand() {

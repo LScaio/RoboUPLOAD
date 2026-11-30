@@ -16,7 +16,7 @@ public final class FieldConstants {
   public static final double FIELD_LENGTH_METERS = 7.0;
   public static final double FIELD_WIDTH_METERS = 7.0;
 
-  public static final Pose2d ROBOT_START_POSE = new Pose2d(6.5, 6.5, Rotation2d.fromDegrees(0));
+  public static final Pose2d ROBOT_START_POSE = new Pose2d(6.480, 6.472, Rotation2d.fromDegrees(0));
 
   // Pontos de interesse do jogo entram aqui, sempre em metros e radianos.
 }

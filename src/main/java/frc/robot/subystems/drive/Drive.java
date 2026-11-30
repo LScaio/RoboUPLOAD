@@ -64,7 +64,7 @@ public class Drive extends SubsystemBase{
             DriverStation.reportError("PathPlanner: falhou ao ler settings.json", e.getStackTrace());
             return;
         }
-        AutoBuilder.configure(this::getPose, this::resetarPose, this::getSeedRobot, (Speed, ff) -> StraigtWithSpeed(Speed), new PPLTVController(0.02), config, () -> false, this);
+        AutoBuilder.configure(this::getPose, this::resetPose, this::getSeedRobot, (Speed, ff) -> StraigtWithSpeed(Speed), new PPLTVController(0.02), config, () -> false, this);
 
         PathPlannerLogging.setLogActivePathCallback(poses -> campo.getObject("caminho").setPoses(poses));
         PathPlannerLogging.setLogTargetPoseCallback(alvo -> campo.getObject("alvo").setPose(alvo));
@@ -103,6 +103,7 @@ public class Drive extends SubsystemBase{
         SmartDashboard.putNumber("Graus/seg", getVelocityGyro());
         SmartDashboard.putNumber("Pose X",getPose().getX());
         SmartDashboard.putNumber("Pose Y", getPose().getY());
+        SmartDashboard.putNumber("Angulo pose", getPose().getRotation().getDegrees());
     }
     
     public void setTurbo(boolean ligado) {
@@ -146,10 +147,6 @@ public class Drive extends SubsystemBase{
 
     public Pose2d getPose() {
         return odometria.getPoseMeters();
-    }
-
-    public void resetarPose(Pose2d pose) {
-        odometria.resetPosition(getAngulo(),inputs.positionLeft, inputs.positonRight,pose);
     }
 
     public double velocidadeMedia() {
