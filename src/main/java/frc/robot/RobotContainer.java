@@ -37,7 +37,7 @@ public class RobotContainer {
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
     NamedCommands.registerCommand("GirarPara90", new GirarPara(tracao, 90).withTimeout(1.5));
     NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(1.5));
-    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180));
+    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(1.5));
     NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(1.5));
 
     autos = AutoBuilder.buildAutoChooser("Teste");

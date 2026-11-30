@@ -45,7 +45,7 @@ public class GirarPara extends Command {
 
   @Override
   public boolean isFinished() {
-    return pid.atSetpoint() && Math.abs(tracao.getVelocityGyro()) > 3; 
+    return pid.atSetpoint() && Math.abs(tracao.getVelocityGyro()) < 5; 
   }
 }
 

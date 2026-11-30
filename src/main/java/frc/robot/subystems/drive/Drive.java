@@ -5,14 +5,18 @@ import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPLTVController;
 import com.pathplanner.lib.util.PathPlannerLogging;
 
+import edu.wpi.first.math.Matrix;
+import edu.wpi.first.math.VecBuilder;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
+import edu.wpi.first.math.estimator.DifferentialDrivePoseEstimator;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.DifferentialDriveKinematics;
-import edu.wpi.first.math.kinematics.DifferentialDriveOdometry;
 import edu.wpi.first.math.kinematics.DifferentialDriveWheelSpeeds;
+import edu.wpi.first.math.numbers.N1;
+import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
@@ -38,7 +42,7 @@ public class Drive extends SubsystemBase{
     private final PIDController pidSpeedLeft = new PIDController(DriveConstants.SPEED_KP, 0, 0);
     private final PIDController pidSpeedRight = new PIDController(DriveConstants.SPEED_KP, 0, 0);
 
-    private final DifferentialDriveOdometry odometria;
+    private final DifferentialDrivePoseEstimator odometria;
     private final Field2d campo = new Field2d();
 
     private double potenciaMaxima = DriveConstants.VELOCIDADE_NORMAL;
@@ -50,7 +54,7 @@ public class Drive extends SubsystemBase{
         drive.updateInputs(inputs);
         gyro.updateInputs(gyroinputs);
         
-        odometria = new DifferentialDriveOdometry(getAngulo(), inputs.positionLeft, inputs.positonRight,FieldConstants.ROBOT_START_POSE);
+        odometria = new DifferentialDrivePoseEstimator(cinematica, getAngulo(), inputs.positionLeft,inputs.positonRight,FieldConstants.ROBOT_START_POSE,VecBuilder.fill(0.02,0.02,0.01),VecBuilder.fill(0.5,0.5,99999));
         SmartDashboard.putData("Campo", campo);
 
         configPathPlanner();
@@ -145,10 +149,6 @@ public class Drive extends SubsystemBase{
         gyro.zerar();
     }
 
-    public Pose2d getPose() {
-        return odometria.getPoseMeters();
-    }
-
     public double velocidadeMedia() {
         return (inputs.velocityLeft + inputs.velocityRight) / 2.0;
     }
@@ -159,6 +159,14 @@ public class Drive extends SubsystemBase{
 
     public double getPositionLeft() {
         return inputs.positionLeft;
+    }
+
+    public Pose2d getPose() {
+        return odometria.getEstimatedPosition();
+    }
+
+    public void addVisionMeasurement(Pose2d poseVision, double horarioSeg, Matrix<N3, N1> confianca) {
+        odometria.addVisionMeasurement(poseVision, horarioSeg,confianca);
     }
 
 }
