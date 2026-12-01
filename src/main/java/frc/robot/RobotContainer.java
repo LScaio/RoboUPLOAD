@@ -11,24 +11,35 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-import frc.robot.commands.drive.Alinhar;
-import frc.robot.commands.drive.CaracterizarFF;
-import frc.robot.commands.drive.GirarPara;
-import frc.robot.commands.drive.MedirTrackwidth;
-import frc.robot.subystems.drive.Drive;
-import frc.robot.subystems.drive.DriveIOSparkMax;
-import frc.robot.subystems.drive.GyroIOPigeon2;
-import frc.robot.subystems.drive.DriveIOSim;
-import frc.robot.subystems.drive.GyroIOSim;
-import frc.robot.subystems.vision.Vision;
-import frc.robot.subystems.vision.VisionConstats;
-import frc.robot.subystems.vision.VisionIO;
-import frc.robot.subystems.vision.VisionIOLimelight;
+
+import frc.robot.commands.Alinhar;
+import frc.robot.commands.CaracterizarFF;
+import frc.robot.commands.GirarPara;
+import frc.robot.commands.MedirTrackwidth;
+import frc.robot.subsystems.drive.Drive;
+import frc.robot.subsystems.drive.DriveIOSparkMax;
+import frc.robot.subsystems.drive.GyroIOPigeon2;
+import frc.robot.subsystems.drive.DriveIOSim;
+import frc.robot.subsystems.drive.GyroIOSim;
+import frc.robot.subsystems.vision.Vision;
+import frc.robot.subsystems.vision.VisionConstats;
+import frc.robot.subsystems.vision.VisionIO;
+import frc.robot.subsystems.vision.VisionIOLimelight;
+import frc.robot.subsystems.elevator.Elevator;
+import frc.robot.subsystems.elevator.ElevatorIOSparkMax;
+import frc.robot.subsystems.elevator.ElevatorIOSim;
+import frc.robot.subsystems.elevator.Elevator.ScoringMode;
+import frc.robot.simulation.ArenaSimulada;
+import frc.robot.subsystems.elevator.ElevatorConstants;
 
 public class RobotContainer {
   
   Drive tracao;
   Vision vision;  
+  Elevator elevator;
+
+  private ArenaSimulada arenaSimulada = null;
+
   CommandXboxController controle = new CommandXboxController(0);
 
   private final SendableChooser<Command> autos;
@@ -36,15 +47,19 @@ public class RobotContainer {
   public RobotContainer() {
     if (RobotBase.isReal()) {
       tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
+      elevator = new Elevator(new ElevatorIOSparkMax());
       vision = new Vision(tracao::addVisionMeasurement, new VisionIOLimelight(VisionConstats.NOME_LIMELIGHT, () -> tracao.getPose().getRotation()));
     }  else {
       DriveIOSim driveSim = new DriveIOSim();
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
       vision = new Vision(tracao::addVisionMeasurement, new VisionIO() {});
+      elevator = new Elevator(new ElevatorIOSim());
+        arenaSimulada = new ArenaSimulada(
+        driveSim::getPoseReal,
+        () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
+        () -> 0.0);
     }
-
-    vision = new Vision(tracao::addVisionMeasurement, new VisionIO() {});
-
+    
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
     NamedCommands.registerCommand("GirarPara90", new GirarPara(tracao, 90).withTimeout(1.5));
     NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(1.5));
@@ -70,6 +85,19 @@ public class RobotContainer {
     
     controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
     controle.povDown().whileTrue(MedirTrackwidth.medir(tracao));
+
+    controle.povLeft().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
+    controle.povRight().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
+    controle.y().onTrue(elevator.goToScorePositionCommand());
+    controle.x().onTrue(elevator.goToUnloadPositionCommand());      
+    controle.b().onTrue(elevator.stowCommand());
+
+    if (arenaSimulada != null) {
+      controle.rightBumper()
+      .onTrue(Commands.runOnce(() -> arenaSimulada.setIntakeLigado(true)))
+      .onFalse(Commands.runOnce(() -> arenaSimulada.setIntakeLigado(false)));
+      controle.leftBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
+  }
   }
 
   private Command lastAuto = null;
@@ -82,7 +110,14 @@ public class RobotContainer {
     lastAuto = auto;
   }
 
+  public void atualizarSimulacao() {
+  if (arenaSimulada != null) {
+    arenaSimulada.atualizar();
+  }
+}
+
   public Command getAutonomousCommand() {
     return autos.getSelected();
   }
 }
+

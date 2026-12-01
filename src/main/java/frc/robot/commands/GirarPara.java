@@ -1,9 +1,9 @@
-package frc.robot.commands.drive;
+package frc.robot.commands;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.subystems.drive.Drive;
+import frc.robot.subsystems.drive.Drive;
 
 public class GirarPara extends Command {
   

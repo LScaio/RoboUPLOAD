@@ -1,10 +1,10 @@
-package frc.robot.commands.drive;
+package frc.robot.commands;
 
 import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.subystems.drive.Drive;
+import frc.robot.subsystems.drive.Drive;
 
 import java.util.ArrayList;
 import java.util.List;

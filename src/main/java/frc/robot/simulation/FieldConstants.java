@@ -16,6 +16,10 @@ public final class FieldConstants {
   public static final double FIELD_LENGTH_METERS = 7.0;
   public static final double FIELD_WIDTH_METERS = 7.0;
 
+  public static final double MAX_BLOCK_STACK_METERS = 0.33;
+  public static final double HEIGHT_TABLE_METERS = 0.75;
+  public static final double HEIGHT_DOCK_METERS = 0.30;
+
   public static final Pose2d ROBOT_START_POSE = new Pose2d(6.480, 6.472, Rotation2d.fromDegrees(0));
 
   public static final AprilTagFieldLayout tags = carregarTags();

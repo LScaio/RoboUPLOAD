@@ -1,4 +1,4 @@
-package frc.robot.subystems.vision;
+package frc.robot.subsystems.vision;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,9 +16,9 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 import frc.robot.simulation.FieldConstants;
-import frc.robot.subystems.vision.VisionIO.ObservacaoPose;
-import frc.robot.subystems.vision.VisionIO.TipoObservacao;
-import frc.robot.subystems.vision.VisionIO.VisionIoinputs;
+import frc.robot.subsystems.vision.VisionIO.ObservacaoPose;
+import frc.robot.subsystems.vision.VisionIO.TipoObservacao;
+import frc.robot.subsystems.vision.VisionIO.VisionIoinputs;
 
 public class Vision extends SubsystemBase{
 

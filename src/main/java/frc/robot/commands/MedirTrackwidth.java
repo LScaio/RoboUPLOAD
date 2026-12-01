@@ -1,9 +1,9 @@
-package frc.robot.commands.drive;
+package frc.robot.commands;
 
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import frc.robot.subystems.drive.Drive;
+import frc.robot.subsystems.drive.Drive;
 
 public final class MedirTrackwidth {
   private static final double VOLTS_GIRO = 3.0; 

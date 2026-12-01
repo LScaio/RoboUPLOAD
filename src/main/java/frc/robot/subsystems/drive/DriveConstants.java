@@ -1,4 +1,4 @@
-package frc.robot.subystems.drive;
+package frc.robot.subsystems.drive;
 
 public class DriveConstants {
 
@@ -43,7 +43,7 @@ public class DriveConstants {
 
     //--------------------------------------------------------------------------------
 
-    public final static double MASS_ROBOt_KG = 36.0;
+    public final static double MASS_ROBOt_KG = 36.5;
     public final static double REDUCTION = 10.71;
     public final static double WHEEL_RADIUS_METERS = 0.1524 / 2.0;
     public final static double TRACK_WIDTH_METERS = 0.60; // PROVISORIO

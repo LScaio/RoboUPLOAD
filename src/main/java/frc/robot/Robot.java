@@ -1,13 +1,47 @@
 package frc.robot;
 
-import edu.wpi.first.wpilibj.TimedRobot;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
-public class Robot extends TimedRobot {
+import org.littletonrobotics.junction.LoggedRobot;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.NT4Publisher;
+import org.littletonrobotics.junction.wpilog.WPILOGReader;
+import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 
-  RobotContainer robot = new RobotContainer();
+public class Robot extends LoggedRobot {
+
+  private RobotContainer robotContainer;
   private Command commandAutonomos;
+
+  @Override
+  public void robotInit() {
+    Logger.recordMetadata("Equipe", String.valueOf(Constants.TEAM_NUMBER));
+    Logger.recordMetadata("Robo", Constants.ROBOT_TYPE.toString());
+
+    switch (Constants.getMode()) {
+      case REAL -> {
+        
+        Logger.addDataReceiver(new WPILOGWriter());
+        Logger.addDataReceiver(new NT4Publisher());
+      }
+      case SIM -> Logger.addDataReceiver(new NT4Publisher());
+      case REPLAY -> {
+        
+        setUseTiming(false);
+        String log = org.littletonrobotics.junction.LogFileUtil.findReplayLog();
+        Logger.setReplaySource(new WPILOGReader(log));
+        Logger.addDataReceiver(
+            new WPILOGWriter(org.littletonrobotics.junction.LogFileUtil.addPathSuffix(log, "_replay")));
+      }
+    }
+
+    Logger.start();
+
+    robotContainer = new RobotContainer();
+  }
+
 
   @Override
   public void robotPeriodic() {
@@ -19,7 +53,7 @@ public class Robot extends TimedRobot {
 
   @Override
   public void disabledPeriodic() {
-    robot.positionAtTheBeginningOfTheAuto();
+    robotContainer.positionAtTheBeginningOfTheAuto();
   }
 
   @Override
@@ -28,7 +62,7 @@ public class Robot extends TimedRobot {
   @Override
   public void autonomousInit() {
     System.out.println("Autonomo começou");
-    commandAutonomos = robot.getAutonomousCommand();
+    commandAutonomos = robotContainer.getAutonomousCommand();
     if(commandAutonomos != null) {
       CommandScheduler.getInstance().schedule(commandAutonomos);
     }
@@ -63,4 +97,9 @@ public class Robot extends TimedRobot {
 
   @Override
   public void testExit() {}
+
+  @Override
+  public void simulationPeriodic() {
+  robotContainer.atualizarSimulacao();
+}
 }

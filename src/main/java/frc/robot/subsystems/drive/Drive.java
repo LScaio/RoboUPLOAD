@@ -1,4 +1,4 @@
-package frc.robot.subystems.drive;
+package frc.robot.subsystems.drive;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.RobotConfig;
@@ -29,8 +29,8 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 import frc.robot.simulation.FieldConstants;
-import frc.robot.subystems.drive.DriveIO.DriveIOInputs;
-import frc.robot.subystems.drive.GyroIO.GyroIOInputs;
+import frc.robot.subsystems.drive.DriveIO.DriveIOInputs;
+import frc.robot.subsystems.drive.GyroIO.GyroIOInputs;
 
 public class Drive extends SubsystemBase{
 
