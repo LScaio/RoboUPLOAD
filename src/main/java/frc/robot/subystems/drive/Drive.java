@@ -11,12 +11,15 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.math.estimator.DifferentialDrivePoseEstimator;
 import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
 import edu.wpi.first.math.kinematics.DifferentialDriveKinematics;
 import edu.wpi.first.math.kinematics.DifferentialDriveWheelSpeeds;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.numbers.N3;
+import edu.wpi.first.networktables.NetworkTableInstance;
+import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.drive.DifferentialDrive;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
@@ -44,6 +47,7 @@ public class Drive extends SubsystemBase{
 
     private final DifferentialDrivePoseEstimator odometria;
     private final Field2d campo = new Field2d();
+    private final StructArrayPublisher<Pose3d> tagsSim = NetworkTableInstance.getDefault().getStructArrayTopic("Campo/Apriltags", Pose3d.struct).publish();
 
     private double potenciaMaxima = DriveConstants.VELOCIDADE_NORMAL;
 
@@ -57,6 +61,9 @@ public class Drive extends SubsystemBase{
         odometria = new DifferentialDrivePoseEstimator(cinematica, getAngulo(), inputs.positionLeft,inputs.positonRight,FieldConstants.ROBOT_START_POSE,VecBuilder.fill(0.02,0.02,0.01),VecBuilder.fill(0.5,0.5,99999));
         SmartDashboard.putData("Campo", campo);
 
+        campo.getObject("Apriltags").setPoses(FieldConstants.tags.getTags().stream().map(tag -> tag.pose.toPose2d()).toList());
+        tagsSim.set(FieldConstants.tags.getTags().stream().map(tag -> tag.pose).toArray(Pose3d[]::new));
+        
         configPathPlanner();
     }
 

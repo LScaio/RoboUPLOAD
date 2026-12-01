@@ -1,14 +1,14 @@
 package frc.robot.simulation;
 
+import java.io.IOException;
+import java.util.List;
+import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Filesystem;
 
-/**
- * Dimensoes e pontos do campo da temporada.
- *
- * Mora no codigo do ano (robot/) porque o campo muda todo mes de janeiro.
- * Nada daqui pode ser movido para lib/.
- */
+
 public final class FieldConstants {
 
   private FieldConstants() {}
@@ -18,5 +18,14 @@ public final class FieldConstants {
 
   public static final Pose2d ROBOT_START_POSE = new Pose2d(6.480, 6.472, Rotation2d.fromDegrees(0));
 
-  // Pontos de interesse do jogo entram aqui, sempre em metros e radianos.
+  public static final AprilTagFieldLayout tags = carregarTags();
+
+  private static AprilTagFieldLayout carregarTags() {
+    try{
+      return new AprilTagFieldLayout(Filesystem.getDeployDirectory().toPath().resolve("apriltags/upload.json"));
+    } catch (IOException e) {
+      DriverStation.reportError("Nao consegui ler apriltags/upload.json", e.getStackTrace());
+      return new AprilTagFieldLayout(List.of(), FIELD_LENGTH_METERS, FIELD_WIDTH_METERS);
+    }
+  }
 }
