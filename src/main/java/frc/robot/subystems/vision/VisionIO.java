@@ -17,8 +17,8 @@ public interface VisionIO {
     record ObservacaoPose(double horario,Pose3d pose,double ambiguidade,int quatidadeTags, double distanciaMediaTags,TipoObservacao tipo) {}
 
     enum TipoObservacao {
-        MEGATAG_1,
-        MEGATAG_2
+        MEGATAG_2,
+        MEGATAG_1
     }
 
     default void updateInputs(VisionIoinputs inputs) {}

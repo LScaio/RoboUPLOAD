@@ -36,7 +36,7 @@ public class Alinhar {
             PathPlannerPath caminho = new PathPlannerPath(PathPlannerPath.waypointsFromPoses(new Pose2d(atual.getTranslation(), direcao), parada),LIMITS, null, new GoalEndState(0.0, parada.getRotation()));
             caminho.preventFlipping = true;
 
-            return Commands.sequence(new GirarPara(tracao, direcao.getDegrees()).withTimeout(1.5),AutoBuilder.followPath(caminho), new GirarPara(tracao, parada.getRotation().getDegrees()).withTimeout(1.5));
+            return Commands.sequence(new GirarPara(tracao, direcao.getDegrees()).withTimeout(3),AutoBuilder.followPath(caminho), new GirarPara(tracao, parada.getRotation().getDegrees()).withTimeout(3));
         }, Set.of(tracao));
     }
 }

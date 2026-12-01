@@ -21,7 +21,9 @@ import frc.robot.subystems.drive.GyroIOPigeon2;
 import frc.robot.subystems.drive.DriveIOSim;
 import frc.robot.subystems.drive.GyroIOSim;
 import frc.robot.subystems.vision.Vision;
+import frc.robot.subystems.vision.VisionConstats;
 import frc.robot.subystems.vision.VisionIO;
+import frc.robot.subystems.vision.VisionIOLimelight;
 
 public class RobotContainer {
   
@@ -34,7 +36,7 @@ public class RobotContainer {
   public RobotContainer() {
     if (RobotBase.isReal()) {
       tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
-      vision = new Vision(tracao::addVisionMeasurement, new VisionIO() {});
+      vision = new Vision(tracao::addVisionMeasurement, new VisionIOLimelight(VisionConstats.NOME_LIMELIGHT, () -> tracao.getPose().getRotation()));
     }  else {
       DriveIOSim driveSim = new DriveIOSim();
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
@@ -48,9 +50,9 @@ public class RobotContainer {
     NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(1.5));
     NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(1.5));
     NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(1.5));
-    NamedCommands.registerCommand("AlinharMesaAzul", Alinhar.comTag(tracao, 1, 0.80));
+    NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
 
-    autos = AutoBuilder.buildAutoChooser("Teste");
+    autos = AutoBuilder.buildAutoChooser("Oficial1");
     SmartDashboard.putData("autos", autos);
 
     configureBindings();
