@@ -1,4 +1,4 @@
-package frc.robot.subystems.drive;
+package frc.robot.subsystems.drive;
 
 import com.ctre.phoenix6.StatusCode;
 import com.ctre.phoenix6.configs.Pigeon2Configuration;
