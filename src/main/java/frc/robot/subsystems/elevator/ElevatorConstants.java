@@ -38,10 +38,10 @@ public class ElevatorConstants {
     public static final double D = 0.0;
 //-------------------------------------------------------------------------------
     public static final double KS = 0.0;
-    public static final double KG = 0.5;
-    public static final double KV = 2.5;
+    public static final double KG = 1.32;
+    public static final double KV = 7.5;
 //-------------------------------------------------------------------------------
-    public static final double MAX_VELOCITY_METERS_PER_SEC = 1.5;
+    public static final double MAX_VELOCITY_METERS_PER_SEC = 1.3;
     public static final double MAX_ACCELERATION_METERS_PER_SEC_SQ = 3.0;
 
 

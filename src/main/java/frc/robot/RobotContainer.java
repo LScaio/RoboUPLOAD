@@ -1,8 +1,7 @@
 package frc.robot;
 
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
+
 import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -19,12 +18,16 @@ import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIOSparkMax;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.Elevator.ScoringMode;
-import frc.robot.FieldConstants;
+import frc.robot.simulation.ArenaSimulada;
+import frc.robot.subsystems.elevator.ElevatorConstants;
+
 
 public class RobotContainer {
   
   Drive tracao;
   Elevator elevator;
+
+  private ArenaSimulada arenaSimulada = null;
 
   CommandXboxController controle = new CommandXboxController(0);
 
@@ -36,6 +39,10 @@ public class RobotContainer {
       DriveIOSim driveSim = new DriveIOSim();
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
       elevator = new Elevator(new ElevatorIOSim());
+        arenaSimulada = new ArenaSimulada(
+        driveSim::getPoseReal,
+        () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
+        () -> 0.0);
     }
       configureBindings();
 
@@ -56,6 +63,13 @@ public class RobotContainer {
         controle.x().onTrue(elevator.goToUnloadPositionCommand());
         controle.b().onTrue(elevator.stowCommand());
 //-------------------------------------------------------------------------------
+        if (arenaSimulada != null) {
+  controle.rightBumper()
+      .onTrue(Commands.runOnce(() -> arenaSimulada.setIntakeLigado(true)))
+      .onFalse(Commands.runOnce(() -> arenaSimulada.setIntakeLigado(false)));
+  controle.leftBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
+}
+
   }
 
   public Command getAutonomousCommand() {
@@ -65,4 +79,11 @@ public class RobotContainer {
         new AndarReto(tracao, 1)
     );
 }
+
+    public void atualizarSimulacao() {
+  if (arenaSimulada != null) {
+    arenaSimulada.atualizar();
+  }
+}
+
 }

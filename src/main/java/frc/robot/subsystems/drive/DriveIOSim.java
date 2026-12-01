@@ -80,4 +80,8 @@ public class DriveIOSim implements DriveIO {
   public Rotation2d getAnguloReal() {
     return sim.getHeading();
   }
+
+  public Pose2d getPoseReal() {
+  return sim.getPose();
+}
 }

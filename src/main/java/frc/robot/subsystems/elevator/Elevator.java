@@ -50,7 +50,12 @@ public class Elevator extends SubsystemBase{
     }
         double pidOutput = pid.calculate(inputs.positionMeters, goalHeightMeters);
         double ffOutput = ff.calculate(pid.getSetpoint().velocity);
-        io.setVoltage(pidOutput + ffOutput);
+        if (Math.abs(inputs.positionMeters - ElevatorConstants.POSITION_OFFSET_METERS) <= ElevatorConstants.TOLERANCE_METERS 
+        && Math.abs(goalHeightMeters - ElevatorConstants.POSITION_OFFSET_METERS) <= ElevatorConstants.TOLERANCE_METERS){
+            io.setVoltage(0);
+        }else {
+            io.setVoltage(pidOutput + ffOutput);
+        } 
 
         
         Logger.recordOutput("Elevator/GoalMeters", goalHeightMeters);
