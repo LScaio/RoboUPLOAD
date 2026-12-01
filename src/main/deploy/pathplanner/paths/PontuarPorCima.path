@@ -1,0 +1,113 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.447777777777251,
+        "y": 6.471111111111803
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.39,
+        "y": 5.53
+      },
+      "isLocked": false,
+      "linkedName": "StartPoint"
+    },
+    {
+      "anchor": {
+        "x": 5.234234234234235,
+        "y": 2.0810810810810807
+      },
+      "prevControl": {
+        "x": 5.873218229018639,
+        "y": 2.0810810810810807
+      },
+      "nextControl": {
+        "x": 3.1188842827773047,
+        "y": 2.081081081081081
+      },
+      "isLocked": false,
+      "linkedName": "EndPoint1"
+    },
+    {
+      "anchor": {
+        "x": 2.753333333333334,
+        "y": 2.2555555555555546
+      },
+      "prevControl": {
+        "x": 3.127569855290449,
+        "y": 1.8542360192602794
+      },
+      "nextControl": {
+        "x": 2.34067718464301,
+        "y": 2.698075097410351
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.68,
+        "y": 2.7766666666666664
+      },
+      "prevControl": {
+        "x": 2.3646211893007005,
+        "y": 2.7766666666666664
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [
+    {
+      "name": "PrimeiraReta",
+      "minWaypointRelativePos": 0.0,
+      "maxWaypointRelativePos": 1.0099667774086376,
+      "constraints": {
+        "maxVelocity": 2.0,
+        "maxAcceleration": 2.5,
+        "maxAngularVelocity": 350.0,
+        "maxAngularAcceleration": 400.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "PegarBlocos",
+      "minWaypointRelativePos": 0.9833887043189377,
+      "maxWaypointRelativePos": 1.67,
+      "constraints": {
+        "maxVelocity": 0.75,
+        "maxAcceleration": 0.75,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 350.0,
+    "maxAngularAcceleration": 400.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}

@@ -49,7 +49,6 @@ public class DriveIOSim implements DriveIO {
     sim.setInputs(comAtrito(voltsLeft), comAtrito(voltsRight));
     sim.update(0.02);
     turnDegress += sim.getHeading().minus(anguloAntes).getDegrees();
-    sim.update(0.02);
     
     if (DriverStation.isDisabled()) { voltsLeft = 0.0; voltsRight = 0.0; }
     

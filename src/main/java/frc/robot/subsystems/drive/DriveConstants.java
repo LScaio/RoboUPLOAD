@@ -12,8 +12,7 @@ public class DriveConstants {
 
     //-----------------------------------------------------------------------------
 
-    public final static double VELOCIDADE_NORMAL = 0.7;
-    public final static double VELOCIDADE_TURBO = 0.9;
+    public final static double VELOCIDADE_NORMAL = 0.8;
 
     //------------------------------------------------------------------------------
 

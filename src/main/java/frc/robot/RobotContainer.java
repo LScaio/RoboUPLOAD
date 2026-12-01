@@ -61,11 +61,12 @@ public class RobotContainer {
     }
     
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
-    NamedCommands.registerCommand("GirarPara90", new GirarPara(tracao, 90).withTimeout(1.5));
-    NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(1.5));
-    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(1.5));
-    NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(1.5));
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
+    NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
+    NamedCommands.registerCommand("ModoMesa", elevator.setScoringModeCommand(ScoringMode.TABLE));
+    NamedCommands.registerCommand("LevantarElevador", elevator.goToUnloadPositionCommand());
+    NamedCommands.registerCommand("PontuarComElevador", elevator.goToScorePositionCommand());
+    NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
     autos = AutoBuilder.buildAutoChooser("Oficial1");
     SmartDashboard.putData("autos", autos);
@@ -79,11 +80,10 @@ public class RobotContainer {
           double rotacao = MathUtil.applyDeadband(-controle.getRightX() * 0.8, 0.1);
           tracao.arcade(speed, rotacao);
         }));
-    controle.a().toggleOnTrue(tracao.commandTurbo());
-    controle.b().whileTrue(Alinhar.comTag(tracao, 1, 0.80));
+    controle.povUp().whileTrue(Alinhar.comTag(tracao, 1, 0.80));
     
     
-    controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
+    //controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
     controle.povDown().whileTrue(MedirTrackwidth.medir(tracao));
 
     controle.povLeft().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
