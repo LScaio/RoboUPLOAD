@@ -106,15 +106,25 @@
   "eventMarkers": [
     {
       "name": "Intake",
-      "waypointRelativePos": 1.9167604049493816,
-      "endWaypointRelativePos": 0.9516310461192354,
-      "command": null
+      "waypointRelativePos": 1.0393700787401574,
+      "endWaypointRelativePos": 2.024746906636671,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
     },
     {
       "name": "LevantarElevador",
-      "waypointRelativePos": 3.0,
-      "endWaypointRelativePos": 2.254218222722161,
-      "command": null
+      "waypointRelativePos": 2.449943757030354,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "LevantarElevador"
+        }
+      }
     }
   ],
   "globalConstraints": {

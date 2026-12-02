@@ -70,13 +70,19 @@ public class RobotContainer {
     
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
     NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0));
-    NamedCommands.registerCommand("Intake", intake.setAlterModeCommand());
+    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180));
+    
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
+    NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.80));
+    
     NamedCommands.registerCommand("ModoMesa", elevator.setScoringModeCommand(ScoringMode.TABLE));
     NamedCommands.registerCommand("LevantarElevador", elevator.goToUnloadPositionCommand());
     NamedCommands.registerCommand("PontuarComElevador", elevator.goToScorePositionCommand());
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
+
+    NamedCommands.registerCommand("Intake", intake.startEnd(() -> intake.setMode(true),() -> intake.setMode(false)));
+    NamedCommands.registerCommand("SoltarBlocos", Commands.runOnce(arenaSimulada::soltar));
 
     autos = AutoBuilder.buildAutoChooser("Auto1 - UP");
     SmartDashboard.putData("autos", autos);

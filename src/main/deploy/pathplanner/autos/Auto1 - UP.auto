@@ -19,6 +19,18 @@
         {
           "type": "named",
           "data": {
+            "name": "SoltarBlocos"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ResetarElevador"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
             "name": "GirarPara0"
           }
         },
@@ -32,6 +44,42 @@
           "type": "named",
           "data": {
             "name": "AlinharID2"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "SoltarBlocos"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ResetarElevador"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima3"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "GirarPara180"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "AlinharID3"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "SoltarBlocos"
           }
         }
       ]
