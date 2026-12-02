@@ -102,7 +102,7 @@ public class RobotContainer {
     if (arenaSimulada != null) {
       controle.rightBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
   }
-  }
+}
 
   private Command lastAuto = null;
 
