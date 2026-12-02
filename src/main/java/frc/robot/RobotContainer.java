@@ -69,7 +69,8 @@ public class RobotContainer {
     }
     
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
-    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 0));
+    NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0));
+    NamedCommands.registerCommand("Intake", intake.setAlterModeCommand());
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
     NamedCommands.registerCommand("ModoMesa", elevator.setScoringModeCommand(ScoringMode.TABLE));

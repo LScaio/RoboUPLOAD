@@ -3,57 +3,57 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.8392645314353502,
-        "y": 2.8813760379596673
+        "x": 1.4,
+        "y": 2.84
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.1999729356669593,
-        "y": 2.8813760379596673
+        "x": 2.0392915957683906,
+        "y": 2.84
       },
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "StarPointOficial2"
     },
     {
       "anchor": {
-        "x": 4.7691441441441444,
-        "y": 3.1295045045045042
+        "x": 4.620996441281139,
+        "y": 3.304863582443653
       },
       "prevControl": {
-        "x": 5.080351934436866,
-        "y": 2.702705249245915
+        "x": 4.734182970442355,
+        "y": 2.603107101644116
       },
       "nextControl": {
-        "x": 4.493243243243244,
-        "y": 3.5078828828828823
+        "x": 4.454922894424674,
+        "y": 4.3345195729537345
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.4448198198226923,
-        "y": 3.4369369369369367
+        "x": 3.2010676156583635,
+        "y": 3.5705812574139975
       },
       "prevControl": {
-        "x": 3.9177927927956655,
-        "y": 3.4369369369332885
+        "x": 3.9333948155743474,
+        "y": 3.6103816487137794
       },
       "nextControl": {
-        "x": 3.010974705675178,
-        "y": 3.4369369369402833
+        "x": 2.437129300118625,
+        "y": 3.529062870699881
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.7263513513513515,
-        "y": 3.4369369369369367
+        "x": 1.7,
+        "y": 3.5
       },
       "prevControl": {
-        "x": 2.3412162162190886,
-        "y": 3.4369369369332885
+        "x": 2.319970261228719,
+        "y": 3.5
       },
       "nextControl": null,
       "isLocked": false,
@@ -61,19 +61,46 @@
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [],
+  "constraintZones": [
+    {
+      "name": "Saida",
+      "minWaypointRelativePos": 0.71541057367829,
+      "maxWaypointRelativePos": 0,
+      "constraints": {
+        "maxVelocity": 2.0,
+        "maxAcceleration": 2.5,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "Virar + Fim",
+      "minWaypointRelativePos": 0.8166479190101236,
+      "maxWaypointRelativePos": 2.902137232845896,
+      "constraints": {
+        "maxVelocity": 1.5,
+        "maxAcceleration": 2.0,
+        "maxAngularVelocity": 300.0,
+        "maxAngularAcceleration": 350.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 1.5,
-    "maxAcceleration": 1.0,
-    "maxAngularVelocity": 100.0,
-    "maxAngularAcceleration": 100.0,
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.5,
+    "maxAngularVelocity": 300.0,
+    "maxAngularAcceleration": 400.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0,
+    "velocity": 0.5,
     "rotation": 0.0
   },
   "reversed": false,

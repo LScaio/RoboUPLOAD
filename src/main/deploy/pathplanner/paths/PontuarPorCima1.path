@@ -36,28 +36,28 @@
         "y": 2.2555555555555546
       },
       "prevControl": {
-        "x": 3.1579907053838916,
-        "y": 1.9556311458312012
+        "x": 3.1746367345063695,
+        "y": 1.9795017845916423
       },
       "nextControl": {
-        "x": 2.2229729729729732,
-        "y": 2.6486486486486482
+        "x": 2.2544483985765127,
+        "y": 2.5824436536180304
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.7342342342342343,
-        "y": 2.885135135135135
+        "x": 1.7147093712930015,
+        "y": 2.84
       },
       "prevControl": {
-        "x": 2.3495537127396653,
-        "y": 2.885135135135135
+        "x": 2.330028849798433,
+        "y": 2.84
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "EndPointOficial1"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],
@@ -103,7 +103,20 @@
     }
   ],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "Intake",
+      "waypointRelativePos": 1.9167604049493816,
+      "endWaypointRelativePos": 0.9516310461192354,
+      "command": null
+    },
+    {
+      "name": "LevantarElevador",
+      "waypointRelativePos": 3.0,
+      "endWaypointRelativePos": 2.254218222722161,
+      "command": null
+    }
+  ],
   "globalConstraints": {
     "maxVelocity": 2.0,
     "maxAcceleration": 2.0,

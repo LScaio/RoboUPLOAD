@@ -19,13 +19,19 @@
         {
           "type": "named",
           "data": {
-            "name": "GirarPara180"
+            "name": "GirarPara0"
           }
         },
         {
           "type": "path",
           "data": {
             "pathName": "PontuarPorCima2"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "AlinharID2"
           }
         }
       ]
