@@ -9,8 +9,8 @@ import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructPublisher;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.simulation.DifferentialDrivetrainSim;
+import frc.robot.FieldConstants;
 import frc.robot.simulation.ArenaFisica;
-import frc.robot.simulation.FieldConstants;
 
 
 public class DriveIOSim implements DriveIO {

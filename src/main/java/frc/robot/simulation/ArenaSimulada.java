@@ -6,6 +6,8 @@ import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
+import frc.robot.FieldConstants;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
@@ -29,7 +31,7 @@ public class ArenaSimulada {
   private static final double INTAKE_X_MAX = 0.60;
   private static final double INTAKE_MEIA_LARGURA = 0.25;
   private static final double ELEVADOR_EMBAIXO = 0.03; 
-  private static final int CAPACIDADE = 1; 
+  private static final int CAPACIDADE = 3; 
   
   private static final double CAIXA_X = 0.185;
   private static final double CAIXA_Y = -0.03;

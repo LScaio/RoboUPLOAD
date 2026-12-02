@@ -14,8 +14,7 @@ import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-
-import frc.robot.simulation.FieldConstants;
+import frc.robot.FieldConstants;
 import frc.robot.subsystems.vision.VisionIO.ObservacaoPose;
 import frc.robot.subsystems.vision.VisionIO.TipoObservacao;
 import frc.robot.subsystems.vision.VisionIO.VisionIoinputs;

@@ -32,7 +32,6 @@ public class ElevatorIOSim implements ElevatorIO {
 
     @Override
     public void setVoltage(double volts){
-        appliedVolts = MathUtil.clamp(volts, -12.0, 12.0);
         appliedVolts = DriverStation.isDisabled() ? 0.0 : MathUtil.clamp(volts, -12.0, 12.0);
         sim.setInputVoltage(appliedVolts);
     }

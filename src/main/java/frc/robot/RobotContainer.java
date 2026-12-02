@@ -27,6 +27,9 @@ import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOLimelight;
 import frc.robot.subsystems.elevator.Elevator;
 import frc.robot.subsystems.elevator.ElevatorIOSparkMax;
+import frc.robot.subsystems.intake.Intake;
+import frc.robot.subsystems.intake.IntakeIOSim;
+import frc.robot.subsystems.intake.IntakeIOSparkMax;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.Elevator.ScoringMode;
 import frc.robot.simulation.ArenaSimulada;
@@ -37,6 +40,7 @@ public class RobotContainer {
   Drive tracao;
   Vision vision;  
   Elevator elevator;
+  Intake intake;
 
   private ArenaSimulada arenaSimulada = null;
 
@@ -48,12 +52,14 @@ public class RobotContainer {
     if (RobotBase.isReal()) {
       tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
       elevator = new Elevator(new ElevatorIOSparkMax());
+      intake = new Intake(new IntakeIOSparkMax());
       vision = new Vision(tracao::addVisionMeasurement, new VisionIOLimelight(VisionConstats.NOME_LIMELIGHT, () -> tracao.getPose().getRotation()));
     }  else {
       DriveIOSim driveSim = new DriveIOSim();
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
       vision = new Vision(tracao::addVisionMeasurement, new VisionIO() {});
       elevator = new Elevator(new ElevatorIOSim());
+      intake = new Intake(new IntakeIOSim());
         arenaSimulada = new ArenaSimulada(
         driveSim::getPoseReal,
         () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
@@ -79,24 +85,22 @@ public class RobotContainer {
           double rotacao = MathUtil.applyDeadband(-controle.getRightX() * 0.8, 0.1);
           tracao.arcade(speed, rotacao);
         }));
-    controle.a().toggleOnTrue(tracao.commandTurbo());
-    controle.b().whileTrue(Alinhar.comTag(tracao, 1, 0.80));
-    
-    
+//-------------------------------------------------------------------------------
+    controle.leftBumper().whileTrue(Alinhar.comTag(tracao, 1, 0.80));
+//-------------------------------------------------------------------------------    
     controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
     controle.povDown().whileTrue(MedirTrackwidth.medir(tracao));
-
+//-------------------------------------------------------------------------------
     controle.povLeft().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
     controle.povRight().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
     controle.y().onTrue(elevator.goToScorePositionCommand());
     controle.x().onTrue(elevator.goToUnloadPositionCommand());      
     controle.b().onTrue(elevator.stowCommand());
-
+//-------------------------------------------------------------------------------
+    controle.a().onTrue(intake.setAlterModeCommand());
+//-------------------------------------------------------------------------------
     if (arenaSimulada != null) {
-      controle.rightBumper()
-      .onTrue(Commands.runOnce(() -> arenaSimulada.setIntakeLigado(true)))
-      .onFalse(Commands.runOnce(() -> arenaSimulada.setIntakeLigado(false)));
-      controle.leftBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
+      controle.rightBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
   }
   }
 
@@ -112,6 +116,7 @@ public class RobotContainer {
 
   public void atualizarSimulacao() {
   if (arenaSimulada != null) {
+    arenaSimulada.setIntakeLigado(intake.atOnAndOff());
     arenaSimulada.atualizar();
   }
 }
