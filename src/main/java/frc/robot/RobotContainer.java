@@ -13,7 +13,6 @@ import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 import frc.robot.commands.Alinhar;
-import frc.robot.commands.CaracterizarFF;
 import frc.robot.commands.GirarPara;
 import frc.robot.commands.MedirTrackwidth;
 import frc.robot.subsystems.drive.Drive;
@@ -31,6 +30,9 @@ import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.Elevator.ScoringMode;
 import frc.robot.simulation.ArenaSimulada;
 import frc.robot.subsystems.elevator.ElevatorConstants;
+
+// import frc.robot.commands.CaracterizarFF;
+// import frc.robot.commands.GirarPara;
 
 public class RobotContainer {
   
@@ -61,6 +63,7 @@ public class RobotContainer {
     }
     
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
+    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 0));
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
     NamedCommands.registerCommand("ModoMesa", elevator.setScoringModeCommand(ScoringMode.TABLE));
@@ -68,7 +71,7 @@ public class RobotContainer {
     NamedCommands.registerCommand("PontuarComElevador", elevator.goToScorePositionCommand());
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
-    autos = AutoBuilder.buildAutoChooser("Oficial1");
+    autos = AutoBuilder.buildAutoChooser("Auto1 - UP");
     SmartDashboard.putData("autos", autos);
 
     configureBindings();

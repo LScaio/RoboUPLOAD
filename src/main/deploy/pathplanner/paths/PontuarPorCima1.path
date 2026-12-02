@@ -20,15 +20,15 @@
         "y": 2.0810810810810807
       },
       "prevControl": {
-        "x": 5.873218229018639,
-        "y": 2.0810810810810807
+        "x": 5.873169538959154,
+        "y": 2.0889691712628697
       },
       "nextControl": {
-        "x": 3.1188842827773047,
-        "y": 2.081081081081081
+        "x": 3.318693693693694,
+        "y": 2.057432432432432
       },
       "isLocked": false,
-      "linkedName": "EndPoint1"
+      "linkedName": null
     },
     {
       "anchor": {
@@ -36,28 +36,28 @@
         "y": 2.2555555555555546
       },
       "prevControl": {
-        "x": 3.127569855290449,
-        "y": 1.8542360192602794
+        "x": 3.1579907053838916,
+        "y": 1.9556311458312012
       },
       "nextControl": {
-        "x": 2.34067718464301,
-        "y": 2.698075097410351
+        "x": 2.2229729729729732,
+        "y": 2.6486486486486482
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.68,
-        "y": 2.7766666666666664
+        "x": 1.7342342342342343,
+        "y": 2.885135135135135
       },
       "prevControl": {
-        "x": 2.3646211893007005,
-        "y": 2.7766666666666664
+        "x": 2.3495537127396653,
+        "y": 2.885135135135135
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "EndPointOficial1"
     }
   ],
   "rotationTargets": [],
@@ -69,8 +69,8 @@
       "constraints": {
         "maxVelocity": 2.0,
         "maxAcceleration": 2.5,
-        "maxAngularVelocity": 350.0,
-        "maxAngularAcceleration": 400.0,
+        "maxAngularVelocity": 520.0,
+        "maxAngularAcceleration": 740.0,
         "nominalVoltage": 12.0,
         "unlimited": false
       }
@@ -84,6 +84,19 @@
         "maxAcceleration": 0.75,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "CurvaAlinhar",
+      "minWaypointRelativePos": 0,
+      "maxWaypointRelativePos": 0,
+      "constraints": {
+        "maxVelocity": 2.0,
+        "maxAcceleration": 2.5,
+        "maxAngularVelocity": 400.0,
+        "maxAngularAcceleration": 450.0,
         "nominalVoltage": 12.0,
         "unlimited": false
       }
