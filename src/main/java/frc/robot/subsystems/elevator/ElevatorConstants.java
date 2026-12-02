@@ -1,5 +1,5 @@
 package frc.robot.subsystems.elevator;
-import frc.robot.FieldConstants;
+import frc.robot.simulation.FieldConstants;
 
 public class ElevatorConstants {
 

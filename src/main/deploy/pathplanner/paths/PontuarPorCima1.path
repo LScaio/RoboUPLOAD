@@ -1,0 +1,126 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.447777777777251,
+        "y": 6.471111111111803
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.39,
+        "y": 5.53
+      },
+      "isLocked": false,
+      "linkedName": "StartPoint"
+    },
+    {
+      "anchor": {
+        "x": 5.234234234234235,
+        "y": 2.0810810810810807
+      },
+      "prevControl": {
+        "x": 5.873169538959154,
+        "y": 2.0889691712628697
+      },
+      "nextControl": {
+        "x": 3.318693693693694,
+        "y": 2.057432432432432
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.753333333333334,
+        "y": 2.2555555555555546
+      },
+      "prevControl": {
+        "x": 3.1579907053838916,
+        "y": 1.9556311458312012
+      },
+      "nextControl": {
+        "x": 2.2229729729729732,
+        "y": 2.6486486486486482
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.7342342342342343,
+        "y": 2.885135135135135
+      },
+      "prevControl": {
+        "x": 2.3495537127396653,
+        "y": 2.885135135135135
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "EndPointOficial1"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [
+    {
+      "name": "PrimeiraReta",
+      "minWaypointRelativePos": 0.0,
+      "maxWaypointRelativePos": 1.0099667774086376,
+      "constraints": {
+        "maxVelocity": 2.0,
+        "maxAcceleration": 2.5,
+        "maxAngularVelocity": 520.0,
+        "maxAngularAcceleration": 740.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "PegarBlocos",
+      "minWaypointRelativePos": 0.9833887043189377,
+      "maxWaypointRelativePos": 1.67,
+      "constraints": {
+        "maxVelocity": 0.75,
+        "maxAcceleration": 0.75,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "CurvaAlinhar",
+      "minWaypointRelativePos": 0,
+      "maxWaypointRelativePos": 0,
+      "constraints": {
+        "maxVelocity": 2.0,
+        "maxAcceleration": 2.5,
+        "maxAngularVelocity": 400.0,
+        "maxAngularAcceleration": 450.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 350.0,
+    "maxAngularAcceleration": 400.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": null,
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}

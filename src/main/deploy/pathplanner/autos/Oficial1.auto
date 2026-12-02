@@ -27,6 +27,24 @@
           "data": {
             "name": "AlinharID1"
           }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Oficial1-part4"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Oficial1-part5"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "AlinharID2"
+          }
         }
       ]
     }

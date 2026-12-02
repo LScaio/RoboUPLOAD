@@ -42,7 +42,6 @@ public class Robot extends LoggedRobot {
     robotContainer = new RobotContainer();
   }
 
-
   @Override
   public void robotPeriodic() {
     CommandScheduler.getInstance().run();
