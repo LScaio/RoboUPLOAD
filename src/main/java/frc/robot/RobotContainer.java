@@ -31,6 +31,7 @@ import frc.robot.subsystems.intake.IntakeIOSparkMax;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.Elevator.ScoringMode;
 import frc.robot.simulation.ArenaSimulada;
+import frc.robot.simulation.FieldConstants;
 import frc.robot.subsystems.elevator.ElevatorConstants;
 
 // import frc.robot.commands.MedirTrackwidth;
@@ -76,8 +77,10 @@ public class RobotContainer {
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
     NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.80));
+
+    NamedCommands.registerCommand("AlinharDocaAzul4", Alinhar.comPose(tracao,() -> FieldConstants.forDockSpace(1.32)));
     
-    NamedCommands.registerCommand("LevantarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToUnloadPositionCommand()));
+    NamedCommands.registerCommand("LevantarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
     NamedCommands.registerCommand("PontuarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
     NamedCommands.registerCommand("LevantarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToUnloadPositionCommand()));
     NamedCommands.registerCommand("PontuarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
@@ -98,8 +101,6 @@ public class RobotContainer {
           double rotacao = MathUtil.applyDeadband(-controle.getRightX() * 0.8, 0.1);
           tracao.arcade(speed, rotacao);
         }));
-//-------------------------------------------------------------------------------
-    controle.leftBumper().whileTrue(Alinhar.comTag(tracao, 1, 0.80));
 //-------------------------------------------------------------------------------    
     // controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
     // controle.povDown().whileTrue(MedirTrackwidth.medir(tracao));
@@ -112,8 +113,11 @@ public class RobotContainer {
 //-------------------------------------------------------------------------------
     controle.a().onTrue(intake.setAlterModeCommand());
 //-------------------------------------------------------------------------------
-    if (arenaSimulada != null) {
-      controle.rightBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
+    controle.rightBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_TABLE));
+    controle.leftBumper().whileTrue(Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
+//-------------------------------------------------------------------------------
+if (arenaSimulada != null) {
+  controle.rightTrigger().onTrue(Commands.runOnce(arenaSimulada::soltar));
   }
 }
 

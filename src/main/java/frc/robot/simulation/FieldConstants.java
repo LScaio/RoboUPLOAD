@@ -1,10 +1,12 @@
 package frc.robot.simulation;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.math.geometry.Transform2d;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.Filesystem;
 
@@ -20,9 +22,40 @@ public final class FieldConstants {
   public static final double HEIGHT_TABLE_METERS = 0.75;
   public static final double HEIGHT_DOCK_METERS = 0.30;
 
+  public static final double POSE_DOCK_Y = 0.40;
+
+  public static final double[] POSES_DOCK_BLUE_X = {1.30, 1.60, 1.90, 2.20};
+  public static final double[] POSES_DOCK_RED_X = {4.80, 5.10, 5.40, 5.70};
+
+  public static final double DISTANCE_DOCA = 0.5;
+  public static final double DISTANCE_MESA = 0.8;
+  
+  public static final AprilTagFieldLayout tags = carregarTags();
+  
+  public static final List<Pose2d> TARGET_DOCK = createDockTarget();
+  public static final List<Pose2d> TARGET_TABLE = createTableTarget();
+
+  public static List<Pose2d> createDockTarget() {
+    List<Pose2d> alvos = new ArrayList<>();
+    for(double x : POSES_DOCK_BLUE_X) alvos.add(forDockSpace(x));
+    for(double x : POSES_DOCK_RED_X) alvos.add(forDockSpace(x));
+    return List.copyOf(alvos);
+  }
+
+  public static List<Pose2d> createTableTarget() {
+    List<Pose2d> alvos = new ArrayList<>();
+    for(int id = 1; id <=6; id++) {
+      tags.getTagPose(id).ifPresent(t -> alvos.add(t.toPose2d().transformBy(new Transform2d(DISTANCE_MESA, 0.0, Rotation2d.k180deg))));
+    } 
+    return List.copyOf(alvos);
+  }
+
   public static final Pose2d ROBOT_START_POSE = new Pose2d(6.480, 6.472, Rotation2d.fromDegrees(0));
 
-  public static final AprilTagFieldLayout tags = carregarTags();
+
+  public static Pose2d forDockSpace(double SpaceX) {
+    return new Pose2d(SpaceX, POSE_DOCK_Y + DISTANCE_DOCA, Rotation2d.fromDegrees(-90));
+  }
 
   private static AprilTagFieldLayout carregarTags() {
     try{
