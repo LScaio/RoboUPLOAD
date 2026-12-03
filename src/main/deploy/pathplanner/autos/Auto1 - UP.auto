@@ -65,6 +65,12 @@
           }
         },
         {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima4"
+          }
+        },
+        {
           "type": "named",
           "data": {
             "name": "GirarPara180"
@@ -80,6 +86,24 @@
           "type": "named",
           "data": {
             "name": "SoltarBlocos"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "ResetarElevador"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima5"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "GirarPara-90"
           }
         }
       ]

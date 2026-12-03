@@ -116,13 +116,13 @@
       }
     },
     {
-      "name": "LevantarElevador",
+      "name": "LevantarMesa",
       "waypointRelativePos": 2.449943757030354,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
         "data": {
-          "name": "LevantarElevador"
+          "name": "LevantarMesa"
         }
       }
     }

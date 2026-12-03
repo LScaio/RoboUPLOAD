@@ -3,39 +3,51 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.775,
-        "y": 2.85
+        "x": 1.1,
+        "y": 3.35
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.971109352710045,
-        "y": 3.1733398381385416
+        "x": 1.3137612150867217,
+        "y": 3.6047506960369042
       },
       "isLocked": false,
-      "linkedName": "EndPoint3"
+      "linkedName": "EndPointOficial3"
     },
     {
       "anchor": {
-        "x": 4.44888888888889,
-        "y": 3.251111111111111
+        "x": 1.757882882882883,
+        "y": 4.16
       },
       "prevControl": {
-        "x": 3.3988600826996684,
-        "y": 3.251111111111111
+        "x": 1.4096057336922936,
+        "y": 4.16
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "EndPoint4"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "LevantarMesa",
+      "waypointRelativePos": 0.29802513464991,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "LevantarMesa"
+        }
+      }
+    }
+  ],
   "globalConstraints": {
     "maxVelocity": 2.0,
-    "maxAcceleration": 1.0,
-    "maxAngularVelocity": 300.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 250.0,
     "maxAngularAcceleration": 300.0,
     "nominalVoltage": 12.0,
     "unlimited": false
@@ -44,7 +56,7 @@
     "velocity": 0,
     "rotation": 0.0
   },
-  "reversed": false,
+  "reversed": true,
   "folder": null,
   "idealStartingState": {
     "velocity": 0,

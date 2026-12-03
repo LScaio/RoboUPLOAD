@@ -46,7 +46,7 @@ public class RobotContainer {
 
   private ArenaSimulada arenaSimulada = null;
 
-  CommandXboxController controle = new CommandXboxController(0);
+  CommandXboxController controle = new CommandXboxController(Constants.CONTROLE_PILOTO);
 
   private final SendableChooser<Command> autos;
 
@@ -71,14 +71,16 @@ public class RobotContainer {
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
     NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0));
     NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180));
+    NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90));
     
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
     NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.80));
     
-    NamedCommands.registerCommand("ModoMesa", elevator.setScoringModeCommand(ScoringMode.TABLE));
-    NamedCommands.registerCommand("LevantarElevador", elevator.goToUnloadPositionCommand());
-    NamedCommands.registerCommand("PontuarComElevador", elevator.goToScorePositionCommand());
+    NamedCommands.registerCommand("LevantarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToUnloadPositionCommand()));
+    NamedCommands.registerCommand("PontuarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
+    NamedCommands.registerCommand("LevantarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToUnloadPositionCommand()));
+    NamedCommands.registerCommand("PontuarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
     NamedCommands.registerCommand("Intake", intake.startEnd(() -> intake.setMode(true),() -> intake.setMode(false)));

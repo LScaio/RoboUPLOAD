@@ -48,88 +48,43 @@
     },
     {
       "anchor": {
-        "x": 2.9768683274021357,
-        "y": 4.110320284699318
+        "x": 3.050675675675676,
+        "y": 3.7128378378378373
       },
       "prevControl": {
-        "x": 3.541518386708292,
-        "y": 4.168446026099081
+        "x": 3.6497747747747753,
+        "y": 3.9177927927927927
       },
       "nextControl": {
-        "x": 2.6438959781533242,
-        "y": 4.076043719335116
+        "x": 2.710433985372597,
+        "y": 3.5964393648394153
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.241399762752076,
-        "y": 2.391459074733096
+        "x": 1.1,
+        "y": 3.35
       },
       "prevControl": {
-        "x": 1.4575040716125187,
-        "y": 0.7552407363594733
-      },
-      "nextControl": {
-        "x": 1.1832740213477784,
-        "y": 2.8315539738990974
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 1.4,
-        "y": 4.8
-      },
-      "prevControl": {
-        "x": 0.9258600237202572,
-        "y": 4.799525504148208
-      },
-      "nextControl": {
-        "x": 2.280346016721362,
-        "y": 4.800881006778533
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 1.67319098457435,
-        "y": 4.110320284699318
-      },
-      "prevControl": {
-        "x": 3.043297746144722,
-        "y": 4.085409252669039
+        "x": 1.9700146102472462,
+        "y": 3.35
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "EndPointOficial3"
     }
   ],
   "rotationTargets": [],
   "constraintZones": [
     {
-      "name": "PegarBlocos",
-      "minWaypointRelativePos": 4.049493813273342,
-      "maxWaypointRelativePos": 5.0,
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 3.8132854578096946,
+      "maxWaypointRelativePos": 4.0,
       "constraints": {
         "maxVelocity": 1.0,
         "maxAcceleration": 1.0,
-        "maxAngularVelocity": 300.0,
-        "maxAngularAcceleration": 350.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    },
-    {
-      "name": "Constraints Zone",
-      "minWaypointRelativePos": 4.994375703037123,
-      "maxWaypointRelativePos": 5.858267716535433,
-      "constraints": {
-        "maxVelocity": 2.0,
-        "maxAcceleration": 2.0,
         "maxAngularVelocity": 100.0,
         "maxAngularAcceleration": 100.0,
         "nominalVoltage": 12.0,
@@ -149,24 +104,13 @@
           "name": "Intake"
         }
       }
-    },
-    {
-      "name": "LevantarElevador",
-      "waypointRelativePos": 5.331833520809899,
-      "endWaypointRelativePos": null,
-      "command": {
-        "type": "named",
-        "data": {
-          "name": "LevantarElevador"
-        }
-      }
     }
   ],
   "globalConstraints": {
     "maxVelocity": 2.0,
     "maxAcceleration": 2.0,
-    "maxAngularVelocity": 540.0,
-    "maxAngularAcceleration": 720.0,
+    "maxAngularVelocity": 340.0,
+    "maxAngularAcceleration": 420.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
