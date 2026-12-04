@@ -8,7 +8,7 @@ import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 import com.revrobotics.spark.config.SparkMaxConfig;
 
-import frc.robot.subsystems.elevator.ElevatorConstants;
+
 
 public class ArmIOSparkMax implements ArmIO{
 
@@ -20,8 +20,8 @@ public class ArmIOSparkMax implements ArmIO{
         SparkMaxConfig motorConfig = new SparkMaxConfig();
 
         motorConfig.idleMode(IdleMode.kBrake).smartCurrentLimit(40);
-        motorConfig.encoder.positionConversionFactor(ElevatorConstants.METERS_PER_MOTOR_ROTATION)
-        .velocityConversionFactor(ElevatorConstants.METERS_PER_MOTOR_ROTATION / 60.0);
+        motorConfig.encoder.positionConversionFactor(ArmConstants.METERS_PER_MOTOR_ROTATION)
+        .velocityConversionFactor(ArmConstants.METERS_PER_MOTOR_ROTATION / 60.0);
 
         motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }

@@ -6,8 +6,6 @@ import java.util.Set;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ElevatorFeedforward;
 import edu.wpi.first.math.controller.ProfiledPIDController;
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase; 
@@ -66,13 +64,9 @@ public class Elevator extends SubsystemBase{
         Logger.recordOutput("Elevator/FeedforwardVolts", ffOutput);
         Logger.recordOutput("Elevator/ScoringMode", currentMode.toString());
 
-        
-        double h = inputs.positionMeters - ElevatorConstants.POSITION_OFFSET_METERS;
-        Logger.recordOutput("Robo/Componentes", new Pose3d[] {
-            new Pose3d(0, 0, h / ElevatorConstants.STAGE_MULTIPLIER, new Rotation3d()), 
-            new Pose3d(0, 0, h, new Rotation3d()),                                      
-            new Pose3d(0, 0, h, new Rotation3d())   
-        });
+
+        // As poses do modelo 3D (Robo/Componentes) agora sao publicadas no RobotContainer,
+        // porque dependem do elevador e do braco ao mesmo tempo.
     }
 
     public void setScoringMode(ScoringMode mode){

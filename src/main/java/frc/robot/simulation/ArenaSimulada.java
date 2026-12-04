@@ -32,9 +32,10 @@ public class ArenaSimulada {
   private static final double ELEVADOR_EMBAIXO = 0.03; 
   private static final int CAPACIDADE = 3; 
   
-  private static final double CAIXA_X = 0.185;
-  private static final double CAIXA_Y = -0.03;
-  private static final double CAIXA_FUNDO_Z = 0.23;
+  // Caixote novo (CAD de 04/12): posicao do bloco com o elevador embaixo e o braco recolhido
+  private static final double CAIXA_X = 0.057;
+  private static final double CAIXA_Y = -0.062;
+  private static final double CAIXA_FUNDO_Z = 0.577;
 
   
   private static final int PONTOS_MESA = 1;
@@ -291,8 +292,9 @@ public class ArenaSimulada {
   
   private Transform3d posicaoNaCaixa(int i) {
     double x = CAIXA_X + extensaoBraco.getAsDouble();
-    double z = CAIXA_FUNDO_Z + alturaElevador.getAsDouble() + i * ALTURA_BLOCO + ALTURA_BLOCO / 2;
-    return new Transform3d(x, CAIXA_Y, z, new Rotation3d(0, 0, Math.PI / 2)); 
+    // O 1o bloco fica no alto do caixote; os seguintes entram por baixo dele
+    double z = CAIXA_FUNDO_Z + alturaElevador.getAsDouble() - i * ALTURA_BLOCO + ALTURA_BLOCO / 2;
+    return new Transform3d(x, CAIXA_Y, z, new Rotation3d()); // comprido para a frente
   }
 
   private static boolean dentroDoChassi(double xLocal, double yLocal) {
