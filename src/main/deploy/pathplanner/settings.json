@@ -3,7 +3,8 @@
   "robotLength": 0.9,
   "holonomicMode": false,
   "pathFolders": [
-    "New Folder"
+    "PontuarPorCima - BLUE",
+    "PontuarPorCima - RED"
   ],
   "autoFolders": [],
   "defaultMaxVel": 2.0,

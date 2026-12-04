@@ -1,0 +1,66 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 1.1,
+        "y": 3.35
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.418918998448291,
+        "y": 3.35
+      },
+      "isLocked": false,
+      "linkedName": "EndPointOficial3"
+    },
+    {
+      "anchor": {
+        "x": 1.65,
+        "y": 4.15
+      },
+      "prevControl": {
+        "x": 1.3017228508094105,
+        "y": 4.15
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "LevantarMesa",
+      "waypointRelativePos": 0.29802513464991,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "LevantarMesa"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 400.0,
+    "maxAngularAcceleration": 450.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": true,
+  "folder": "PontuarPorCima - BLUE",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}

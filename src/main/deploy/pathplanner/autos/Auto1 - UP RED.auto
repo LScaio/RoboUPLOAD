@@ -1,0 +1,156 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "sequential",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "PontuarPorCima1 - RED"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "AlinharID4"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "SoltarBlocos"
+                }
+              },
+              {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "GirarPara180"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "ResetarElevador"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "PontuarPorCima2 - RED"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "AlinharID5"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "SoltarBlocos"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "PontuarPorCima3 - RED"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "PontuarPorCima4 - RED"
+                }
+              },
+              {
+                "type": "sequential",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "AlinharID6"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "SoltarBlocos"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "PontuarPorCima5 - RED"
+                }
+              },
+              {
+                "type": "sequential",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "AlinharDoca"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "SoltarBlocos"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "PontuarPorCima6 - RED"
+                }
+              },
+              {
+                "type": "sequential",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "AlinharDoca"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "SoltarBlocos"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}

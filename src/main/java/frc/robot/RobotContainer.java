@@ -37,6 +37,7 @@ import frc.robot.subsystems.intake.IntakeIOSparkMax;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.Elevator.ScoringMode;
 import frc.robot.simulation.ArenaSimulada;
+import frc.robot.simulation.FieldConstants;
 import frc.robot.subsystems.elevator.ElevatorConstants;
 
 import org.littletonrobotics.junction.Logger;
@@ -55,7 +56,7 @@ public class RobotContainer {
 
   private ArenaSimulada arenaSimulada = null;
 
-  CommandXboxController controle = new CommandXboxController(0);
+  CommandXboxController controle = new CommandXboxController(Constants.CONTROLE_PILOTO);
 
   private final SendableChooser<Command> autos;
 
@@ -80,15 +81,29 @@ public class RobotContainer {
     }
     
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
-    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 0));
+    NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(3));
+    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(3));
+    NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(3));
+    
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
-    NamedCommands.registerCommand("ModoMesa", elevator.setScoringModeCommand(ScoringMode.TABLE));
-    NamedCommands.registerCommand("LevantarElevador", elevator.goToUnloadPositionCommand());
-    NamedCommands.registerCommand("PontuarComElevador", elevator.goToScorePositionCommand());
+    NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.80));
+    NamedCommands.registerCommand("AlinharID4", Alinhar.comTag(tracao, 4, 0.80));
+    NamedCommands.registerCommand("AlinharID5", Alinhar.comTag(tracao, 5, 0.80));
+    NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 6, 0.80));
+
+    NamedCommands.registerCommand("AlinharDoca", Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
+    
+    NamedCommands.registerCommand("LevantarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
+    NamedCommands.registerCommand("PontuarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
+    NamedCommands.registerCommand("LevantarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
+    NamedCommands.registerCommand("PontuarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
-    autos = AutoBuilder.buildAutoChooser("Auto1 - UP");
+    NamedCommands.registerCommand("Intake", intake.startEnd(() -> intake.setMode(true),() -> intake.setMode(false)));
+    NamedCommands.registerCommand("SoltarBlocos", Commands.runOnce(arenaSimulada::soltar));
+
+    autos = AutoBuilder.buildAutoChooser("Auto1 - UP RED");
     SmartDashboard.putData("autos", autos);
 
     configureBindings();
@@ -100,8 +115,6 @@ public class RobotContainer {
           double rotacao = MathUtil.applyDeadband(-controle.getRightX() * 0.8, 0.1);
           tracao.arcade(speed, rotacao);
         }));
-//-------------------------------------------------------------------------------
-    controle.leftBumper().whileTrue(Alinhar.comTag(tracao, 1, 0.80));
 //-------------------------------------------------------------------------------    
     // controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
     // controle.povDown().whileTrue(MedirTrackwidth.medir(tracao));
@@ -114,12 +127,15 @@ public class RobotContainer {
 //-------------------------------------------------------------------------------
     controle.a().onTrue(intake.setAlterModeCommand());
 //-------------------------------------------------------------------------------
+    controle.rightBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_TABLE));
+    controle.leftBumper().whileTrue(Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
+//-------------------------------------------------------------------------------
     controle.povLeft().onTrue(arm.setAlterModeCommand());
+//--------------------------------------------------------------------------------  
     if (arenaSimulada != null) {
-      controle.rightBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
+    controle.rightBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
   }
 }
-
   private Command lastAuto = null;
 
   public void positionAtTheBeginningOfTheAuto() {
@@ -129,7 +145,7 @@ public class RobotContainer {
     }
     lastAuto = auto;
   }
-
+  
   /** Poses das 4 partes que se mexem no modelo 3D (pasta Robot_FederalForce do AdvantageScope). */
   public void publicarComponentes() {
     double h = elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS; // quanto o carro subiu

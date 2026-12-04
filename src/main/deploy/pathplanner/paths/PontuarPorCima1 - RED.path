@@ -1,0 +1,136 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 0.5123873873873874,
+        "y": 6.503378378378378
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.8446179165291618,
+        "y": 6.503378378378378
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.7027027027027029,
+        "y": 2.0653153153153148
+      },
+      "prevControl": {
+        "x": 1.1114864864864864,
+        "y": 2.0653153153153148
+      },
+      "nextControl": {
+        "x": 2.6960710631906633,
+        "y": 2.0653153153153148
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.9414414414414423,
+        "y": 2.0653153153153148
+      },
+      "prevControl": {
+        "x": 3.3154988550491513,
+        "y": 2.0653153153153148
+      },
+      "nextControl": {
+        "x": 4.78494674500692,
+        "y": 2.0653153153153148
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.368243243243244,
+        "y": 2.8378378378378373
+      },
+      "prevControl": {
+        "x": 4.837020115819558,
+        "y": 2.8378378378378373
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [
+    {
+      "name": "PegarBlocos",
+      "minWaypointRelativePos": 1.1149012567324954,
+      "maxWaypointRelativePos": 2.208258527827648,
+      "constraints": {
+        "maxVelocity": 1.0,
+        "maxAcceleration": 0.75,
+        "maxAngularVelocity": 300.0,
+        "maxAngularAcceleration": 30.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "Alinhasr",
+      "minWaypointRelativePos": 2.418312387791741,
+      "maxWaypointRelativePos": 3.0,
+      "constraints": {
+        "maxVelocity": 2.0,
+        "maxAcceleration": 2.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Intake",
+      "waypointRelativePos": 1.0287253141831239,
+      "endWaypointRelativePos": 2.208258527827646,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
+    {
+      "name": "LevantarMesa",
+      "waypointRelativePos": 2.4183123877917354,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "LevantarMesa"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.5,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "PontuarPorCima - RED",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": false
+}

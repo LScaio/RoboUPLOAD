@@ -1,0 +1,136 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 0.8,
+        "y": 1.15
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.2770270270270272,
+        "y": 1.7657657657657648
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.0979729729729737,
+        "y": 4.516891891891891
+      },
+      "prevControl": {
+        "x": 2.4121621621621627,
+        "y": 4.170045045045044
+      },
+      "nextControl": {
+        "x": 3.9903393369243685,
+        "y": 4.9682036161891485
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.4459459459459465,
+        "y": 4.847972972972973
+      },
+      "prevControl": {
+        "x": 4.019707207207207,
+        "y": 4.863738738738739
+      },
+      "nextControl": {
+        "x": 4.872184684684686,
+        "y": 4.832207207207206
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.9493243243243246,
+        "y": 3.4290540540540535
+      },
+      "prevControl": {
+        "x": 5.3524774774774775,
+        "y": 3.9020270270270263
+      },
+      "nextControl": {
+        "x": 2.34990566482778,
+        "y": 2.889924168830499
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.35,
+        "y": 1.275
+      },
+      "prevControl": {
+        "x": 1.35,
+        "y": 2.2836394311897608
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "ResetarElevador",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "ResetarElevador"
+        }
+      }
+    },
+    {
+      "name": "Intake",
+      "waypointRelativePos": 0.6319569120287253,
+      "endWaypointRelativePos": 3.4470377019748644,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
+    {
+      "name": "LevantarDoca",
+      "waypointRelativePos": 3.6768402154398565,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "LevantarMesa"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "PontuarPorCima - BLUE",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}
