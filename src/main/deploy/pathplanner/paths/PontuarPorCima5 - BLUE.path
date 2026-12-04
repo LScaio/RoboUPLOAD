@@ -16,12 +16,28 @@
     },
     {
       "anchor": {
-        "x": 1.35,
-        "y": 1.0
+        "x": 1.1824324324324325,
+        "y": 2.2702702702702697
       },
       "prevControl": {
-        "x": 1.35,
-        "y": 2.232919356980209
+        "x": 1.079954954954955,
+        "y": 2.672297297297297
+      },
+      "nextControl": {
+        "x": 1.2441833587032736,
+        "y": 2.028016636438508
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 0.85,
+        "y": 1.45
+      },
+      "prevControl": {
+        "x": 0.8513513513513514,
+        "y": 2.0653153153153148
       },
       "nextControl": null,
       "isLocked": false,
@@ -60,9 +76,20 @@
   "pointTowardsZones": [],
   "eventMarkers": [
     {
+      "name": "ResetarElevador",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "ResetarElevador"
+        }
+      }
+    },
+    {
       "name": "Intake",
-      "waypointRelativePos": 0.0,
-      "endWaypointRelativePos": 0.5960502692998192,
+      "waypointRelativePos": 0.04308797127468582,
+      "endWaypointRelativePos": 1.6876122082585272,
       "command": {
         "type": "named",
         "data": {
@@ -72,7 +99,7 @@
     },
     {
       "name": "LevantarDoca",
-      "waypointRelativePos": 0.6750448833034097,
+      "waypointRelativePos": 2.0,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
@@ -95,7 +122,7 @@
     "rotation": 0.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "PontuarPorCima - BLUE",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

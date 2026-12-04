@@ -3,57 +3,57 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.447777777777251,
-        "y": 6.471111111111803
+        "x": 0.5123873873873874,
+        "y": 6.503378378378378
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.39,
-        "y": 5.53
-      },
-      "isLocked": false,
-      "linkedName": "StartPoint"
-    },
-    {
-      "anchor": {
-        "x": 5.234234234234235,
-        "y": 2.0810810810810807
-      },
-      "prevControl": {
-        "x": 5.873169538959154,
-        "y": 2.0889691712628697
-      },
-      "nextControl": {
-        "x": 3.318693693693694,
-        "y": 2.057432432432432
+        "x": 1.8446179165291618,
+        "y": 6.503378378378378
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.753333333333334,
-        "y": 2.2555555555555546
+        "x": 1.7027027027027029,
+        "y": 2.0653153153153148
       },
       "prevControl": {
-        "x": 3.1746367345063695,
-        "y": 1.9795017845916423
+        "x": 1.1114864864864864,
+        "y": 2.0653153153153148
       },
       "nextControl": {
-        "x": 2.2544483985765127,
-        "y": 2.5824436536180304
+        "x": 2.6960710631906633,
+        "y": 2.0653153153153148
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.7147093712930015,
-        "y": 2.84
+        "x": 3.9414414414414423,
+        "y": 2.0653153153153148
       },
       "prevControl": {
-        "x": 2.330028849798433,
-        "y": 2.84
+        "x": 3.3154988550491513,
+        "y": 2.0653153153153148
+      },
+      "nextControl": {
+        "x": 4.78494674500692,
+        "y": 2.0653153153153148
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.368243243243244,
+        "y": 2.8378378378378373
+      },
+      "prevControl": {
+        "x": 4.837020115819558,
+        "y": 2.8378378378378373
       },
       "nextControl": null,
       "isLocked": false,
@@ -63,40 +63,27 @@
   "rotationTargets": [],
   "constraintZones": [
     {
-      "name": "PrimeiraReta",
-      "minWaypointRelativePos": 0.0,
-      "maxWaypointRelativePos": 1.0099667774086376,
+      "name": "PegarBlocos",
+      "minWaypointRelativePos": 1.1149012567324954,
+      "maxWaypointRelativePos": 2.208258527827648,
       "constraints": {
-        "maxVelocity": 2.0,
-        "maxAcceleration": 2.5,
-        "maxAngularVelocity": 520.0,
-        "maxAngularAcceleration": 740.0,
+        "maxVelocity": 1.0,
+        "maxAcceleration": 0.75,
+        "maxAngularVelocity": 300.0,
+        "maxAngularAcceleration": 30.0,
         "nominalVoltage": 12.0,
         "unlimited": false
       }
     },
     {
-      "name": "PegarBlocos",
-      "minWaypointRelativePos": 0.9833887043189377,
-      "maxWaypointRelativePos": 1.67,
+      "name": "Alinhasr",
+      "minWaypointRelativePos": 2.418312387791741,
+      "maxWaypointRelativePos": 3.0,
       "constraints": {
-        "maxVelocity": 0.75,
-        "maxAcceleration": 0.75,
+        "maxVelocity": 2.0,
+        "maxAcceleration": 2.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    },
-    {
-      "name": "CurvaAlinhar",
-      "minWaypointRelativePos": 0,
-      "maxWaypointRelativePos": 0,
-      "constraints": {
-        "maxVelocity": 2.0,
-        "maxAcceleration": 2.5,
-        "maxAngularVelocity": 400.0,
-        "maxAngularAcceleration": 450.0,
         "nominalVoltage": 12.0,
         "unlimited": false
       }
@@ -106,8 +93,8 @@
   "eventMarkers": [
     {
       "name": "Intake",
-      "waypointRelativePos": 1.0393700787401574,
-      "endWaypointRelativePos": 2.024746906636671,
+      "waypointRelativePos": 1.0287253141831239,
+      "endWaypointRelativePos": 2.208258527827646,
       "command": {
         "type": "named",
         "data": {
@@ -117,7 +104,7 @@
     },
     {
       "name": "LevantarMesa",
-      "waypointRelativePos": 2.449943757030354,
+      "waypointRelativePos": 2.4183123877917354,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
@@ -129,9 +116,9 @@
   ],
   "globalConstraints": {
     "maxVelocity": 2.0,
-    "maxAcceleration": 2.0,
-    "maxAngularVelocity": 350.0,
-    "maxAngularAcceleration": 400.0,
+    "maxAcceleration": 2.5,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
@@ -140,7 +127,7 @@
     "rotation": 0.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "PontuarPorCima - RED",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

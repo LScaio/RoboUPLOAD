@@ -18,7 +18,7 @@ public class ArenaFisica {
   public ArenaFisica() {
 
     Caixa mesaAzul = new Caixa("MESA Azul", 0.0, 2.50, 0.60, 4.50);
-    Caixa docaAzul = new Caixa("DOCA Azul", 1.15, 0.0, 2.35, 0.40);
+    Caixa docaAzul = new Caixa("DOCA Azul", 0.60, 0.0, 2.60, 0.60);
 
     solidos = List.of(
         mesaAzul, espelhar(mesaAzul, "MESA Vermelha"),

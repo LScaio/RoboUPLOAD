@@ -16,16 +16,16 @@
     },
     {
       "anchor": {
-        "x": 4.620996441281139,
-        "y": 3.304863582443653
+        "x": 4.438063063063064,
+        "y": 3.2240990990990985
       },
       "prevControl": {
-        "x": 4.734182970442355,
-        "y": 2.603107101644116
+        "x": 4.55124959222428,
+        "y": 2.5223426182995614
       },
       "nextControl": {
-        "x": 4.454922894424674,
-        "y": 4.3345195729537345
+        "x": 4.271989516206599,
+        "y": 4.2537550896091805
       },
       "isLocked": false,
       "linkedName": null
@@ -48,11 +48,11 @@
     },
     {
       "anchor": {
-        "x": 1.7,
+        "x": 1.6,
         "y": 3.5
       },
       "prevControl": {
-        "x": 2.319970261228719,
+        "x": 2.2199702612287195,
         "y": 3.5
       },
       "nextControl": null,
@@ -61,34 +61,7 @@
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [
-    {
-      "name": "Saida",
-      "minWaypointRelativePos": 0.71541057367829,
-      "maxWaypointRelativePos": 0,
-      "constraints": {
-        "maxVelocity": 2.0,
-        "maxAcceleration": 2.5,
-        "maxAngularVelocity": 540.0,
-        "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    },
-    {
-      "name": "Virar + Fim",
-      "minWaypointRelativePos": 0.8166479190101236,
-      "maxWaypointRelativePos": 2.902137232845896,
-      "constraints": {
-        "maxVelocity": 1.5,
-        "maxAcceleration": 2.0,
-        "maxAngularVelocity": 300.0,
-        "maxAngularAcceleration": 350.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    }
-  ],
+  "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [
     {
@@ -116,9 +89,9 @@
   ],
   "globalConstraints": {
     "maxVelocity": 2.0,
-    "maxAcceleration": 2.5,
-    "maxAngularVelocity": 300.0,
-    "maxAngularAcceleration": 400.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 400.0,
+    "maxAngularAcceleration": 450.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
@@ -127,7 +100,7 @@
     "rotation": 0.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "PontuarPorCima - BLUE",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

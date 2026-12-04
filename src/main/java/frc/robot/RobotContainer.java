@@ -77,19 +77,22 @@ public class RobotContainer {
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
     NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.80));
+    NamedCommands.registerCommand("AlinharID4", Alinhar.comTag(tracao, 4, 0.80));
+    NamedCommands.registerCommand("AlinharID5", Alinhar.comTag(tracao, 5, 0.80));
+    NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 6, 0.80));
 
-    NamedCommands.registerCommand("AlinharDocaAzul4", Alinhar.comPose(tracao,() -> FieldConstants.forDockSpace(1.32)));
+    NamedCommands.registerCommand("AlinharDoca", Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
     
     NamedCommands.registerCommand("LevantarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
     NamedCommands.registerCommand("PontuarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
-    NamedCommands.registerCommand("LevantarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToUnloadPositionCommand()));
+    NamedCommands.registerCommand("LevantarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
     NamedCommands.registerCommand("PontuarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
     NamedCommands.registerCommand("Intake", intake.startEnd(() -> intake.setMode(true),() -> intake.setMode(false)));
     NamedCommands.registerCommand("SoltarBlocos", Commands.runOnce(arenaSimulada::soltar));
 
-    autos = AutoBuilder.buildAutoChooser("Auto1 - UP");
+    autos = AutoBuilder.buildAutoChooser("Auto1 - UP RED");
     SmartDashboard.putData("autos", autos);
 
     configureBindings();

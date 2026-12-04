@@ -1,0 +1,138 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima1 - BLUE"
+          }
+        },
+        {
+          "type": "sequential",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "AlinharID1"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "SoltarBlocos"
+                }
+              },
+              {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "GirarPara0"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "ResetarElevador"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima2 - BLUE"
+          }
+        },
+        {
+          "type": "sequential",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "AlinharID2"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "SoltarBlocos"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima3 - BLUE"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima4 - BLUE"
+          }
+        },
+        {
+          "type": "sequential",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "AlinharID3"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "SoltarBlocos"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima5 - BLUE"
+          }
+        },
+        {
+          "type": "sequential",
+          "data": {
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "AlinharDoca"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "SoltarBlocos"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}
