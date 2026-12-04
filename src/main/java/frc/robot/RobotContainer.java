@@ -85,12 +85,12 @@ public class RobotContainer {
     NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(3));
     NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(3));
     
-    NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
-    NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
-    NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.80));
-    NamedCommands.registerCommand("AlinharID4", Alinhar.comTag(tracao, 4, 0.80));
-    NamedCommands.registerCommand("AlinharID5", Alinhar.comTag(tracao, 5, 0.80));
-    NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 6, 0.80));
+    NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.60));
+    NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.60));
+    NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.60));
+    NamedCommands.registerCommand("AlinharID4", Alinhar.comTag(tracao, 4, 0.60));
+    NamedCommands.registerCommand("AlinharID5", Alinhar.comTag(tracao, 5, 0.60));
+    NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 6, 0.60));
 
     NamedCommands.registerCommand("AlinharDoca", Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
     
@@ -101,6 +101,7 @@ public class RobotContainer {
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
     NamedCommands.registerCommand("Intake", intake.startEnd(() -> intake.setMode(true),() -> intake.setMode(false)));
+    NamedCommands.registerCommand("Arm", arm.startEnd(() -> arm.setMode(true),() -> arm.setMode(false)));
     NamedCommands.registerCommand("SoltarBlocos", Commands.runOnce(arenaSimulada::soltar));
 
     autos = AutoBuilder.buildAutoChooser("Auto1 - UP RED");
@@ -133,7 +134,7 @@ public class RobotContainer {
     controle.povLeft().onTrue(arm.setAlterModeCommand());
 //--------------------------------------------------------------------------------  
     if (arenaSimulada != null) {
-    controle.rightBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
+    controle.povRight().onTrue(Commands.runOnce(arenaSimulada::soltar));
   }
 }
   private Command lastAuto = null;

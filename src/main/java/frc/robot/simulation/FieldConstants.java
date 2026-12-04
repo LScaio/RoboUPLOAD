@@ -27,8 +27,8 @@ public final class FieldConstants {
   public static final double[] POSES_DOCK_BLUE_X = {0.85, 1.35, 1.85, 2.35};
   public static final double[] POSES_DOCK_RED_X = {4.65, 5.15, 5.65, 6.15};
 
-  public static final double DISTANCE_DOCA = 0.6;
-  public static final double DISTANCE_MESA = 0.8;
+  public static final double DISTANCE_DOCA = 0.4;
+  public static final double DISTANCE_MESA = 0.6;
   
   public static final AprilTagFieldLayout tags = carregarTags();
   
