@@ -52,7 +52,7 @@
         "y": 4.240990990990991
       },
       "prevControl": {
-        "x": 3.466485308112836,
+        "x": 3.4664853081128366,
         "y": 5.121802186506768
       },
       "nextControl": {
@@ -87,7 +87,7 @@
       "command": {
         "type": "named",
         "data": {
-          "name": "ResetarElevador"
+          "name": "Recolher"
         }
       }
     },

@@ -16,6 +16,8 @@ public class Constants {
     public static final int TEAM_NUMBER = 10466;
 
     public static final int CONTROLE_PILOTO = 0;
+    
+    public static final int TEMPO_AUTONOMO = 40;
 
     public enum Mode {
     REAL,
