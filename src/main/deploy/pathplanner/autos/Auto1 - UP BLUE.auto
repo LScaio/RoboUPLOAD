@@ -23,19 +23,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "Arm"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "SoltarBlocos"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "Arm"
+                  "name": "PontuarBraco"
                 }
               },
               {
@@ -51,7 +39,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "ResetarElevador"
+                        "name": "Recolher"
                       }
                     }
                   ]
@@ -79,13 +67,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "Arm"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "SoltarBlocos"
+                  "name": "PontuarBraco"
                 }
               }
             ]
@@ -116,13 +98,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "Arm"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "SoltarBlocos"
+                  "name": "PontuarBraco"
                 }
               }
             ]
@@ -147,13 +123,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "Arm"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "SoltarBlocos"
+                  "name": "PontuarBraco"
                 }
               }
             ]
@@ -166,21 +136,22 @@
           }
         },
         {
-          "type": "named",
+          "type": "sequential",
           "data": {
-            "name": "AlinharDoca"
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "Arm"
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "SoltarBlocos"
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "AlinharDoca"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "PontuarBraco"
+                }
+              }
+            ]
           }
         }
       ]
