@@ -129,7 +129,7 @@
   ],
   "globalConstraints": {
     "maxVelocity": 2.0,
-    "maxAcceleration": 2.0,
+    "maxAcceleration": 2.5,
     "maxAngularVelocity": 350.0,
     "maxAngularAcceleration": 400.0,
     "nominalVoltage": 12.0,

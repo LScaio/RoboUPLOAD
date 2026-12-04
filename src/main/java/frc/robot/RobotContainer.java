@@ -70,9 +70,9 @@ public class RobotContainer {
     }
     
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
-    NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0));
-    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180));
-    NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90));
+    NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(3));
+    NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(3));
+    NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(3));
     
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));

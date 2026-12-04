@@ -128,6 +128,18 @@
               }
             ]
           }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima6 - BLUE"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "AlinharDoca"
+          }
         }
       ]
     }

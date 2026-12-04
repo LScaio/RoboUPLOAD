@@ -21,6 +21,8 @@ public class Alinhar {
 
     private static final PathConstraints LIMITS = new PathConstraints(1.5, 1.5, Math.toRadians(270), Math.toRadians(540));
 
+    private static final double DISTANCE_MIN_PATH = 0.30;
+
     private Alinhar() {}
  
     public static Pose2d poseDeParada(int idTag,double distanciaMetros) {
@@ -29,16 +31,7 @@ public class Alinhar {
     }
     
     public static Command comTag(Drive tracao, int idTag, double distanciaMetros) {
-        return Commands.defer(() -> {
-            Pose2d parada = poseDeParada(idTag, distanciaMetros);
-            Pose2d atual = tracao.getPose();
-            Rotation2d direcao = parada.getTranslation().minus(atual.getTranslation()).getAngle();
-
-            PathPlannerPath caminho = new PathPlannerPath(PathPlannerPath.waypointsFromPoses(new Pose2d(atual.getTranslation(), direcao), parada),LIMITS, null, new GoalEndState(0.0, parada.getRotation()));
-            caminho.preventFlipping = true;
-
-            return Commands.sequence(new GirarPara(tracao, direcao.getDegrees()).withTimeout(3),AutoBuilder.followPath(caminho), new GirarPara(tracao, parada.getRotation().getDegrees()).withTimeout(3));
-        }, Set.of(tracao));
+        return comPose(tracao, () -> poseDeParada(idTag, distanciaMetros));
     }
 
     public static Command comPose(Drive tracao, Supplier<Pose2d> target) {
@@ -46,6 +39,11 @@ public class Alinhar {
             Pose2d parada = target.get();
             Pose2d atual = tracao.getPose();
             Rotation2d direcao = parada.getTranslation().minus(atual.getTranslation()).getAngle();
+
+            double distance = atual.getTranslation().getDistance(parada.getTranslation());
+            if (distance < DISTANCE_MIN_PATH) {
+                return Commands.sequence(new GirarPara(tracao, direcao.getDegrees()).withTimeout(2), new AndarReto(tracao, distance).withTimeout(2), new GirarPara(tracao, parada.getRotation().getDegrees()).withTimeout(2));
+            }
 
             PathPlannerPath caminho = new PathPlannerPath(PathPlannerPath.waypointsFromPoses(new Pose2d(atual.getTranslation(), direcao), parada), LIMITS, null, new GoalEndState(0.0, parada.getRotation()));
             caminho.preventFlipping = true;
