@@ -117,10 +117,13 @@ public class ArenaSimulada {
       baias.add(new Baia("MESA Vermelha", comprimento - 0.60, y - 0.33, comprimento - 0.10, y + 0.33,
           FieldConstants.HEIGHT_TABLE_METERS, PONTOS_MESA));
     }
-    for (double x : new double[] {1.30, 1.60, 1.90, 2.20}) { 
-      baias.add(new Baia("DOCA Azul", x - 0.15, 0.045, x + 0.15, 0.40,
+     double meiaBaiaDoca = 0.244;
+    for (double x : FieldConstants.POSES_DOCK_BLUE_X) {
+      baias.add(new Baia("DOCA Azul", x - meiaBaiaDoca, 0.045, x + meiaBaiaDoca, FieldConstants.POSE_DOCK_Y,
           FieldConstants.HEIGHT_DOCK_METERS, PONTOS_DOCA));
-      baias.add(new Baia("DOCA Vermelha", comprimento - x - 0.15, 0.045, comprimento - x + 0.15, 0.40,
+    }
+    for (double x : FieldConstants.POSES_DOCK_RED_X) {
+      baias.add(new Baia("DOCA Vermelha", x - meiaBaiaDoca, 0.045, x + meiaBaiaDoca, FieldConstants.POSE_DOCK_Y,
           FieldConstants.HEIGHT_DOCK_METERS, PONTOS_DOCA));
     }
   }
