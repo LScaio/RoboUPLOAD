@@ -59,7 +59,9 @@ public class RobotContainer {
 
   private ArenaSimulada arenaSimulada = null;
 
-  CommandXboxController controle = new CommandXboxController(Constants.CONTROLE_PILOTO);
+  CommandXboxController pilotControl = new CommandXboxController(Constants.PILOT_CONTROL); 
+  CommandXboxController operatorControl = new CommandXboxController(Constants.OPERATOR_CONTROL);
+
   Trigger isTableMode = new Trigger(() -> elevator.getScoringMode() == Elevator.ScoringMode.TABLE);
 
   private boolean canRetract = false;
@@ -124,10 +126,13 @@ public class RobotContainer {
 
   private void configureBindings() {
     tracao.setDefaultCommand(tracao.run(() -> {
-          double speed = MathUtil.applyDeadband(-controle.getLeftY() * 0.8, 0.1);
-          double rotacao = MathUtil.applyDeadband(-controle.getRightX() * 0.8, 0.1);
-          tracao.arcade(speed, rotacao);
-        }));
+      double speed = MathUtil.applyDeadband(-pilotControl.getLeftY() * 0.8, 0.1);
+      double rotacao = MathUtil.applyDeadband(-pilotControl.getRightX() * 0.8, 0.1);
+      tracao.arcade(speed, rotacao);
+    }));
+
+    pilotControl.rightBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_TABLE));
+    pilotControl.leftBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_DOCK));
 //-------------------------------------------------------------------------------
     new Trigger(() -> endEffector.isFull() && endEffector.hasBlockAtCorridor())
     .onTrue(
@@ -137,38 +142,37 @@ public class RobotContainer {
       Commands.waitSeconds(0.10),
       intake.reverseCommand().until(() -> !endEffector.hasBlockAtCorridor()))));
 //--------------------------------------------------------------------------------  
-    controle.a().and(isTableMode).onTrue(
-      Commands.sequence(intake.runIntakeCommand().until(endEffector::isFull),
-      elevator.goToScorePositionCommand(),
-      arm.setModeCommand(true)));
-      
-      controle.a().and(isTableMode.negate()).onTrue(
-        Commands.sequence(
+    operatorControl.a().onTrue(
+      Commands.sequence(
         intake.runIntakeCommand().until(endEffector::isFull),
         elevator.goToScorePositionCommand(),
-        arm.setModeCommand(true)));
-//--------------------------------------------------------------------------------  
-    controle.rightTrigger().onTrue(Commands.runOnce(() -> canRetract = true))
-    .whileTrue(
-      Commands.parallel(  
-      endEffector.downloadCommand(),
-      elevator.goToUnloadPositionCommand()));
-//--------------------------------------------------------------------------------  
-    controle.b().and(canRetractTrigger).onTrue(
-    Commands.sequence(
-       Commands.runOnce(() -> canRetract = false),
+        arm.setModeCommand(true)
+      )
+    );
+
+    operatorControl.rightTrigger()
+      .onTrue(Commands.runOnce(() -> canRetract = true))
+      .whileTrue(
+        Commands.parallel(
+          endEffector.downloadCommand(),
+          elevator.goToUnloadPositionCommand()
+        )
+      );
+
+    operatorControl.b().and(canRetractTrigger).onTrue(
+      Commands.sequence(
+        Commands.runOnce(() -> canRetract = false),
         arm.setModeCommand(false),
-        Commands.waitUntil(arm::atGoal),      
-        elevator.stowCommand()));
-//--------------------------------------------------------------------------------  
-    controle.povUp().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
-    controle.povDown().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
-//--------------------------------------------------------------------------------  
-    controle.rightBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_TABLE));
-    controle.leftBumper().whileTrue(Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
+        Commands.waitUntil(arm::atGoal),
+        elevator.stowCommand()
+      )
+    );
+
+    operatorControl.povUp().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
+    operatorControl.povDown().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
 //--------------------------------------------------------------------------------  
     if (arenaSimulada != null) {
-    controle.rightTrigger().onTrue(Commands.runOnce(arenaSimulada::soltar));
+    operatorControl.rightTrigger().onTrue(Commands.runOnce(arenaSimulada::soltar));
   }
 }
   private Command lastAuto = null;
