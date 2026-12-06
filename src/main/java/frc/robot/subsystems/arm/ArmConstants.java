@@ -4,7 +4,7 @@ public class ArmConstants {
 
     public static final int ID_MOTOR = 23;
 //-------------------------------------------------------------------------------
-    public static final double REDUCTION = 24.0;
+    public static final double REDUCTION = 9.0;
     public static final double STAGE_MULTIPLIER = 2.0;
     public static final double SPOOL_DIAMETER_METERS = 0.0172; 
 //-------------------------------------------------------------------------------
@@ -14,7 +14,6 @@ public class ArmConstants {
     public static final double MAX_DISTANCE_METERS = 0.60;
     public static final double POSITION_OFFSET_METERS = 0.0;
     public static final double SCORING_METERS = 0.50;
-    // CAD: quando o caixote anda 0,565 m, o estagio do meio anda 0,24 m
     public static final double MIDDLE_STAGE_FRACTION = 0.24 / 0.565;
 //-------------------------------------------------------------------------------
     public static final double TOLERANCE_METERS = 0.015;
@@ -22,7 +21,7 @@ public class ArmConstants {
     public static final double METERS_PER_MOTOR_ROTATION = (Math.PI * SPOOL_DIAMETER_METERS * STAGE_MULTIPLIER) / REDUCTION;
     public static final double SPOOL_RADIUS_METERS = SPOOL_DIAMETER_METERS / 2;
 //-------------------------------------------------------------------------------
-    public static final double P = 50.0;
+    public static final double P = 25.0;
     public static final double I = 0.0;
     public static final double D = 0.0;
 //-------------------------------------------------------------------------------

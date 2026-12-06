@@ -6,12 +6,14 @@ import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
 import edu.wpi.first.math.geometry.Translation2d;
+import frc.robot.FieldConstants;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 import org.littletonrobotics.junction.Logger;
+import frc.robot.subsystems.endEffector.EndEffectorIOSim;
 
 
 public class ArenaSimulada {
@@ -32,7 +34,7 @@ public class ArenaSimulada {
   private static final double ELEVADOR_EMBAIXO = 0.03; 
   private static final int CAPACIDADE = 3; 
   
-  // Caixote novo (CAD de 04/12): posicao do bloco com o elevador embaixo e o braco recolhido
+  
   private static final double CAIXA_X = 0.057;
   private static final double CAIXA_Y = -0.062;
   private static final double CAIXA_FUNDO_Z = 0.577;
@@ -41,6 +43,11 @@ public class ArenaSimulada {
   private static final int PONTOS_MESA = 1;
   private static final int PONTOS_DOCA = 1;
 
+  private EndEffectorIOSim endEffectorSim = null;
+
+  public void setEndEffectorSim(EndEffectorIOSim endEffectorSim) {
+  this.endEffectorSim = endEffectorSim;
+  }
   
   private static class Bloco {
     double x, y, z, giro;
@@ -230,21 +237,24 @@ public class ArenaSimulada {
 
   
   private void coletar(Pose2d robo) {
-    if (alturaElevador.getAsDouble() > ELEVADOR_EMBAIXO) return; 
+  if (alturaElevador.getAsDouble() > ELEVADOR_EMBAIXO) return; 
 
-    for (int i = 0; i < noChao.size() && naCaixa.size() < CAPACIDADE; i++) {
-      Bloco b = noChao.get(i);
-      Translation2d local = paraORobo(robo, b.x, b.y);
+  for (int i = 0; i < noChao.size() && naCaixa.size() < CAPACIDADE; i++) {
+    Bloco b = noChao.get(i);
+    Translation2d local = paraORobo(robo, b.x, b.y);
 
-      boolean naFrente = local.getX() >= INTAKE_X_MIN && local.getX() <= INTAKE_X_MAX;
-      boolean noMeio = Math.abs(local.getY()) <= INTAKE_MEIA_LARGURA;
-      if (naFrente && noMeio) {
-        noChao.remove(i);
-        naCaixa.add(b);
-        i--;
+    boolean naFrente = local.getX() >= INTAKE_X_MIN && local.getX() <= INTAKE_X_MAX;
+    boolean noMeio = Math.abs(local.getY()) <= INTAKE_MEIA_LARGURA;
+    if (naFrente && noMeio) {
+      noChao.remove(i);
+      naCaixa.add(b);
+      if (endEffectorSim != null) {
+        endEffectorSim.enfileirarDeteccaoDeBloco();
       }
+      i--;
     }
   }
+}
 
   
   private void separarBlocos() {
@@ -292,9 +302,8 @@ public class ArenaSimulada {
   
   private Transform3d posicaoNaCaixa(int i) {
     double x = CAIXA_X + extensaoBraco.getAsDouble();
-    // O 1o bloco fica no alto do caixote; os seguintes entram por baixo dele
     double z = CAIXA_FUNDO_Z + alturaElevador.getAsDouble() - i * ALTURA_BLOCO + ALTURA_BLOCO / 2;
-    return new Transform3d(x, CAIXA_Y, z, new Rotation3d()); // comprido para a frente
+    return new Transform3d(x, CAIXA_Y, z, new Rotation3d()); 
   }
 
   private static boolean dentroDoChassi(double xLocal, double yLocal) {
@@ -325,4 +334,6 @@ public class ArenaSimulada {
   private static Translation2d paraOCampo(Pose2d robo, double x, double y) {
     return new Translation2d(x, y).rotateBy(robo.getRotation()).plus(robo.getTranslation());
   }
+
+  
 }

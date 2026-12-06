@@ -13,7 +13,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
-
+import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.Alinhar;
 import frc.robot.commands.GirarPara;
 import frc.robot.subsystems.arm.Arm;
@@ -36,8 +36,10 @@ import frc.robot.subsystems.intake.IntakeIOSim;
 import frc.robot.subsystems.intake.IntakeIOSparkMax;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.Elevator.ScoringMode;
+import frc.robot.subsystems.endEffector.EndEffector;
+import frc.robot.subsystems.endEffector.EndEffectorIOSim;
+import frc.robot.subsystems.endEffector.EndEffectorIOSparkMax;
 import frc.robot.simulation.ArenaSimulada;
-import frc.robot.simulation.FieldConstants;
 import frc.robot.subsystems.elevator.ElevatorConstants;
 
 import org.littletonrobotics.junction.Logger;
@@ -53,10 +55,15 @@ public class RobotContainer {
   Elevator elevator;
   Intake intake;
   Arm arm;
+  EndEffector endEffector;
 
   private ArenaSimulada arenaSimulada = null;
 
   CommandXboxController controle = new CommandXboxController(Constants.CONTROLE_PILOTO);
+  Trigger isTableMode = new Trigger(() -> elevator.getScoringMode() == Elevator.ScoringMode.TABLE);
+
+  private boolean canRetract = false;
+  Trigger canRetractTrigger = new Trigger(() -> canRetract);
 
   private final SendableChooser<Command> autos;
 
@@ -65,6 +72,7 @@ public class RobotContainer {
       tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
       elevator = new Elevator(new ElevatorIOSparkMax());
       intake = new Intake(new IntakeIOSparkMax());
+      endEffector = new EndEffector(new EndEffectorIOSparkMax());
       vision = new Vision(tracao::addVisionMeasurement, new VisionIOLimelight(VisionConstats.NOME_LIMELIGHT, () -> tracao.getPose().getRotation()));
       arm = new Arm(new ArmIOSparkMax());
     }  else {
@@ -74,10 +82,13 @@ public class RobotContainer {
       elevator = new Elevator(new ElevatorIOSim());
       intake = new Intake(new IntakeIOSim());
       arm = new Arm(new ArmIOSim());
+      EndEffectorIOSim endEffectorSim = new EndEffectorIOSim();
+      endEffector = new EndEffector(endEffectorSim);
         arenaSimulada = new ArenaSimulada(
-        driveSim::getPoseReal,
-        () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
-        () -> arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS);
+      driveSim::getPoseReal,
+      () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
+      () -> arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS);
+      arenaSimulada.setEndEffectorSim(endEffectorSim);
     }
     
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
@@ -100,8 +111,10 @@ public class RobotContainer {
     NamedCommands.registerCommand("PontuarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
-    NamedCommands.registerCommand("Intake", intake.startEnd(() -> intake.setMode(true),() -> intake.setMode(false)));
+    NamedCommands.registerCommand("Intake", intake.runIntakeCommand());
+    if (arenaSimulada != null) {
     NamedCommands.registerCommand("SoltarBlocos", Commands.runOnce(arenaSimulada::soltar));
+  }
 
     autos = AutoBuilder.buildAutoChooser("Auto1 - UP RED");
     SmartDashboard.putData("autos", autos);
@@ -115,25 +128,47 @@ public class RobotContainer {
           double rotacao = MathUtil.applyDeadband(-controle.getRightX() * 0.8, 0.1);
           tracao.arcade(speed, rotacao);
         }));
-//-------------------------------------------------------------------------------    
-    // controle.povUp().whileTrue(CaracterizarFF.medir(tracao));
-    // controle.povDown().whileTrue(MedirTrackwidth.medir(tracao));
 //-------------------------------------------------------------------------------
+    new Trigger(() -> endEffector.isFull() && endEffector.hasBlockAtCorridor())
+    .onTrue(
+      Commands.parallel(
+      endEffector.ejectIntrusiveBlockCommand(),
+      Commands.sequence(
+      Commands.waitSeconds(0.10),
+      intake.reverseCommand().until(() -> !endEffector.hasBlockAtCorridor()))));
+//--------------------------------------------------------------------------------  
+    controle.a().and(isTableMode).onTrue(
+      Commands.sequence(intake.runIntakeCommand().until(endEffector::isFull),
+      elevator.goToScorePositionCommand(),
+      arm.setModeCommand(true)));
+      
+      controle.a().and(isTableMode.negate()).onTrue(
+        Commands.sequence(
+        intake.runIntakeCommand().until(endEffector::isFull),
+        elevator.goToScorePositionCommand(),
+        arm.setModeCommand(true)));
+//--------------------------------------------------------------------------------  
+    controle.rightTrigger().onTrue(Commands.runOnce(() -> canRetract = true))
+    .whileTrue(
+      Commands.parallel(  
+      endEffector.downloadCommand(),
+      elevator.goToUnloadPositionCommand()));
+//--------------------------------------------------------------------------------  
+    controle.b().and(canRetractTrigger).onTrue(
+    Commands.sequence(
+       Commands.runOnce(() -> canRetract = false),
+        arm.setModeCommand(false),
+        Commands.waitUntil(arm::atGoal),      
+        elevator.stowCommand()));
+//--------------------------------------------------------------------------------  
     controle.povUp().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
     controle.povDown().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
-    controle.y().onTrue(elevator.goToScorePositionCommand());
-    controle.x().onTrue(elevator.goToUnloadPositionCommand());      
-    controle.b().onTrue(elevator.stowCommand());
-//-------------------------------------------------------------------------------
-    controle.a().onTrue(intake.setAlterModeCommand());
-//-------------------------------------------------------------------------------
+//--------------------------------------------------------------------------------  
     controle.rightBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_TABLE));
     controle.leftBumper().whileTrue(Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
-//-------------------------------------------------------------------------------
-    controle.povLeft().onTrue(arm.setAlterModeCommand());
 //--------------------------------------------------------------------------------  
     if (arenaSimulada != null) {
-    controle.rightBumper().onTrue(Commands.runOnce(arenaSimulada::soltar));
+    controle.rightTrigger().onTrue(Commands.runOnce(arenaSimulada::soltar));
   }
 }
   private Command lastAuto = null;
@@ -146,15 +181,15 @@ public class RobotContainer {
     lastAuto = auto;
   }
   
-  /** Poses das 4 partes que se mexem no modelo 3D (pasta Robot_FederalForce do AdvantageScope). */
+  
   public void publicarComponentes() {
-    double h = elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS; // quanto o carro subiu
-    double braco = arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS;       // quanto o caixote andou
+    double h = elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS; 
+    double braco = arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS;       
     Logger.recordOutput("Robo/Componentes", new Pose3d[] {
-        new Pose3d(0, 0, h / ElevatorConstants.STAGE_MULTIPLIER, new Rotation3d()),        // model_0: estagio do elevador
-        new Pose3d(0, 0, h, new Rotation3d()),                                             // model_1: carro + base do braco
-        new Pose3d(braco * ArmConstants.MIDDLE_STAGE_FRACTION, 0, h, new Rotation3d()),    // model_2: estagio do meio
-        new Pose3d(braco, 0, h, new Rotation3d())                                          // model_3: estagio de dentro + caixote
+        new Pose3d(0, 0, h / ElevatorConstants.STAGE_MULTIPLIER, new Rotation3d()),        
+        new Pose3d(0, 0, h, new Rotation3d()),                                             
+        new Pose3d(braco * ArmConstants.MIDDLE_STAGE_FRACTION, 0, h, new Rotation3d()),    
+        new Pose3d(braco, 0, h, new Rotation3d())                                          
     });
   }
 

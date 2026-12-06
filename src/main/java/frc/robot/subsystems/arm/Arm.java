@@ -63,7 +63,7 @@ public class Arm extends SubsystemBase{
         Logger.recordOutput("Arm/PidOutputVolts", pidOutput);
 
 
-        // As poses do modelo 3D (Robo/Componentes) sao publicadas no RobotContainer.
+        
         
         if (DriverStation.isDisabled()) {
         forwardAndBackward = false;  
