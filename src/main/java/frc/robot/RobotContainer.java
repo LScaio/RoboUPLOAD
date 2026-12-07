@@ -107,16 +107,16 @@ public class RobotContainer {
 
     NamedCommands.registerCommand("AlinharDoca", Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
     
-    NamedCommands.registerCommand("LevantarMesa",Commands.parallel(Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)),elevator.goToScorePositionCommand(),arm.setModeCommand(true)));
-    NamedCommands.registerCommand("LevantarDoca",Commands.parallel(Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)),elevator.goToScorePositionCommand(),arm.setModeCommand(true)));
+    NamedCommands.registerCommand("LevantarMesa",Commands.sequence(Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)),Commands.parallel(elevator.goToScorePositionCommand(),arm.setModeCommand(true))));
+    NamedCommands.registerCommand("LevantarDoca",Commands.sequence(Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)),Commands.parallel(elevator.goToScorePositionCommand(),arm.setModeCommand(true))));
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
-    NamedCommands.registerCommand("Intake", intake.startEnd(() -> intake.runIntakeCommand(),() -> intake.stop()));
+    NamedCommands.registerCommand("Intake", Commands.waitUntil(() -> elevator.getPositionMeters() < ElevatorConstants.POSITION_OFFSET_METERS + 0.05).andThen(intake.runIntakeCommand()));
     if (arenaSimulada != null) {
     NamedCommands.registerCommand("SoltarBlocos", Commands.runOnce(arenaSimulada::soltar));
   }
     NamedCommands.registerCommand("PontuarBraco", Commands.sequence(arm.setModeCommand(true), Commands.waitUntil(() -> Math.abs(arm.getPositionMeters() - ArmConstants.SCORING_METERS) < ArmConstants.TOLERANCE_METERS).withTimeout(3),
-    Commands.runOnce(() -> { if (arenaSimulada != null) arenaSimulada.soltar(); })));
+    Commands.parallel(endEffector.downloadCommand().withTimeout(0.4),Commands.runOnce(() -> {if ( arenaSimulada != null)arenaSimulada.soltar(); }))));
     NamedCommands.registerCommand("Recolher", Commands.parallel(arm.setModeCommand(false),Commands.waitUntil(() -> Math.abs(arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS)< ArmConstants.TOLERANCE_METERS).withTimeout(2),elevator.stowCommand().withTimeout(2)));
 
     autos = AutoBuilder.buildAutoChooser("Auto1 - UP RED");

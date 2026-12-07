@@ -104,7 +104,7 @@
       "command": {
         "type": "named",
         "data": {
-          "name": "PontuarDoca"
+          "name": "LevantarDoca"
         }
       }
     }
