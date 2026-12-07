@@ -21,7 +21,7 @@ public class Superstructure {
             Commands.waitUntil(elevator::atGoal).withTimeout(2),
             arm.setModeCommand(true),
             Commands.waitUntil(() -> Math.abs(arm.getPositionMeters() - ArmConstants.SCORING_METERS) < ArmConstants.TOLERANCE_METERS).withTimeout(3),
-            Commands.parallel(endEffector.downloadCommand().withTimeout(0.4),Commands.runOnce(dropSim)));
+            Commands.parallel(endEffector.downloadCommand().withTimeout(0.4),elevator.goToUnloadPositionCommand().withTimeout(1.5),Commands.runOnce(dropSim)));
     }
 
     public static Command retract(Elevator elevator, Arm arm) {

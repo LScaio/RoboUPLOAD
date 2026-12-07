@@ -3,73 +3,57 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 6.15,
-        "y": 1.2
+        "x": 5.202272727272727,
+        "y": 5.353409090909091
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.4684684684684686,
-        "y": 1.8130630630630624
+        "x": 4.961714174060714,
+        "y": 5.4214648215755314
       },
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "aaaaaaaa"
     },
     {
       "anchor": {
-        "x": 2.6880630630630633,
-        "y": 2.8220720720720713
+        "x": 3.9454545454545458,
+        "y": 4.534090909090909
       },
       "prevControl": {
-        "x": 2.892051216808424,
-        "y": 2.0789723691425452
+        "x": 4.234078980735074,
+        "y": 5.1293788068569945
       },
       "nextControl": {
-        "x": 2.5777027027027026,
-        "y": 3.2240990990990985
+        "x": 3.818181818181818,
+        "y": 4.271590909090909
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.230855855855856,
-        "y": 5.045045045045045
+        "x": 3.9454545454545458,
+        "y": 2.6488636363636364
       },
       "prevControl": {
-        "x": 1.8206184905929477,
-        "y": 4.575257094502038
+        "x": 3.717706016714178,
+        "y": 3.3700673107081345
       },
       "nextControl": {
-        "x": 2.7195945945945947,
-        "y": 5.604729729729729
+        "x": 4.136363636363637,
+        "y": 2.044318181818182
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 4.059684684684686,
-        "y": 4.240990990990991
+        "x": 4.6,
+        "y": 1.670454545454545
       },
       "prevControl": {
-        "x": 3.4664853081128366,
-        "y": 5.121802186506768
-      },
-      "nextControl": {
-        "x": 4.579954954954956,
-        "y": 3.468468468468468
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 5.636261261261263,
-        "y": 2.0259009009009
-      },
-      "prevControl": {
-        "x": 5.502252252252253,
-        "y": 2.5855855855855845
+        "x": 4.393181818181816,
+        "y": 1.8931818181818174
       },
       "nextControl": null,
       "isLocked": false,
@@ -80,6 +64,17 @@
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [
+    {
+      "name": "Intake",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": 2.245989304812838,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
     {
       "name": "ResetarElevador",
       "waypointRelativePos": 0,
@@ -92,19 +87,8 @@
       }
     },
     {
-      "name": "Intake",
-      "waypointRelativePos": 0.1005385996409335,
-      "endWaypointRelativePos": 3.439856373429088,
-      "command": {
-        "type": "named",
-        "data": {
-          "name": "Intake"
-        }
-      }
-    },
-    {
       "name": "LevantarDoca",
-      "waypointRelativePos": 3.8994614003590664,
+      "waypointRelativePos": 2.707219251336904,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",

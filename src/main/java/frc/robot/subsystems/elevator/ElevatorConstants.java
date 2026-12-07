@@ -44,7 +44,7 @@ public class ElevatorConstants {
     public static final double MAX_VELOCITY_METERS_PER_SEC = 1.3;
     public static final double MAX_ACCELERATION_METERS_PER_SEC_SQ = 3.0;
 //-------------------------------------------------------------------------------
-    public static final double MINIMUM_ARM_HEIGHT = 0.60;
+    public static final double MINIMUM_ARM_HEIGHT = 0.30;
 
 
 

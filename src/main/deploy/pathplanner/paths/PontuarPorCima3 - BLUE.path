@@ -3,12 +3,12 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.4,
+        "x": 1.0,
         "y": 3.5
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.933557473332448,
+        "x": 1.5335574733324482,
         "y": 4.261999042022095
       },
       "isLocked": false,
@@ -48,16 +48,16 @@
     },
     {
       "anchor": {
-        "x": 3.050675675675676,
-        "y": 3.7128378378378373
+        "x": 3.0227272727272725,
+        "y": 4.15
       },
       "prevControl": {
-        "x": 3.6497747747747753,
-        "y": 3.9177927927927927
+        "x": 3.6550364118848115,
+        "y": 4.116662084051447
       },
       "nextControl": {
-        "x": 2.710433985372597,
-        "y": 3.5964393648394153
+        "x": 2.5334152334152327,
+        "y": 4.175798525798526
       },
       "isLocked": false,
       "linkedName": null
@@ -65,11 +65,11 @@
     {
       "anchor": {
         "x": 1.1,
-        "y": 3.35
+        "y": 4.15
       },
       "prevControl": {
-        "x": 1.9700146102472462,
-        "y": 3.35
+        "x": 1.9700146102472456,
+        "y": 4.150000000000002
       },
       "nextControl": null,
       "isLocked": false,
@@ -120,8 +120,8 @@
   "globalConstraints": {
     "maxVelocity": 2.0,
     "maxAcceleration": 2.0,
-    "maxAngularVelocity": 340.0,
-    "maxAngularAcceleration": 420.0,
+    "maxAngularVelocity": 500.0,
+    "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },

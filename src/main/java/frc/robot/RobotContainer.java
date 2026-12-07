@@ -93,12 +93,15 @@ public class RobotContainer {
       arenaSimulada.setEndEffectorSim(endEffectorSim);
     }
     
-    elevator.setMinimumHeight(() -> arm.getPositionMeters() > ArmConstants.RETRACT_SAFE_METERS ? ElevatorConstants.MINIMUM_ARM_HEIGHT : ElevatorConstants.MINIMUM_ARM_HEIGHT);
+    elevator.setMinimumHeight(() -> arm.getPositionMeters() > ArmConstants.RETRACT_SAFE_METERS ? ElevatorConstants.MINIMUM_ARM_HEIGHT : ElevatorConstants.MIN_HEIGHT_METERS);
     
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
     NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(3));
     NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(3));
+    NamedCommands.registerCommand("GirarPara125", new GirarPara(tracao, 125).withTimeout(3));
+    NamedCommands.registerCommand("GirarPara55", new GirarPara(tracao, 55).withTimeout(3));
     NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(3));
+    NamedCommands.registerCommand("GirarPara90", new GirarPara(tracao, 90).withTimeout(3));
     
     NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.50));
     NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.50));

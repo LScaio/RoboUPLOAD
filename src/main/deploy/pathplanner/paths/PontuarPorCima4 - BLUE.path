@@ -4,24 +4,24 @@
     {
       "anchor": {
         "x": 1.1,
-        "y": 3.35
+        "y": 4.15
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.418918998448291,
-        "y": 3.35
+        "x": 1.349967798606693,
+        "y": 4.145987561872899
       },
       "isLocked": false,
       "linkedName": "EndPointOficial3"
     },
     {
       "anchor": {
-        "x": 1.65,
-        "y": 4.15
+        "x": 1.2240674696832736,
+        "y": 4.16
       },
       "prevControl": {
-        "x": 1.3017228508094105,
-        "y": 4.15
+        "x": 0.974068722012263,
+        "y": 4.160791304572433
       },
       "nextControl": null,
       "isLocked": false,

@@ -33,7 +33,7 @@ public class ArmConstants {
 //------------------------------------------------------------------------------
 
     public static final TrapezoidProfile.Constraints STRETCH_PROFILE = new TrapezoidProfile.Constraints(MAX_VELOCITY_METERS_PER_SEC, MAX_ACCELERATION_METERS_PER_SEC_SQ);
-    public static final TrapezoidProfile.Constraints RETRACT_PROFILE = new TrapezoidProfile.Constraints(0.25, 1);
-    public static final double RETRACT_SAFE_METERS = 0.05;
+    public static final TrapezoidProfile.Constraints RETRACT_PROFILE = new TrapezoidProfile.Constraints(MAX_VELOCITY_METERS_PER_SEC, MAX_ACCELERATION_METERS_PER_SEC_SQ);
+    public static final double RETRACT_SAFE_METERS = 0.20;
 
 }

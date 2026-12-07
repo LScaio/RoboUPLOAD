@@ -25,6 +25,25 @@
                 "data": {
                   "name": "PontuarBraco"
                 }
+              },
+              {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "GirarPara0"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "Recolher"
+                      }
+                    }
+                  ]
+                }
               }
             ]
           }
@@ -49,6 +68,25 @@
                 "type": "named",
                 "data": {
                   "name": "PontuarBraco"
+                }
+              },
+              {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "GirarPara55"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "Recolher"
+                      }
+                    }
+                  ]
                 }
               }
             ]
@@ -92,25 +130,6 @@
           }
         },
         {
-          "type": "sequential",
-          "data": {
-            "commands": [
-              {
-                "type": "named",
-                "data": {
-                  "name": "AlinharDoca"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "PontuarBraco"
-                }
-              }
-            ]
-          }
-        },
-        {
           "type": "path",
           "data": {
             "pathName": "PontuarPorCima6 - BLUE"
@@ -133,6 +152,12 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorCima7 -BLUE"
           }
         }
       ]

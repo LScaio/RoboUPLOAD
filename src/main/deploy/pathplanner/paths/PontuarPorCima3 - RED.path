@@ -3,12 +3,12 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.6,
+        "x": 5.9,
         "y": 3.5
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.1159909909909915,
+        "x": 5.415990990990991,
         "y": 4.170045045045045
       },
       "isLocked": false,
@@ -49,15 +49,15 @@
     {
       "anchor": {
         "x": 5.92,
-        "y": 3.5
+        "y": 4.15
       },
       "prevControl": {
         "x": 5.4496619944539,
-        "y": 3.5
+        "y": 4.15
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "bbbbbbbbb"
     }
   ],
   "rotationTargets": [],
@@ -104,8 +104,8 @@
   "globalConstraints": {
     "maxVelocity": 2.0,
     "maxAcceleration": 2.0,
-    "maxAngularVelocity": 300.0,
-    "maxAngularAcceleration": 350.0,
+    "maxAngularVelocity": 350.0,
+    "maxAngularAcceleration": 400.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },

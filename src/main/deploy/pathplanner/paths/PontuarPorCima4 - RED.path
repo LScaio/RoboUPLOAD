@@ -4,24 +4,24 @@
     {
       "anchor": {
         "x": 5.92,
-        "y": 3.5
+        "y": 4.15
       },
       "prevControl": null,
       "nextControl": {
         "x": 5.659790479025812,
-        "y": 3.5
+        "y": 4.15
       },
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "bbbbbbbbb"
     },
     {
       "anchor": {
-        "x": 5.4,
-        "y": 4.15
+        "x": 5.8,
+        "y": 4.16
       },
       "prevControl": {
-        "x": 6.196327252562824,
-        "y": 4.15
+        "x": 6.062350437704465,
+        "y": 4.16
       },
       "nextControl": null,
       "isLocked": false,
@@ -32,17 +32,6 @@
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [
-    {
-      "name": "Intake",
-      "waypointRelativePos": 0,
-      "endWaypointRelativePos": 0.3123877917414724,
-      "command": {
-        "type": "named",
-        "data": {
-          "name": "Intake"
-        }
-      }
-    },
     {
       "name": "LevantarMesa",
       "waypointRelativePos": 0.46678635547576225,

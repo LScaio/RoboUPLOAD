@@ -27,6 +27,25 @@
                 }
               },
               {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "GirarPara180"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "Recolher"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
                 "type": "path",
                 "data": {
                   "pathName": "PontuarPorCima2 - RED"
@@ -42,6 +61,25 @@
                 "type": "named",
                 "data": {
                   "name": "PontuarBraco"
+                }
+              },
+              {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "GirarPara125"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "Recolher"
+                      }
+                    }
+                  ]
                 }
               },
               {
@@ -82,25 +120,6 @@
                 }
               },
               {
-                "type": "sequential",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "AlinharDoca"
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "PontuarBraco"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
                 "type": "path",
                 "data": {
                   "pathName": "PontuarPorCima6 - RED"
@@ -119,10 +138,22 @@
                     {
                       "type": "named",
                       "data": {
+                        "name": "LevantarDoca"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
                         "name": "PontuarBraco"
                       }
                     }
                   ]
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "PontuarPorCima7 - RED"
                 }
               }
             ]

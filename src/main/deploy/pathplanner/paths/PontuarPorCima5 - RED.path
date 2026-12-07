@@ -3,45 +3,29 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.6,
+        "x": 5.92,
         "y": 4.1
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.188063063063064,
-        "y": 4.106981981981981
+        "x": 5.6238636363636365,
+        "y": 4.319318181818182
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 5.9,
-        "y": 2.1520270270270263
+        "x": 5.202272727272727,
+        "y": 5.353409090909091
       },
       "prevControl": {
-        "x": 5.879600587106966,
-        "y": 2.482573069275277
-      },
-      "nextControl": {
-        "x": 5.9153992740518175,
-        "y": 1.9025017530392456
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 6.15,
-        "y": 1.4
-      },
-      "prevControl": {
-        "x": 6.15,
-        "y": 1.7626151306498656
+        "x": 4.836363636363636,
+        "y": 5.154545454545455
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "aaaaaaaa"
     }
   ],
   "rotationTargets": [],
@@ -49,19 +33,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [
     {
-      "name": "Intake",
-      "waypointRelativePos": 0,
-      "endWaypointRelativePos": 0.7127468581687613,
-      "command": {
-        "type": "named",
-        "data": {
-          "name": "Intake"
-        }
-      }
-    },
-    {
-      "name": "ResetarElevador",
-      "waypointRelativePos": 0,
+      "name": "Recolher",
+      "waypointRelativePos": 0.15909090909090914,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
@@ -69,24 +42,13 @@
           "name": "Recolher"
         }
       }
-    },
-    {
-      "name": "LevantarDoca",
-      "waypointRelativePos": 0.7881508078994599,
-      "endWaypointRelativePos": null,
-      "command": {
-        "type": "named",
-        "data": {
-          "name": "LevantarDoca"
-        }
-      }
     }
   ],
   "globalConstraints": {
     "maxVelocity": 2.0,
     "maxAcceleration": 2.0,
-    "maxAngularVelocity": 540.0,
-    "maxAngularAcceleration": 720.0,
+    "maxAngularVelocity": 250.0,
+    "maxAngularAcceleration": 350.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
@@ -94,11 +56,11 @@
     "velocity": 0,
     "rotation": 0.0
   },
-  "reversed": false,
+  "reversed": true,
   "folder": "PontuarPorCima - RED",
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }
