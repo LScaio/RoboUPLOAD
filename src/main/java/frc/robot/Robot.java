@@ -65,7 +65,7 @@ public class Robot extends LoggedRobot {
   public void autonomousInit() {
     System.out.println("Autonomo começou");
     commandAutonomos = robotContainer.getAutonomousCommand();
-    timer.reset();
+    timer.restart();
     if(commandAutonomos != null) {
       CommandScheduler.getInstance().schedule(commandAutonomos);
     }

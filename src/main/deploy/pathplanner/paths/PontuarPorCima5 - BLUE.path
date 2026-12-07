@@ -88,7 +88,7 @@
     },
     {
       "name": "Intake",
-      "waypointRelativePos": 0.04308797127468582,
+      "waypointRelativePos": 0.5047619047619043,
       "endWaypointRelativePos": 1.6876122082585272,
       "command": {
         "type": "named",

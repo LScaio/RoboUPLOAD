@@ -16,6 +16,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 import frc.robot.commands.Alinhar;
 import frc.robot.commands.GirarPara;
+import frc.robot.commands.Superstructure;
 import frc.robot.subsystems.arm.Arm;
 import frc.robot.subsystems.arm.ArmConstants;
 import frc.robot.subsystems.arm.ArmIOSim;
@@ -41,7 +42,6 @@ import frc.robot.subsystems.endEffector.EndEffectorIOSim;
 import frc.robot.subsystems.endEffector.EndEffectorIOSparkMax;
 import frc.robot.simulation.ArenaSimulada;
 import frc.robot.subsystems.elevator.ElevatorConstants;
-
 import org.littletonrobotics.junction.Logger;
 
 // import frc.robot.commands.MedirTrackwidth;
@@ -93,6 +93,8 @@ public class RobotContainer {
       arenaSimulada.setEndEffectorSim(endEffectorSim);
     }
     
+    elevator.setMinimumHeight(() -> arm.getPositionMeters() > ArmConstants.RETRACT_SAFE_METERS ? ElevatorConstants.MINIMUM_ARM_HEIGHT : ElevatorConstants.MINIMUM_ARM_HEIGHT);
+    
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
     NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(3));
     NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(3));
@@ -106,18 +108,18 @@ public class RobotContainer {
     NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 6, 0.50));
 
     NamedCommands.registerCommand("AlinharDoca", Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
+
+    Runnable dropsim = () -> {
+      if (arenaSimulada != null) 
+        arenaSimulada.soltar(); 
+    };
     
-    NamedCommands.registerCommand("LevantarMesa",Commands.sequence(Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)),Commands.parallel(elevator.goToScorePositionCommand(),arm.setModeCommand(true))));
-    NamedCommands.registerCommand("LevantarDoca",Commands.sequence(Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)),Commands.parallel(elevator.goToScorePositionCommand(),arm.setModeCommand(true))));
-    NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
+    NamedCommands.registerCommand("LevantarMesa", Superstructure.raise(elevator,arm,ScoringMode.TABLE));
+    NamedCommands.registerCommand("LevantarDoca", Superstructure.raise(elevator, arm, ScoringMode.DOCK));
+    NamedCommands.registerCommand("Recolher", Superstructure.retract(elevator, arm));
+    NamedCommands.registerCommand("PontuarBraco", Superstructure.drop(elevator, arm, endEffector, dropsim));
 
     NamedCommands.registerCommand("Intake", Commands.waitUntil(() -> elevator.getPositionMeters() < ElevatorConstants.POSITION_OFFSET_METERS + 0.05).andThen(intake.runIntakeCommand()));
-    if (arenaSimulada != null) {
-    NamedCommands.registerCommand("SoltarBlocos", Commands.runOnce(arenaSimulada::soltar));
-  }
-    NamedCommands.registerCommand("PontuarBraco", Commands.sequence(arm.setModeCommand(true), Commands.waitUntil(() -> Math.abs(arm.getPositionMeters() - ArmConstants.SCORING_METERS) < ArmConstants.TOLERANCE_METERS).withTimeout(3),
-    Commands.parallel(endEffector.downloadCommand().withTimeout(0.4),Commands.runOnce(() -> {if ( arenaSimulada != null)arenaSimulada.soltar(); }))));
-    NamedCommands.registerCommand("Recolher", Commands.parallel(arm.setModeCommand(false),Commands.waitUntil(() -> Math.abs(arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS)< ArmConstants.TOLERANCE_METERS).withTimeout(2),elevator.stowCommand().withTimeout(2)));
 
     autos = AutoBuilder.buildAutoChooser("Auto1 - UP RED");
     SmartDashboard.putData("autos", autos);

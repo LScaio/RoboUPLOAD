@@ -72,6 +72,7 @@ public class Arm extends SubsystemBase{
     }
 
     public void setMode(Boolean mode){
+        pid.setConstraints(mode ? ArmConstants.RETRACT_PROFILE : ArmConstants.RETRACT_PROFILE);
         this.forwardAndBackward = mode;
     }
 

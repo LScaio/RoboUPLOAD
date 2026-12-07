@@ -1,5 +1,7 @@
 package frc.robot.subsystems.arm;
 
+import edu.wpi.first.math.trajectory.TrapezoidProfile;
+
 public class ArmConstants {
 
     public static final int ID_MOTOR = 23;
@@ -28,6 +30,10 @@ public class ArmConstants {
 //-------------------------------------------------------------------------------
     public static final double MAX_VELOCITY_METERS_PER_SEC = 1.3;
     public static final double MAX_ACCELERATION_METERS_PER_SEC_SQ = 3.5;
+//------------------------------------------------------------------------------
 
+    public static final TrapezoidProfile.Constraints STRETCH_PROFILE = new TrapezoidProfile.Constraints(MAX_VELOCITY_METERS_PER_SEC, MAX_ACCELERATION_METERS_PER_SEC_SQ);
+    public static final TrapezoidProfile.Constraints RETRACT_PROFILE = new TrapezoidProfile.Constraints(0.25, 1);
+    public static final double RETRACT_SAFE_METERS = 0.05;
 
 }

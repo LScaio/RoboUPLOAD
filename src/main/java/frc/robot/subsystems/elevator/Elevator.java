@@ -2,14 +2,16 @@ package frc.robot.subsystems.elevator;
 
 
 import java.util.Set;
+import java.util.function.DoubleSupplier;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.ElevatorFeedforward;
 import edu.wpi.first.math.controller.ProfiledPIDController;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
-import edu.wpi.first.wpilibj2.command.SubsystemBase; 
- 
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+
+
 import org.littletonrobotics.junction.Logger;
 import edu.wpi.first.math.trajectory.TrapezoidProfile;
 import edu.wpi.first.wpilibj.DriverStation;
@@ -21,6 +23,12 @@ public class Elevator extends SubsystemBase{
     private final ProfiledPIDController pid = new ProfiledPIDController(ElevatorConstants.P, ElevatorConstants.I, ElevatorConstants.D, 
     new TrapezoidProfile.Constraints(ElevatorConstants.MAX_VELOCITY_METERS_PER_SEC, ElevatorConstants.MAX_ACCELERATION_METERS_PER_SEC_SQ));
     private final ElevatorFeedforward ff = new ElevatorFeedforward(ElevatorConstants.KS, ElevatorConstants.KG, ElevatorConstants.KV);
+
+    private DoubleSupplier minimumHeight = () ->ElevatorConstants.MIN_HEIGHT_METERS;
+
+    public void  setMinimumHeight(DoubleSupplier minimumHeight) {
+        this.minimumHeight = minimumHeight;
+    }
 
     public enum ScoringMode { DOCK, TABLE }
     private ScoringMode currentMode = ScoringMode.TABLE;
@@ -45,11 +53,12 @@ public class Elevator extends SubsystemBase{
         if (DriverStation.isDisabled()) {
         goalHeightMeters = inputs.positionMeters;  
         pid.reset(inputs.positionMeters);
-    }
-        double pidOutput = pid.calculate(inputs.positionMeters, goalHeightMeters);
+    }   
+        double safeTarget = Math.max(goalHeightMeters,minimumHeight.getAsDouble());
+        double pidOutput = pid.calculate(inputs.positionMeters, safeTarget);
         double ffOutput = ff.calculate(pid.getSetpoint().velocity);
         if (Math.abs(inputs.positionMeters - ElevatorConstants.POSITION_OFFSET_METERS) <= ElevatorConstants.TOLERANCE_METERS 
-        && Math.abs(goalHeightMeters - ElevatorConstants.POSITION_OFFSET_METERS) <= ElevatorConstants.TOLERANCE_METERS){
+        && Math.abs(safeTarget - ElevatorConstants.POSITION_OFFSET_METERS) <= ElevatorConstants.TOLERANCE_METERS){
             io.setVoltage(0);
         }else {
             io.setVoltage(pidOutput + ffOutput);
@@ -79,8 +88,7 @@ public class Elevator extends SubsystemBase{
     }
 
     public boolean atGoal(){
-        return
-        pid.atGoal();
+        return pid.atGoal() && Math.abs(goalHeightMeters - Math.max(goalHeightMeters, minimumHeight.getAsDouble())) < 1e-6;
     }
 
     public double getPositionMeters(){
@@ -121,8 +129,5 @@ public class Elevator extends SubsystemBase{
     public Command stowCommand(){
         return  goToHeightCommand(ElevatorConstants.POSITION_OFFSET_METERS);
     }
-
-
-
 
 }
