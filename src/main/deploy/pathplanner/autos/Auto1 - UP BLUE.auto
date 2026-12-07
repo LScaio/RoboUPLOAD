@@ -23,26 +23,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "SoltarBlocos"
-                }
-              },
-              {
-                "type": "parallel",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "GirarPara0"
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "ResetarElevador"
-                      }
-                    }
-                  ]
+                  "name": "PontuarBraco"
                 }
               }
             ]
@@ -67,7 +48,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "SoltarBlocos"
+                  "name": "PontuarBraco"
                 }
               }
             ]
@@ -98,7 +79,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "SoltarBlocos"
+                  "name": "PontuarBraco"
                 }
               }
             ]
@@ -123,7 +104,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "SoltarBlocos"
+                  "name": "PontuarBraco"
                 }
               }
             ]
@@ -136,9 +117,22 @@
           }
         },
         {
-          "type": "named",
+          "type": "sequential",
           "data": {
-            "name": "AlinharDoca"
+            "commands": [
+              {
+                "type": "named",
+                "data": {
+                  "name": "AlinharDoca"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "PontuarBraco"
+                }
+              }
+            ]
           }
         }
       ]

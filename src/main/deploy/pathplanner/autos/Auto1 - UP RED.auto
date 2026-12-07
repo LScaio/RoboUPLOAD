@@ -23,26 +23,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "SoltarBlocos"
-                }
-              },
-              {
-                "type": "parallel",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "GirarPara180"
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "ResetarElevador"
-                      }
-                    }
-                  ]
+                  "name": "PontuarBraco"
                 }
               },
               {
@@ -60,7 +41,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "SoltarBlocos"
+                  "name": "PontuarBraco"
                 }
               },
               {
@@ -88,7 +69,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "SoltarBlocos"
+                        "name": "PontuarBraco"
                       }
                     }
                   ]
@@ -113,7 +94,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "SoltarBlocos"
+                        "name": "PontuarBraco"
                       }
                     }
                   ]
@@ -138,7 +119,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "SoltarBlocos"
+                        "name": "PontuarBraco"
                       }
                     }
                   ]

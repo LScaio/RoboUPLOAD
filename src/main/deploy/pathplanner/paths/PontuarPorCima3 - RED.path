@@ -85,7 +85,7 @@
       "command": {
         "type": "named",
         "data": {
-          "name": "ResetarElevador"
+          "name": "Recolher"
         }
       }
     },

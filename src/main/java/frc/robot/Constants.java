@@ -18,6 +18,8 @@ public class Constants {
     public static final int PILOT_CONTROL = 0;
     public static final int OPERATOR_CONTROL = 1;
 
+    public static final int TEMPO_AUTONOMO = 40;
+
     public enum Mode {
     REAL,
     SIM,

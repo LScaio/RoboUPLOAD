@@ -8,7 +8,7 @@ public class VisionConstats {
     private VisionConstats() {
     }
 
-    public static final String NOME_LIMELIGHT = "limelight";
+    public static final String NOME_LIMELIGHT = "federal";
 
     public static final Transform3d ROBO_PARA_CAMERA = new Transform3d(0.30,0.0,0.40, new Rotation3d(0.0, Math.toRadians(-15), 0.0));
 

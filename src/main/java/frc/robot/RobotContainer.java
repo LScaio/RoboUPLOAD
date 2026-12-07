@@ -98,25 +98,26 @@ public class RobotContainer {
     NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(3));
     NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(3));
     
-    NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.80));
-    NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.80));
-    NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.80));
-    NamedCommands.registerCommand("AlinharID4", Alinhar.comTag(tracao, 4, 0.80));
-    NamedCommands.registerCommand("AlinharID5", Alinhar.comTag(tracao, 5, 0.80));
-    NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 6, 0.80));
+    NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.50));
+    NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.50));
+    NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.50));
+    NamedCommands.registerCommand("AlinharID4", Alinhar.comTag(tracao, 4, 0.50));
+    NamedCommands.registerCommand("AlinharID5", Alinhar.comTag(tracao, 5, 0.50));
+    NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 6, 0.50));
 
     NamedCommands.registerCommand("AlinharDoca", Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
     
-    NamedCommands.registerCommand("LevantarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
-    NamedCommands.registerCommand("PontuarMesa", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)).andThen(elevator.goToScorePositionCommand()));
-    NamedCommands.registerCommand("LevantarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
-    NamedCommands.registerCommand("PontuarDoca", Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)).andThen(elevator.goToScorePositionCommand()));
+    NamedCommands.registerCommand("LevantarMesa",Commands.parallel(Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.TABLE)),elevator.goToScorePositionCommand(),arm.setModeCommand(true)));
+    NamedCommands.registerCommand("LevantarDoca",Commands.parallel(Commands.runOnce(() -> elevator.setScoringMode(ScoringMode.DOCK)),elevator.goToScorePositionCommand(),arm.setModeCommand(true)));
     NamedCommands.registerCommand("ResetarElevador", elevator.stowCommand());
 
-    NamedCommands.registerCommand("Intake", intake.runIntakeCommand());
+    NamedCommands.registerCommand("Intake", intake.startEnd(() -> intake.runIntakeCommand(),() -> intake.stop()));
     if (arenaSimulada != null) {
     NamedCommands.registerCommand("SoltarBlocos", Commands.runOnce(arenaSimulada::soltar));
   }
+    NamedCommands.registerCommand("PontuarBraco", Commands.sequence(arm.setModeCommand(true), Commands.waitUntil(() -> Math.abs(arm.getPositionMeters() - ArmConstants.SCORING_METERS) < ArmConstants.TOLERANCE_METERS).withTimeout(3),
+    Commands.runOnce(() -> { if (arenaSimulada != null) arenaSimulada.soltar(); })));
+    NamedCommands.registerCommand("Recolher", Commands.parallel(arm.setModeCommand(false),Commands.waitUntil(() -> Math.abs(arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS)< ArmConstants.TOLERANCE_METERS).withTimeout(2),elevator.stowCommand().withTimeout(2)));
 
     autos = AutoBuilder.buildAutoChooser("Auto1 - UP RED");
     SmartDashboard.putData("autos", autos);
@@ -149,7 +150,7 @@ public class RobotContainer {
         arm.setModeCommand(true)
       )
     );
-
+    
     operatorControl.rightTrigger()
       .onTrue(Commands.runOnce(() -> canRetract = true))
       .whileTrue(

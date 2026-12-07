@@ -69,16 +69,12 @@ public class Arm extends SubsystemBase{
         forwardAndBackward = false;  
     }
 
-    
-
     }
 
     public void setMode(Boolean mode){
         this.forwardAndBackward = mode;
     }
 
-    
-    
     public boolean atOnAndOff(){
         return
         forwardAndBackward;

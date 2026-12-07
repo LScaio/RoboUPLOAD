@@ -87,7 +87,7 @@
       "command": {
         "type": "named",
         "data": {
-          "name": "ResetarElevador"
+          "name": "Recolher"
         }
       }
     },
@@ -109,7 +109,7 @@
       "command": {
         "type": "named",
         "data": {
-          "name": "LevantarMesa"
+          "name": "LevantarDoca"
         }
       }
     }

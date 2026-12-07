@@ -1,6 +1,7 @@
 package frc.robot;
 
 
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 
@@ -14,6 +15,8 @@ public class Robot extends LoggedRobot {
 
   private RobotContainer robotContainer;
   private Command commandAutonomos;
+
+  private final Timer timer = new Timer();
 
   @Override
   public void robotInit() {
@@ -32,8 +35,7 @@ public class Robot extends LoggedRobot {
         setUseTiming(false);
         String log = org.littletonrobotics.junction.LogFileUtil.findReplayLog();
         Logger.setReplaySource(new WPILOGReader(log));
-        Logger.addDataReceiver(
-            new WPILOGWriter(org.littletonrobotics.junction.LogFileUtil.addPathSuffix(log, "_replay")));
+        Logger.addDataReceiver(new WPILOGWriter(org.littletonrobotics.junction.LogFileUtil.addPathSuffix(log, "_replay")));
       }
     }
 
@@ -63,13 +65,18 @@ public class Robot extends LoggedRobot {
   public void autonomousInit() {
     System.out.println("Autonomo começou");
     commandAutonomos = robotContainer.getAutonomousCommand();
+    timer.reset();
     if(commandAutonomos != null) {
       CommandScheduler.getInstance().schedule(commandAutonomos);
     }
   }
 
   @Override
-  public void autonomousPeriodic() {}
+  public void autonomousPeriodic() {
+    if (timer.hasElapsed(Constants.TEMPO_AUTONOMO) && commandAutonomos != null && commandAutonomos.isScheduled()) {
+      commandAutonomos.cancel();
+    }
+  }
 
   @Override
   public void autonomousExit() {}

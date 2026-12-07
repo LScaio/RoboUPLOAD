@@ -65,6 +65,17 @@
   "pointTowardsZones": [],
   "eventMarkers": [
     {
+      "name": "Recolher",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Recolher"
+        }
+      }
+    },
+    {
       "name": "Intake",
       "waypointRelativePos": 0.22082585278276481,
       "endWaypointRelativePos": 2.5368043087971275,
