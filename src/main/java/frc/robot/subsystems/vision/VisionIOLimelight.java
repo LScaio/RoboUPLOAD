@@ -29,11 +29,11 @@ public class VisionIOLimelight implements VisionIO {
     this.anguloRobo = anguloRobo;
     NetworkTable tabela = NetworkTableInstance.getDefault().getTable(nome);
 
-    orientacaoPub = tabela.getDoubleArrayTopic("robotOrientation").publish();
+    orientacaoPub = tabela.getDoubleArrayTopic("robot_orientation_set").publish();
     latenciaSub = tabela.getDoubleTopic("tl").subscribe(0.0);
     txSub = tabela.getDoubleTopic("tx").subscribe(0.0);
     tySub = tabela.getDoubleTopic("ty").subscribe(0.0);
-    megatag2Sub = tabela.getDoubleArrayTopic("botpose_orbWP").subscribe(new double[] {});
+    megatag2Sub = tabela.getDoubleArrayTopic("botpose_orb_wpiblue").subscribe(new double[] {});
   }
 
   @Override

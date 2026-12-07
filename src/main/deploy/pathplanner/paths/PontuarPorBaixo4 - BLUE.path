@@ -1,0 +1,109 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 1.075,
+        "y": 2.84
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.075,
+        "y": 3.094863539326243
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.075,
+        "y": 3.5
+      },
+      "prevControl": {
+        "x": 1.075,
+        "y": 3.25
+      },
+      "nextControl": {
+        "x": 1.075,
+        "y": 3.75
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.691111111115244,
+        "y": 4.363333333330548
+      },
+      "prevControl": {
+        "x": 1.750365501812201,
+        "y": 4.448303904493404
+      },
+      "nextControl": {
+        "x": 3.8966666666708,
+        "y": 4.254444444441659
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.35,
+        "y": 1.2
+      },
+      "prevControl": {
+        "x": 2.35,
+        "y": 2.3990145130352416
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Intake",
+      "waypointRelativePos": 0.09966777408637875,
+      "endWaypointRelativePos": 2.6578073089701006,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
+    {
+      "name": "LevantarDoca",
+      "waypointRelativePos": 2.850498338870432,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "LevantarDoca"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "PontuarPorBaixo - BLUE",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}

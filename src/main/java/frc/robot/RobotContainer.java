@@ -74,7 +74,7 @@ public class RobotContainer {
       tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
       elevator = new Elevator(new ElevatorIOSparkMax());
       intake = new Intake(new IntakeIOSparkMax());
-      endEffector = new EndEffector(new EndEffectorIOSparkMax());
+      // endEffector = new EndEffector(new EndEffectorIOSparkMax());
       vision = new Vision(tracao::addVisionMeasurement, new VisionIOLimelight(VisionConstats.NOME_LIMELIGHT, () -> tracao.getPose().getRotation()));
       arm = new Arm(new ArmIOSparkMax());
     }  else {
@@ -84,13 +84,13 @@ public class RobotContainer {
       elevator = new Elevator(new ElevatorIOSim());
       intake = new Intake(new IntakeIOSim());
       arm = new Arm(new ArmIOSim());
-      EndEffectorIOSim endEffectorSim = new EndEffectorIOSim();
-      endEffector = new EndEffector(endEffectorSim);
-        arenaSimulada = new ArenaSimulada(
-      driveSim::getPoseReal,
-      () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
-      () -> arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS);
-      arenaSimulada.setEndEffectorSim(endEffectorSim);
+      // EndEffectorIOSim endEffectorSim = new EndEffectorIOSim();
+      // endEffector = new EndEffector(endEffectorSim);
+      //   arenaSimulada = new ArenaSimulada(
+      // driveSim::getPoseReal,
+      // () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
+      // () -> arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS);
+      // arenaSimulada.setEndEffectorSim(endEffectorSim);
     }
     
     elevator.setMinimumHeight(() -> arm.getPositionMeters() > ArmConstants.RETRACT_SAFE_METERS ? ElevatorConstants.MINIMUM_ARM_HEIGHT : ElevatorConstants.MIN_HEIGHT_METERS);
@@ -103,12 +103,12 @@ public class RobotContainer {
     NamedCommands.registerCommand("GirarPara-90", new GirarPara(tracao, -90).withTimeout(3));
     NamedCommands.registerCommand("GirarPara90", new GirarPara(tracao, 90).withTimeout(3));
     
-    NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 1, 0.50));
-    NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 2, 0.50));
-    NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 3, 0.50));
-    NamedCommands.registerCommand("AlinharID4", Alinhar.comTag(tracao, 4, 0.50));
-    NamedCommands.registerCommand("AlinharID5", Alinhar.comTag(tracao, 5, 0.50));
-    NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 6, 0.50));
+    NamedCommands.registerCommand("AlinharID1", Alinhar.comTag(tracao, 101, 0.50));
+    NamedCommands.registerCommand("AlinharID2", Alinhar.comTag(tracao, 102, 0.50));
+    NamedCommands.registerCommand("AlinharID3", Alinhar.comTag(tracao, 103, 0.50));
+    NamedCommands.registerCommand("AlinharID4", Alinhar.comTag(tracao, 104, 0.50));
+    NamedCommands.registerCommand("AlinharID5", Alinhar.comTag(tracao, 105, 0.50));
+    NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 106, 0.50));
 
     NamedCommands.registerCommand("AlinharDoca", Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
 
@@ -140,39 +140,42 @@ public class RobotContainer {
     pilotControl.rightBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_TABLE));
     pilotControl.leftBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_DOCK));
 //-------------------------------------------------------------------------------
-    new Trigger(() -> endEffector.isFull() && endEffector.hasBlockAtCorridor())
-    .onTrue(
-      Commands.parallel(
-      endEffector.ejectIntrusiveBlockCommand(),
-      Commands.sequence(
-      Commands.waitSeconds(0.10),
-      intake.reverseCommand().until(() -> !endEffector.hasBlockAtCorridor()))));
+    // new Trigger(() -> endEffector.isFull() && endEffector.hasBlockAtCorridor())
+    // .onTrue(
+    //   Commands.parallel(
+    //   endEffector.ejectIntrusiveBlockCommand(),
+    //   Commands.sequence(
+    //   Commands.waitSeconds(0.10),
+    //   intake.reverseCommand().until(() -> !endEffector.hasBlockAtCorridor()))));
 //--------------------------------------------------------------------------------  
-    operatorControl.a().onTrue(
-      Commands.sequence(
-        intake.runIntakeCommand().until(endEffector::isFull),
-        elevator.goToScorePositionCommand(),
-        arm.setModeCommand(true)
-      )
-    );
+    // operatorControl.a().onTrue(
+    //   Commands.sequence(
+    //     intake.runIntakeCommand().until(endEffector::isFull),
+    //     elevator.goToScorePositionCommand(),
+    //     arm.setModeCommand(true)
+    //   )
+    // );
     
-    operatorControl.rightTrigger()
-      .onTrue(Commands.runOnce(() -> canRetract = true))
-      .whileTrue(
-        Commands.parallel(
-          endEffector.downloadCommand(),
-          elevator.goToUnloadPositionCommand()
-        )
-      );
+    // operatorControl.rightTrigger()
+    //   .onTrue(Commands.runOnce(() -> canRetract = true))
+    //   .whileTrue(
+    //     Commands.parallel(
+    //       endEffector.downloadCommand(),
+    //       elevator.goToUnloadPositionCommand()
+    //     )
+    //   );
 
-    operatorControl.b().and(canRetractTrigger).onTrue(
-      Commands.sequence(
-        Commands.runOnce(() -> canRetract = false),
-        arm.setModeCommand(false),
-        Commands.waitUntil(arm::atGoal),
-        elevator.stowCommand()
-      )
-    );
+    // operatorControl.b().and(canRetractTrigger).onTrue(
+    //   Commands.sequence(
+    //     Commands.runOnce(() -> canRetract = false),
+    //     arm.setModeCommand(false),
+    //     Commands.waitUntil(arm::atGoal),
+    //     elevator.stowCommand()
+    //   )
+    // );
+
+    operatorControl.b().onTrue(elevator.goToScorePositionCommand());
+    operatorControl.a().onTrue(elevator.goToUnloadPositionCommand());
 
     operatorControl.povUp().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
     operatorControl.povDown().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));

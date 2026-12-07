@@ -3,13 +3,29 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 0.5123873873873874,
-        "y": 6.503378378378378
+        "x": 0.45,
+        "y": 6.55
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.8446179165291618,
-        "y": 6.503378378378378
+        "x": 0.7,
+        "y": 6.55
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 0.85,
+        "y": 6.55
+      },
+      "prevControl": {
+        "x": 0.5999999999999999,
+        "y": 6.55
+      },
+      "nextControl": {
+        "x": 1.0999999999999996,
+        "y": 6.55
       },
       "isLocked": false,
       "linkedName": null
@@ -64,8 +80,8 @@
   "constraintZones": [
     {
       "name": "PegarBlocos",
-      "minWaypointRelativePos": 1.1149012567324954,
-      "maxWaypointRelativePos": 2.208258527827648,
+      "minWaypointRelativePos": 2.1149012567324954,
+      "maxWaypointRelativePos": 3.208258527827648,
       "constraints": {
         "maxVelocity": 1.0,
         "maxAcceleration": 0.75,
@@ -77,8 +93,8 @@
     },
     {
       "name": "Alinhasr",
-      "minWaypointRelativePos": 2.418312387791741,
-      "maxWaypointRelativePos": 3.0,
+      "minWaypointRelativePos": 3.418312387791741,
+      "maxWaypointRelativePos": 4.0,
       "constraints": {
         "maxVelocity": 2.0,
         "maxAcceleration": 2.0,
@@ -93,7 +109,7 @@
   "eventMarkers": [
     {
       "name": "Intake",
-      "waypointRelativePos": 1.0287253141831239,
+      "waypointRelativePos": 2.0287253141831236,
       "endWaypointRelativePos": 2.208258527827646,
       "command": {
         "type": "named",
@@ -104,7 +120,7 @@
     },
     {
       "name": "LevantarMesa",
-      "waypointRelativePos": 2.4183123877917354,
+      "waypointRelativePos": 3.4183123877917354,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
