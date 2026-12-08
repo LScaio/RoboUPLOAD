@@ -74,7 +74,7 @@ public class RobotContainer {
       tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
       elevator = new Elevator(new ElevatorIOSparkMax());
       intake = new Intake(new IntakeIOSparkMax());
-      // endEffector = new EndEffector(new EndEffectorIOSparkMax());
+      endEffector = new EndEffector(new EndEffectorIOSparkMax());
       vision = new Vision(tracao::addVisionMeasurement, new VisionIOLimelight(VisionConstats.NOME_LIMELIGHT, () -> tracao.getPose().getRotation()));
       arm = new Arm(new ArmIOSparkMax());
     }  else {
@@ -84,13 +84,13 @@ public class RobotContainer {
       elevator = new Elevator(new ElevatorIOSim());
       intake = new Intake(new IntakeIOSim());
       arm = new Arm(new ArmIOSim());
-      // EndEffectorIOSim endEffectorSim = new EndEffectorIOSim();
-      // endEffector = new EndEffector(endEffectorSim);
-      //   arenaSimulada = new ArenaSimulada(
-      // driveSim::getPoseReal,
-      // () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
-      // () -> arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS);
-      // arenaSimulada.setEndEffectorSim(endEffectorSim);
+      EndEffectorIOSim endEffectorSim = new EndEffectorIOSim();
+      endEffector = new EndEffector(endEffectorSim);
+        arenaSimulada = new ArenaSimulada(
+      driveSim::getPoseReal,
+      () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
+      () -> arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS);
+      arenaSimulada.setEndEffectorSim(endEffectorSim);
     }
     
     elevator.setMinimumHeight(() -> arm.getPositionMeters() > ArmConstants.RETRACT_SAFE_METERS ? ElevatorConstants.MINIMUM_ARM_HEIGHT : ElevatorConstants.MIN_HEIGHT_METERS);
@@ -140,43 +140,40 @@ public class RobotContainer {
     pilotControl.rightBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_TABLE));
     pilotControl.leftBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_DOCK));
 //-------------------------------------------------------------------------------
-    // new Trigger(() -> endEffector.isFull() && endEffector.hasBlockAtCorridor())
-    // .onTrue(
-    //   Commands.parallel(
-    //   endEffector.ejectIntrusiveBlockCommand(),
-    //   Commands.sequence(
-    //   Commands.waitSeconds(0.10),
-    //   intake.reverseCommand().until(() -> !endEffector.hasBlockAtCorridor()))));
+    new Trigger(() -> endEffector.isFull() && endEffector.hasBlockAtCorridor())
+    .onTrue(
+      Commands.parallel(
+      endEffector.ejectIntrusiveBlockCommand(),
+      Commands.sequence(
+      Commands.waitSeconds(0.10),
+      intake.reverseCommand().until(() -> !endEffector.hasBlockAtCorridor()))));
 //--------------------------------------------------------------------------------  
-    // operatorControl.a().onTrue(
-    //   Commands.sequence(
-    //     intake.runIntakeCommand().until(endEffector::isFull),
-    //     elevator.goToScorePositionCommand(),
-    //     arm.setModeCommand(true)
-    //   )
-    // );
-    
-    // operatorControl.rightTrigger()
-    //   .onTrue(Commands.runOnce(() -> canRetract = true))
-    //   .whileTrue(
-    //     Commands.parallel(
-    //       endEffector.downloadCommand(),
-    //       elevator.goToUnloadPositionCommand()
-    //     )
-    //   );
-
-    // operatorControl.b().and(canRetractTrigger).onTrue(
-    //   Commands.sequence(
-    //     Commands.runOnce(() -> canRetract = false),
-    //     arm.setModeCommand(false),
-    //     Commands.waitUntil(arm::atGoal),
-    //     elevator.stowCommand()
-    //   )
-    // );
-
-    operatorControl.b().onTrue(elevator.goToScorePositionCommand());
-    operatorControl.a().onTrue(elevator.goToUnloadPositionCommand());
-
+    operatorControl.a().onTrue(
+      Commands.sequence(
+        intake.runIntakeCommand().until(endEffector::isFull),
+        elevator.goToScorePositionCommand(),
+        arm.setModeCommand(true)
+      )
+    );
+//--------------------------------------------------------------------------------      
+    operatorControl.rightTrigger()
+      .onTrue(Commands.runOnce(() -> canRetract = true))
+      .whileTrue(
+        Commands.parallel(
+          endEffector.downloadCommand(),
+          elevator.goToUnloadPositionCommand()
+        )
+      );
+//--------------------------------------------------------------------------------  
+    operatorControl.b().and(canRetractTrigger).onTrue(
+      Commands.sequence(
+        Commands.runOnce(() -> canRetract = false),
+        arm.setModeCommand(false),
+        Commands.waitUntil(arm::atGoal),
+        elevator.stowCommand()
+      )
+    );
+//-------------------------------------------------------------------------------- 
     operatorControl.povUp().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
     operatorControl.povDown().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
 //--------------------------------------------------------------------------------  

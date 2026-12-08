@@ -3,6 +3,7 @@
   "robotLength": 0.9,
   "holonomicMode": false,
   "pathFolders": [
+    "PontuarPorBaixo - RED",
     "PontuarPorBaixo - BLUE",
     "PontuarPorCima - BLUE",
     "PontuarPorCima - RED"
