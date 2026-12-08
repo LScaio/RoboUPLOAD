@@ -1,0 +1,109 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 5.9,
+        "y": 4.16
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 4.9,
+        "y": 4.16
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.1579545454545457,
+        "y": 4.16
+      },
+      "prevControl": {
+        "x": 4.128409090909091,
+        "y": 4.152272727272727
+      },
+      "nextControl": {
+        "x": 2.1875,
+        "y": 4.167727272727273
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.0147727272727276,
+        "y": 3.3090909090909086
+      },
+      "prevControl": {
+        "x": 2.4579545454545455,
+        "y": 3.4761363636363636
+      },
+      "nextControl": {
+        "x": 3.585792371018111,
+        "y": 3.1377850159672933
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.8,
+        "y": 3.5
+      },
+      "prevControl": {
+        "x": 5.036363636363635,
+        "y": 3.5
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Intake",
+      "waypointRelativePos": 0.3177737881508077,
+      "endWaypointRelativePos": 2.423698384201077,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
+    {
+      "name": "LevantarMesa",
+      "waypointRelativePos": 2.752244165170555,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "LevantarMesa"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "PontuarPorBaixo - RED",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}

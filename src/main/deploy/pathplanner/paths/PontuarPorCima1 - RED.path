@@ -24,7 +24,7 @@
         "y": 6.55
       },
       "nextControl": {
-        "x": 1.0999999999999996,
+        "x": 1.1,
         "y": 6.55
       },
       "isLocked": false,
@@ -109,8 +109,8 @@
   "eventMarkers": [
     {
       "name": "Intake",
-      "waypointRelativePos": 2.0287253141831236,
-      "endWaypointRelativePos": 2.208258527827646,
+      "waypointRelativePos": 2.155932203389829,
+      "endWaypointRelativePos": 3.037288135593208,
       "command": {
         "type": "named",
         "data": {
