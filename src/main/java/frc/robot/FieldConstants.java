@@ -27,6 +27,9 @@ public final class FieldConstants {
   public static final double[] POSES_DOCK_BLUE_X = {0.85, 1.35, 1.85, 2.35};
   public static final double[] POSES_DOCK_RED_X = {4.65, 5.15, 5.65, 6.15};
 
+  public static final int[] APRIL_TABLE = {101,102,103,104,105,106};
+  public static final int[] APRIL_DOCK = {107,108};
+
   public static final double DISTANCE_DOCA = 0.4;
   public static final double DISTANCE_MESA = 0.5;
   
@@ -44,7 +47,7 @@ public final class FieldConstants {
 
   public static List<Pose2d> createTableTarget() {
     List<Pose2d> alvos = new ArrayList<>();
-    for(int id = 1; id <=6; id++) {
+    for(int id : APRIL_TABLE) {
       tags.getTagPose(id).ifPresent(t -> alvos.add(t.toPose2d().transformBy(new Transform2d(DISTANCE_MESA, 0.0, Rotation2d.k180deg))));
     } 
     return List.copyOf(alvos);
