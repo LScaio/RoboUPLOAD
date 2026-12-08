@@ -148,31 +148,6 @@ public class RobotContainer {
     //   Commands.waitSeconds(0.10),
     //   intake.reverseCommand().until(() -> !endEffector.hasBlockAtCorridor()))));
 //--------------------------------------------------------------------------------  
-    // operatorControl.a().onTrue(
-    //   Commands.sequence(
-    //     intake.runIntakeCommand().until(endEffector::isFull),
-    //     elevator.goToScorePositionCommand(),
-    //     arm.setModeCommand(true)
-    //   )
-    // );
-    
-    // operatorControl.rightTrigger()
-    //   .onTrue(Commands.runOnce(() -> canRetract = true))
-    //   .whileTrue(
-    //     Commands.parallel(
-    //       endEffector.downloadCommand(),
-    //       elevator.goToUnloadPositionCommand()
-    //     )
-    //   );
-
-    // operatorControl.b().and(canRetractTrigger).onTrue(
-    //   Commands.sequence(
-    //     Commands.runOnce(() -> canRetract = false),
-    //     arm.setModeCommand(false),
-    //     Commands.waitUntil(arm::atGoal),
-    //     elevator.stowCommand()
-    //   )
-    // );
 
     operatorControl.a().onTrue(elevator.goToScorePositionCommand());
     operatorControl.y().onTrue(elevator.goToUnloadPositionCommand());
