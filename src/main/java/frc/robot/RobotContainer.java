@@ -174,8 +174,11 @@ public class RobotContainer {
     //   )
     // );
 
-    operatorControl.b().onTrue(elevator.goToScorePositionCommand());
-    operatorControl.a().onTrue(elevator.goToUnloadPositionCommand());
+    operatorControl.a().onTrue(elevator.goToScorePositionCommand());
+    operatorControl.y().onTrue(elevator.goToUnloadPositionCommand());
+
+    operatorControl.x().toggleOnTrue(intake.runIntakeCommand());
+    operatorControl.b().toggleOnTrue(intake.reverseCommand());
 
     operatorControl.povUp().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
     operatorControl.povDown().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));

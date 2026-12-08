@@ -17,7 +17,7 @@ public class IntakeIOSparkMax implements IntakeIO {
     public IntakeIOSparkMax(){
         SparkMaxConfig motorConfig = new SparkMaxConfig();
 
-        motorConfig.idleMode(IdleMode.kCoast).smartCurrentLimit(40);
+        motorConfig.idleMode(IdleMode.kCoast).smartCurrentLimit(40).inverted(true);
         motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
