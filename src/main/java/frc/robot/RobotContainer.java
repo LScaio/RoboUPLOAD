@@ -7,6 +7,8 @@ import com.pathplanner.lib.commands.PathPlannerAuto;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.geometry.Pose3d;
 import edu.wpi.first.math.geometry.Rotation3d;
+import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.math.geometry.Translation3d;
 import edu.wpi.first.wpilibj.RobotBase;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -37,9 +39,6 @@ import frc.robot.subsystems.intake.IntakeIOSim;
 import frc.robot.subsystems.intake.IntakeIOSparkMax;
 import frc.robot.subsystems.elevator.ElevatorIOSim;
 import frc.robot.subsystems.elevator.Elevator.ScoringMode;
-import frc.robot.subsystems.endEffector.EndEffector;
-import frc.robot.subsystems.endEffector.EndEffectorIOSim;
-import frc.robot.subsystems.endEffector.EndEffectorIOSparkMax;
 import frc.robot.simulation.ArenaSimulada;
 import frc.robot.subsystems.elevator.ElevatorConstants;
 import org.littletonrobotics.junction.Logger;
@@ -55,7 +54,6 @@ public class RobotContainer {
   Elevator elevator;
   Intake intake;
   Arm arm;
-  EndEffector endEffector;
 
   private ArenaSimulada arenaSimulada = null;
 
@@ -74,7 +72,6 @@ public class RobotContainer {
       tracao = new Drive(new DriveIOSparkMax(), new GyroIOPigeon2());
       elevator = new Elevator(new ElevatorIOSparkMax());
       intake = new Intake(new IntakeIOSparkMax());
-      endEffector = new EndEffector(new EndEffectorIOSparkMax());
       vision = new Vision(tracao::addVisionMeasurement, new VisionIOLimelight(VisionConstats.NOME_LIMELIGHT, () -> tracao.getPose().getRotation()));
       arm = new Arm(new ArmIOSparkMax());
     }  else {
@@ -82,19 +79,16 @@ public class RobotContainer {
       tracao = new Drive(driveSim, new GyroIOSim(driveSim));
       vision = new Vision(tracao::addVisionMeasurement, new VisionIO() {});
       elevator = new Elevator(new ElevatorIOSim());
-      intake = new Intake(new IntakeIOSim());
+      IntakeIOSim intakeSim = new IntakeIOSim();
+      intake = new Intake(intakeSim);
       arm = new Arm(new ArmIOSim());
-      EndEffectorIOSim endEffectorSim = new EndEffectorIOSim();
-      endEffector = new EndEffector(endEffectorSim);
-        arenaSimulada = new ArenaSimulada(
-      driveSim::getPoseReal,
-      () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
-      () -> arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS);
-      arenaSimulada.setEndEffectorSim(endEffectorSim);
+      arenaSimulada = new ArenaSimulada(
+        driveSim::getPoseReal,
+        () -> elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS,
+        () -> arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS);
+      intakeSim.setSensorBloco(arenaSimulada::hasBlock);
     }
-    
-    elevator.setMinimumHeight(() -> arm.getPositionMeters() > ArmConstants.RETRACT_SAFE_METERS ? ElevatorConstants.MINIMUM_ARM_HEIGHT : ElevatorConstants.MIN_HEIGHT_METERS);
-    
+  
     NamedCommands.registerCommand("Esperar1s", Commands.waitSeconds(1));
     NamedCommands.registerCommand("GirarPara0", new GirarPara(tracao, 0).withTimeout(3));
     NamedCommands.registerCommand("GirarPara180", new GirarPara(tracao, 180).withTimeout(3));
@@ -111,18 +105,13 @@ public class RobotContainer {
     NamedCommands.registerCommand("AlinharID6", Alinhar.comTag(tracao, 106, 0.50));
 
     NamedCommands.registerCommand("AlinharDoca", Alinhar.Closer(tracao,FieldConstants.TARGET_DOCK));
-
-    Runnable dropsim = () -> {
-      if (arenaSimulada != null) 
-        arenaSimulada.soltar(); 
-    };
     
     NamedCommands.registerCommand("LevantarMesa", Superstructure.raise(elevator,arm,ScoringMode.TABLE));
     NamedCommands.registerCommand("LevantarDoca", Superstructure.raise(elevator, arm, ScoringMode.DOCK));
     NamedCommands.registerCommand("Recolher", Superstructure.retract(elevator, arm));
-    NamedCommands.registerCommand("PontuarBraco", Superstructure.drop(elevator, arm, endEffector, dropsim));
+    NamedCommands.registerCommand("PontuarBraco", Superstructure.drop(elevator, arm,intake));
 
-    NamedCommands.registerCommand("Intake", Commands.waitUntil(() -> elevator.getPositionMeters() < ElevatorConstants.POSITION_OFFSET_METERS + 0.05).andThen(intake.runIntakeCommand()));
+    NamedCommands.registerCommand("Intake", Commands.waitUntil(() -> elevator.getPositionMeters() < ElevatorConstants.POSITION_OFFSET_METERS + 0.05).andThen(intake.pegarCommand()));
 
     autos = AutoBuilder.buildAutoChooser("Auto1 - UP RED");
     SmartDashboard.putData("autos", autos);
@@ -139,31 +128,13 @@ public class RobotContainer {
 
     pilotControl.rightBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_TABLE));
     pilotControl.leftBumper().whileTrue(Alinhar.Closer(tracao, FieldConstants.TARGET_DOCK));
-//-------------------------------------------------------------------------------
-    new Trigger(() -> endEffector.isFull() && endEffector.hasBlockAtCorridor())
-    .onTrue(
-      Commands.parallel(
-      endEffector.ejectIntrusiveBlockCommand(),
-      Commands.sequence(
-      Commands.waitSeconds(0.10),
-      intake.reverseCommand().until(() -> !endEffector.hasBlockAtCorridor()))));
 //--------------------------------------------------------------------------------  
-    operatorControl.a().onTrue(
-      Commands.sequence(
-        intake.runIntakeCommand().until(endEffector::isFull),
-        elevator.goToScorePositionCommand(),
-        arm.setModeCommand(true)
-      )
-    );
+    operatorControl.a().onTrue(intake.pegarCommand());
 //--------------------------------------------------------------------------------      
     operatorControl.rightTrigger()
-      .onTrue(Commands.runOnce(() -> canRetract = true))
-      .whileTrue(
-        Commands.parallel(
-          endEffector.downloadCommand(),
-          elevator.goToUnloadPositionCommand()
-        )
-      );
+    .onTrue(Commands.runOnce(() -> canRetract = true))
+    .onTrue(Commands.sequence(intake.soltaCommand(),
+    elevator.goToUnloadPositionCommand().withTimeout(1.5)));
 //--------------------------------------------------------------------------------  
     operatorControl.b().and(canRetractTrigger).onTrue(
       Commands.sequence(
@@ -199,13 +170,22 @@ public class RobotContainer {
         new Pose3d(0, 0, h / ElevatorConstants.STAGE_MULTIPLIER, new Rotation3d()),        
         new Pose3d(0, 0, h, new Rotation3d()),                                             
         new Pose3d(braco * ArmConstants.MIDDLE_STAGE_FRACTION, 0, h, new Rotation3d()),    
-        new Pose3d(braco, 0, h, new Rotation3d())                                          
+        new Pose3d(braco, 0, h, new Rotation3d()),
+        poseIntake(h,braco)                                       
     });
+  }
+
+  public static Pose3d poseIntake(double h,double braco) {
+    double k = MathUtil.clamp((0.08 - h) / 0.08, 0,1) * MathUtil.clamp((0.10 - braco) / 0.10,0,1);
+    double inclinacao = Math.toRadians(20) * k;
+    Translation3d dobradica = new Translation3d(0.08, 0, 0.316);
+    return new Pose3d(new Translation3d(braco,0,h).plus(dobradica), new Rotation3d(0,inclinacao,0)).transformBy(new Transform3d(dobradica.unaryMinus(), new Rotation3d()));
   }
 
   public void atualizarSimulacao() {
   if (arenaSimulada != null) {
     arenaSimulada.setIntakeLigado(intake.atOnAndOff());
+    arenaSimulada.setIntakeSoltando(intake.estaSoltando());;
     arenaSimulada.atualizar();
   }
 }

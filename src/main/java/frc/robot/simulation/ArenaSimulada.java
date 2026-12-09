@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 import org.littletonrobotics.junction.Logger;
-import frc.robot.subsystems.endEffector.EndEffectorIOSim;
 
 
 public class ArenaSimulada {
@@ -32,22 +31,18 @@ public class ArenaSimulada {
   private static final double INTAKE_X_MAX = 0.60;
   private static final double INTAKE_MEIA_LARGURA = 0.25;
   private static final double ELEVADOR_EMBAIXO = 0.03; 
-  private static final int CAPACIDADE = 3; 
+  private static final int CAPACIDADE = 1; 
   
   
-  private static final double CAIXA_X = 0.057;
-  private static final double CAIXA_Y = -0.062;
-  private static final double CAIXA_FUNDO_Z = 0.577;
+  private static final double CAIXA_X = 0.34;
+  private static final double CAIXA_Y = 0.0;
+  private static final double CAIXA_FUNDO_Z = 0.21;
 
   
   private static final int PONTOS_MESA = 1;
   private static final int PONTOS_DOCA = 1;
 
-  private EndEffectorIOSim endEffectorSim = null;
-
-  public void setEndEffectorSim(EndEffectorIOSim endEffectorSim) {
-  this.endEffectorSim = endEffectorSim;
-  }
+  private boolean intakeSoltando = false;
   
   private static class Bloco {
     double x, y, z, giro;
@@ -63,6 +58,10 @@ public class ArenaSimulada {
     Pose3d pose() {
       return new Pose3d(x, y, z, new Rotation3d(0, 0, giro));
     }
+  }
+
+  public boolean hasBlock() {
+    return !naCaixa.isEmpty();
   }
 
   
@@ -134,6 +133,10 @@ public class ArenaSimulada {
     intakeLigado = ligado;
   }
 
+  public void setIntakeSoltando(boolean soltando) {
+    intakeSoltando = soltando;
+  }
+
   
   public void soltar() {
     Pose2d robo2d = poseRobo.get();
@@ -182,6 +185,9 @@ public class ArenaSimulada {
     }
     if (intakeLigado) {
       coletar(robo);
+    }
+    if (intakeSoltando && !naCaixa.isEmpty()) {
+      soltar();
     }
 
     
@@ -251,9 +257,6 @@ public class ArenaSimulada {
     if (naFrente && noMeio) {
       noChao.remove(i);
       naCaixa.add(b);
-      if (endEffectorSim != null) {
-        endEffectorSim.enfileirarDeteccaoDeBloco();
-      }
       i--;
     }
   }

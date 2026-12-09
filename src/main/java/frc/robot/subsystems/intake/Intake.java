@@ -55,4 +55,20 @@ public class Intake extends SubsystemBase {
             () -> setVoltage(-IntakeConstants.GOAL_VOLTS),
             this::stop);
     }
+
+    public boolean hasBlock() {
+        return inputs.hasBlock;
+    }
+
+    public boolean estaSoltando() {
+        return targetVolts < 0.0;
+    }
+
+    public Command pegarCommand() {
+        return runIntakeCommand().until(this::hasBlock).withName("Intake.Pegar");
+    }
+
+    public Command soltaCommand() {
+        return reverseCommand().withTimeout(IntakeConstants.TEMPO_SOLTAR).withName("Intake.Soltar");
+    }
 }

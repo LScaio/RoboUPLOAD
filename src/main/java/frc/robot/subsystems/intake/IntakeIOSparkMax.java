@@ -6,6 +6,9 @@ import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+
+import edu.wpi.first.wpilibj.DigitalInput;
+
 import com.revrobotics.spark.config.SparkMaxConfig;
 
 public class IntakeIOSparkMax implements IntakeIO {
@@ -13,6 +16,8 @@ public class IntakeIOSparkMax implements IntakeIO {
     private final SparkMax motor = new SparkMax(IntakeConstants.ID_MOTOR, MotorType.kBrushless);
 
     private final RelativeEncoder encoder = motor.getEncoder();
+
+    private final DigitalInput sensorBlock = new DigitalInput(IntakeConstants.ID_SENSOR);
 
     public IntakeIOSparkMax(){
         SparkMaxConfig motorConfig = new SparkMaxConfig();
@@ -26,6 +31,7 @@ public class IntakeIOSparkMax implements IntakeIO {
         inputs.velocityRpm =  encoder.getVelocity();
         inputs.appliedVolts = motor.getAppliedOutput() * motor.getBusVoltage();
         inputs.currentAmps = motor.getOutputCurrent();
+        inputs.hasBlock = !sensorBlock.get();
     }
 
 

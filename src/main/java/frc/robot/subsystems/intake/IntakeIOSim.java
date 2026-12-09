@@ -1,5 +1,7 @@
 package frc.robot.subsystems.intake;
 
+import java.util.function.BooleanSupplier;
+
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.numbers.N1;
 import edu.wpi.first.math.system.LinearSystem;
@@ -13,6 +15,8 @@ public class IntakeIOSim implements IntakeIO {
     private final FlywheelSim m_flywheelSim;
     private double appliedVolts = 0.0;
 
+    private BooleanSupplier sensorSimulado = () -> false;
+
     public IntakeIOSim(){
     LinearSystem<N1, N1, N1> flywheelPlant =
         LinearSystemId.createFlywheelSystem(DCMotor.getNEO(1), 
@@ -21,6 +25,9 @@ public class IntakeIOSim implements IntakeIO {
     m_flywheelSim = new FlywheelSim(flywheelPlant, DCMotor.getNEO(1));
 }
 
+    public void setSensorBloco(BooleanSupplier sensor) {
+        this.sensorSimulado = sensor;
+    }
 
 @Override
  public void updateInputs(IntakeIOInputs inputs){
@@ -29,6 +36,7 @@ public class IntakeIOSim implements IntakeIO {
     inputs.velocityRpm = m_flywheelSim.getAngularVelocityRPM();
     inputs.appliedVolts = appliedVolts;
     inputs.currentAmps = m_flywheelSim.getCurrentDrawAmps();
+    inputs.hasBlock = sensorSimulado.getAsBoolean();
  }
 
  @Override

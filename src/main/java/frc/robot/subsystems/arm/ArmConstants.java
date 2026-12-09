@@ -15,7 +15,7 @@ public class ArmConstants {
     public static final double MIN_DISTANCE_METERS = 0.0;
     public static final double MAX_DISTANCE_METERS = 0.60;
     public static final double POSITION_OFFSET_METERS = 0.0;
-    public static final double SCORING_METERS = 0.60;
+    public static final double SCORING_METERS = 0.25;
     // CAD: quando o caixote anda 0,565 m, o estagio do meio anda 0,24 m
     public static final double MIDDLE_STAGE_FRACTION = 0.24 / 0.565;
 //-------------------------------------------------------------------------------

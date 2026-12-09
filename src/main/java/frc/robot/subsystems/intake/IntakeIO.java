@@ -10,6 +10,7 @@ public interface IntakeIO {
         public double velocityRpm = 0.0;
         public double appliedVolts = 0.0;
         public double currentAmps = 0.0;
+        public boolean hasBlock = false;
     }
 
     default void updateInputs(IntakeIOInputs inputs) {}

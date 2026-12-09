@@ -11,6 +11,8 @@ public class ElevatorConstants {
     public static final double REDUCTION = 16.0;
     public static final double STAGE_MULTIPLIER = 2.0;
 //-------------------------------------------------------------------------------
+    public static final double FUNDO_INTAKE_RETO = 0.21;
+//-------------------------------------------------------------------------------
     public static final double DRUM_RADIUS_METERS = (DRIVEN_GEAR_TEETH * BELT_PITCH) / (2.0 * Math.PI);
     public static final double METERS_PER_MOTOR_ROTATION = ((DRIVEN_GEAR_TEETH * BELT_PITCH) / REDUCTION) * STAGE_MULTIPLIER;
 //-------------------------------------------------------------------------------
@@ -28,10 +30,10 @@ public class ElevatorConstants {
     public static final double HEIGHT_TABLE_METERS = FieldConstants.HEIGHT_TABLE_METERS;
     public static final double HEIGHT_DOCK_METERS = FieldConstants.HEIGHT_DOCK_METERS;
 //-------------------------------------------------------------------------------
-    public static final double DOCK_SCORE_POSITION_METERS = HEIGHT_DOCK_METERS + CLEARANCE_METERS;
-    public static final double DOCK_UNLOAD_POSITION_METERS = DOCK_SCORE_POSITION_METERS + HEIGHT_BLOCKS_METERS;
-    public static final double TABLE_SCORE_POSITION_METERS = HEIGHT_TABLE_METERS + CLEARANCE_METERS;
-    public static final double TABLE_UNLOAD_POSITION_METERS = TABLE_SCORE_POSITION_METERS + HEIGHT_BLOCKS_METERS;
+    public static final double DOCK_SCORE_POSITION_METERS = HEIGHT_DOCK_METERS + CLEARANCE_METERS + POSITION_OFFSET_METERS - FUNDO_INTAKE_RETO;
+    public static final double DOCK_UNLOAD_POSITION_METERS = DOCK_SCORE_POSITION_METERS + 0.08;
+    public static final double TABLE_SCORE_POSITION_METERS = HEIGHT_TABLE_METERS + CLEARANCE_METERS + POSITION_OFFSET_METERS - FUNDO_INTAKE_RETO;
+    public static final double TABLE_UNLOAD_POSITION_METERS = TABLE_SCORE_POSITION_METERS + 0.08;
 //-------------------------------------------------------------------------------
     public static final double P = 10.0;
     public static final double I = 0.0;
