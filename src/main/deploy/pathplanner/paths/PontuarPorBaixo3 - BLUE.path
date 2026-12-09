@@ -3,45 +3,45 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.077,
-        "y": 3.501
+        "x": 1.1,
+        "y": 4.15
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.077,
-        "y": 3.501
+        "x": 2.1,
+        "y": 4.15
+      },
+      "isLocked": false,
+      "linkedName": "StartPointID3"
+    },
+    {
+      "anchor": {
+        "x": 3.787777777777778,
+        "y": 4.5344444444444445
+      },
+      "prevControl": {
+        "x": 3.1811111111111114,
+        "y": 4.76
+      },
+      "nextControl": {
+        "x": 4.258885788877934,
+        "y": 4.359288901855925
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.9122222222222227,
-        "y": 3.647777777777778
+        "x": 3.414444444444444,
+        "y": 3.476666666666666
       },
       "prevControl": {
-        "x": 2.9122222222222227,
-        "y": 3.647777777777778
+        "x": 3.9666667930114046,
+        "y": 3.554443547391518
       },
       "nextControl": {
-        "x": 4.912222222222223,
-        "y": 3.647777777777778
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 3.9277777777777776,
-        "y": 2.893333333333333
-      },
-      "prevControl": {
-        "x": 4.4800001263447395,
-        "y": 2.971110214058185
-      },
-      "nextControl": {
-        "x": 3.375555429210815,
-        "y": 2.8155564526084813
+        "x": 2.8622220958774816,
+        "y": 3.3988897859418143
       },
       "isLocked": false,
       "linkedName": null
@@ -49,15 +49,15 @@
     {
       "anchor": {
         "x": 1.2,
-        "y": 2.84
+        "y": 4.15
       },
       "prevControl": {
         "x": 2.335615485480978,
-        "y": 2.84
+        "y": 4.15
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "EndPointID3"
     }
   ],
   "rotationTargets": [],
@@ -77,7 +77,7 @@
     },
     {
       "name": "LevantarMesa",
-      "waypointRelativePos": 2.67109634551495,
+      "waypointRelativePos": 2.6112956810631154,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",

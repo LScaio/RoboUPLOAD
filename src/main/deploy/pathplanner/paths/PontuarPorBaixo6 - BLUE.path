@@ -1,0 +1,109 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 1.1,
+        "y": 3.5
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.4564942041501165,
+        "y": 3.665093521522618
+      },
+      "isLocked": false,
+      "linkedName": "StartPointID2"
+    },
+    {
+      "anchor": {
+        "x": 4.441111111115718,
+        "y": 3.5
+      },
+      "prevControl": {
+        "x": 3.9210271639094074,
+        "y": 4.188915228024623
+      },
+      "nextControl": {
+        "x": 4.664722737944207,
+        "y": 3.203798866100369
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.10537682596009,
+        "y": 2.3431895352330194
+      },
+      "prevControl": {
+        "x": 4.557283857050599,
+        "y": 2.5523270808912106
+      },
+      "nextControl": {
+        "x": 3.4515205426105324,
+        "y": 2.040592122701225
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.2,
+        "y": 3.5
+      },
+      "prevControl": {
+        "x": 1.957486002063189,
+        "y": 3.0274438339926473
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "EndPointID2"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "Intake",
+      "waypointRelativePos": 0.3787375415282392,
+      "endWaypointRelativePos": 2.2458471760797334,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
+    {
+      "name": "LevantarMesa",
+      "waypointRelativePos": 2.518272425249158,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "LevantarMesa"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "PontuarPorBaixo - BLUE",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}
