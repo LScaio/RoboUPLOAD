@@ -133,8 +133,7 @@ public class RobotContainer {
 //--------------------------------------------------------------------------------      
     operatorControl.rightTrigger()
     .onTrue(Commands.runOnce(() -> canRetract = true))
-    .onTrue(Commands.sequence(intake.soltaCommand(),
-    elevator.goToUnloadPositionCommand().withTimeout(1.5)));
+    .onTrue(Commands.sequence(intake.soltaCommand()));
 //--------------------------------------------------------------------------------  
     operatorControl.b().and(canRetractTrigger).onTrue(
       Commands.sequence(

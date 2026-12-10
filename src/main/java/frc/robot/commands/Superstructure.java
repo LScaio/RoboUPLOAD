@@ -21,7 +21,7 @@ public class Superstructure {
             Commands.waitUntil(elevator::atGoal).withTimeout(2),
             arm.setModeCommand(true),
             Commands.waitUntil(() -> Math.abs(arm.getPositionMeters() - ArmConstants.SCORING_METERS) < ArmConstants.TOLERANCE_METERS).withTimeout(3),
-            intake.soltaCommand(),elevator.goToUnloadPositionCommand().withTimeout(1.5),arm.setModeCommand(false),
+            intake.soltaCommand(),arm.setModeCommand(false),
             Commands.waitUntil(() -> arm.getPositionMeters() < ArmConstants.RETRACT_SAFE_METERS).withTimeout(2));
     }
 

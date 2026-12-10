@@ -116,15 +116,7 @@ public class Elevator extends SubsystemBase{
         }, Set.of(this));
     }
 
-    public Command goToUnloadPositionCommand(){
-        return Commands.defer(()-> {
-            if (currentMode == ScoringMode.TABLE){
-                return goToHeightCommand(ElevatorConstants.TABLE_UNLOAD_POSITION_METERS);
-            } else{
-                return goToHeightCommand(ElevatorConstants.DOCK_UNLOAD_POSITION_METERS);
-            } 
-        },Set.of(this));
-    }
+    
 
     public Command stowCommand(){
         return  goToHeightCommand(ElevatorConstants.POSITION_OFFSET_METERS);
