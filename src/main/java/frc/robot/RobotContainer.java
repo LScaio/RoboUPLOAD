@@ -139,14 +139,13 @@ public class RobotContainer {
       Commands.sequence(
         Commands.runOnce(() -> canRetract = false),
         arm.setModeCommand(false),
-        Commands.waitUntil(arm::atGoal),
+        Commands.waitUntil(() -> arm.getPositionMeters() < ArmConstants.RETRACT_SAFE_METERS).withTimeout(2),
         elevator.stowCommand()
       )
     );
 //-------------------------------------------------------------------------------- 
     operatorControl.povUp().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
     operatorControl.povDown().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
-    operatorControl.povLeft().onTrue(elevator.stowCommand());
 //--------------------------------------------------------------------------------  
     if (arenaSimulada != null) {
     operatorControl.rightTrigger().onTrue(Commands.runOnce(arenaSimulada::soltar));

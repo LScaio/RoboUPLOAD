@@ -2,11 +2,11 @@ package frc.robot.subsystems.drive;
 
 public class DriveConstants {
 
-    public final static int ID_RIGHT_FRONT = 7;
-    public final static int ID_RIGHT_BACK = 5;
+    public final static int ID_RIGHT_FRONT = 3;
+    public final static int ID_RIGHT_BACK = 4;
     
-    public final static int ID_LEFT_FRONT = 6;
-    public final static int ID_LEFT_BACK = 8;
+    public final static int ID_LEFT_FRONT = 2;
+    public final static int ID_LEFT_BACK = 1;
 
     public final static int ID_PIGEON = 22;
 

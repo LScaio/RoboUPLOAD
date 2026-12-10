@@ -25,12 +25,12 @@ public class DriveIOSparkMax implements DriveIO{
 
         SparkMaxConfig RightBackConfig = new SparkMaxConfig ();
         RightBackConfig.follow(Rightfront);
-        RightBackConfig.idleMode(IdleMode.kBrake).voltageCompensation(DriveConstants.COMPENSATION_VOLTAGE);
+        RightBackConfig.idleMode(IdleMode.kBrake).voltageCompensation(DriveConstants.COMPENSATION_VOLTAGE).smartCurrentLimit(60);
         Rightback.configure(RightBackConfig,ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
         SparkMaxConfig LeftBackConfig = new SparkMaxConfig ();
         LeftBackConfig.follow(Leftfront);
-        LeftBackConfig.idleMode(IdleMode.kBrake).voltageCompensation(DriveConstants.COMPENSATION_VOLTAGE);
+        LeftBackConfig.idleMode(IdleMode.kBrake).voltageCompensation(DriveConstants.COMPENSATION_VOLTAGE).smartCurrentLimit(60);
         Leftback.configure(LeftBackConfig,ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
         RightConfig.idleMode(IdleMode.kBrake).voltageCompensation(DriveConstants.COMPENSATION_VOLTAGE);

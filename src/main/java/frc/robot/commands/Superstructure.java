@@ -29,3 +29,4 @@ public class Superstructure {
         return Commands.parallel(arm.setModeCommand(false), elevator.stowCommand().withTimeout(4));
     }
 }
+ 
