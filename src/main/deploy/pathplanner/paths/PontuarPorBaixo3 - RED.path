@@ -4,44 +4,44 @@
     {
       "anchor": {
         "x": 5.9,
-        "y": 3.5
+        "y": 4.16
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.9,
-        "y": 3.5
+        "x": 4.657028765889129,
+        "y": 4.403880018818883
+      },
+      "isLocked": false,
+      "linkedName": "StartPointID6"
+    },
+    {
+      "anchor": {
+        "x": 3.5544444444494885,
+        "y": 4.16
+      },
+      "prevControl": {
+        "x": 3.9545791662696113,
+        "y": 4.592335014097164
+      },
+      "nextControl": {
+        "x": 3.2648037331263096,
+        "y": 3.8470508501651315
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.1977272727272723,
-        "y": 3.643181818181818
+        "x": 4.0600000000050445,
+        "y": 3.048888888892778
       },
       "prevControl": {
-        "x": 4.0170454545454675,
-        "y": 3.651136363636364
+        "x": 3.51863842487185,
+        "y": 3.096359055423539
       },
       "nextControl": {
-        "x": 2.378409090909077,
-        "y": 3.6352272727272723
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 2.8875,
-        "y": 2.3625
-      },
-      "prevControl": {
-        "x": 2.5295454545454548,
-        "y": 2.6170454545454542
-      },
-      "nextControl": {
-        "x": 3.2454545454545456,
-        "y": 2.1079545454545454
+        "x": 4.5024070291833205,
+        "y": 3.0100957119956084
       },
       "isLocked": false,
       "linkedName": null
@@ -49,15 +49,15 @@
     {
       "anchor": {
         "x": 5.8,
-        "y": 2.84
+        "y": 4.16
       },
       "prevControl": {
-        "x": 4.45905142585094,
-        "y": 2.84
+        "x": 4.810277300367036,
+        "y": 3.299976160617905
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "PointPontuarID6"
     }
   ],
   "rotationTargets": [],
@@ -67,7 +67,7 @@
     {
       "name": "Intake",
       "waypointRelativePos": 0.34470377019748644,
-      "endWaypointRelativePos": 2.509874326750449,
+      "endWaypointRelativePos": 1.999999999999997,
       "command": {
         "type": "named",
         "data": {
@@ -77,7 +77,7 @@
     },
     {
       "name": "LevantarMesa",
-      "waypointRelativePos": 2.6983842010771997,
+      "waypointRelativePos": 2.3322259136212615,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",

@@ -3,29 +3,61 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.35,
-        "y": 1.05
+        "x": 1.1,
+        "y": 3.5
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.341111111107914,
-        "y": 1.5866666666641764
+        "x": 1.1349840720412279,
+        "y": 3.1312367372173218
+      },
+      "isLocked": false,
+      "linkedName": "StartPointID2"
+    },
+    {
+      "anchor": {
+        "x": 2.519999999997717,
+        "y": 1.9366666666651724
+      },
+      "prevControl": {
+        "x": 1.9246766666912236,
+        "y": 2.0988899309850857
+      },
+      "nextControl": {
+        "x": 3.0979329171450187,
+        "y": 1.7791822222761984
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.647777777774581,
-        "y": 1.1588888888863993
+        "x": 3.6711111111088273,
+        "y": 2.85444444444295
       },
       "prevControl": {
-        "x": 3.6322222222190264,
-        "y": 2.5666666666641778
+        "x": 3.8287938106901533,
+        "y": 2.313071178854041
+      },
+      "nextControl": {
+        "x": 3.48923305631617,
+        "y": 3.4788878153612415
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.2,
+        "y": 3.5
+      },
+      "prevControl": {
+        "x": 1.9861691176354541,
+        "y": 3.4722561715674285
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "EndPointID2"
     }
   ],
   "rotationTargets": [],
@@ -33,13 +65,24 @@
   "pointTowardsZones": [],
   "eventMarkers": [
     {
-      "name": "Recolher",
-      "waypointRelativePos": 0,
+      "name": "Intake",
+      "waypointRelativePos": 0.7707641196013293,
+      "endWaypointRelativePos": 2.245847176079736,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
+    {
+      "name": "LevantarMesa",
+      "waypointRelativePos": 2.558139534883725,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
         "data": {
-          "name": "Recolher"
+          "name": "LevantarMesa"
         }
       }
     }
@@ -56,7 +99,7 @@
     "velocity": 0,
     "rotation": 0.0
   },
-  "reversed": true,
+  "reversed": false,
   "folder": "PontuarPorBaixo - BLUE",
   "idealStartingState": {
     "velocity": 0,
