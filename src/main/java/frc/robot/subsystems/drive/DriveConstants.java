@@ -36,9 +36,9 @@ public class DriveConstants {
 
     //--------------------------------------------------------------------------------
 
-    public final static double MOUNTPOSE_YAW = -90.61016845703125;
-    public final static double MOUNTPOSE_ROLL = -0.3616531789302826;
-    public final static double MOUNTPOSEPITCH = -0.9369150996208191;
+    public final static double MOUNTPOSE_YAW = -90.61026763916016;
+    public final static double MOUNTPOSE_ROLL = -0.36165326833724976;
+    public final static double MOUNTPOSEPITCH = -0.9369157552719116;
 
     //--------------------------------------------------------------------------------
 

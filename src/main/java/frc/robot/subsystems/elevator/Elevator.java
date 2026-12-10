@@ -74,8 +74,7 @@ public class Elevator extends SubsystemBase{
         Logger.recordOutput("Elevator/ScoringMode", currentMode.toString());
 
 
-        // As poses do modelo 3D (Robo/Componentes) agora sao publicadas no RobotContainer,
-        // porque dependem do elevador e do braco ao mesmo tempo.
+        
     }
 
     public void setScoringMode(ScoringMode mode){

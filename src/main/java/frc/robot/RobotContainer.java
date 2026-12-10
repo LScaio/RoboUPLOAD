@@ -146,6 +146,7 @@ public class RobotContainer {
 //-------------------------------------------------------------------------------- 
     operatorControl.povUp().onTrue(elevator.setScoringModeCommand(ScoringMode.TABLE));
     operatorControl.povDown().onTrue(elevator.setScoringModeCommand(ScoringMode.DOCK));
+    operatorControl.povLeft().onTrue(elevator.stowCommand());
 //--------------------------------------------------------------------------------  
     if (arenaSimulada != null) {
     operatorControl.rightTrigger().onTrue(Commands.runOnce(arenaSimulada::soltar));
@@ -160,7 +161,6 @@ public class RobotContainer {
     }
     lastAuto = auto;
   }
-  
   
   public void publicarComponentes() {
     double h = elevator.getPositionMeters() - ElevatorConstants.POSITION_OFFSET_METERS; 
