@@ -4,12 +4,12 @@
     {
       "anchor": {
         "x": 1.85,
-        "y": 1.2
+        "y": 1.06
       },
       "prevControl": null,
       "nextControl": {
         "x": 1.498113616485456,
-        "y": 1.3492960639690463
+        "y": 1.2092960639690464
       },
       "isLocked": false,
       "linkedName": null
@@ -49,13 +49,24 @@
   "pointTowardsZones": [],
   "eventMarkers": [
     {
-      "name": "Recolher",
-      "waypointRelativePos": 0,
+      "name": "Intake",
+      "waypointRelativePos": 0.6779661016949152,
+      "endWaypointRelativePos": 1.6067796610169516,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
+    {
+      "name": "LevantarDoca",
+      "waypointRelativePos": 1.8847457627118607,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
         "data": {
-          "name": "Recolher"
+          "name": "LevantarDoca"
         }
       }
     }

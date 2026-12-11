@@ -4,12 +4,12 @@
     {
       "anchor": {
         "x": 2.35,
-        "y": 1.2
+        "y": 1.06
       },
       "prevControl": null,
       "nextControl": {
         "x": 2.4085417284761106,
-        "y": 1.780947777211368
+        "y": 1.640947777211368
       },
       "isLocked": false,
       "linkedName": null
@@ -82,7 +82,7 @@
       "command": {
         "type": "named",
         "data": {
-          "name": "LevantarMesa"
+          "name": "LevantarDoca"
         }
       }
     }
