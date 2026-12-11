@@ -57,7 +57,7 @@
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "EndPointID2"
     }
   ],
   "rotationTargets": [],
@@ -76,13 +76,13 @@
       }
     },
     {
-      "name": "LevantarDoca",
-      "waypointRelativePos": 2.850498338870432,
+      "name": "LevantarMesa",
+      "waypointRelativePos": 2.6644518272425244,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
         "data": {
-          "name": "LevantarDoca"
+          "name": "LevantarMesa"
         }
       }
     }

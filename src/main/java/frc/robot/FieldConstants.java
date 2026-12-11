@@ -30,8 +30,8 @@ public final class FieldConstants {
   public static final int[] APRIL_TABLE = {101,102,103,104,105,106};
   public static final int[] APRIL_DOCK = {107,108};
 
-  public static final double DISTANCE_DOCA = 0.4;
-  public static final double DISTANCE_MESA = 0.5;
+  public static final double DISTANCE_DOCA = 0.5;
+  public static final double DISTANCE_MESA = 0.6;
   
   public static final AprilTagFieldLayout tags = carregarTags();
   

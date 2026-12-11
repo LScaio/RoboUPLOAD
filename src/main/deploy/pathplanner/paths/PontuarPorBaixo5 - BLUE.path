@@ -41,7 +41,7 @@
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "EndPointID2"
     }
   ],
   "rotationTargets": [],
@@ -49,13 +49,24 @@
   "pointTowardsZones": [],
   "eventMarkers": [
     {
-      "name": "Recolher",
-      "waypointRelativePos": 0,
+      "name": "Intake",
+      "waypointRelativePos": 0.7707641196013293,
+      "endWaypointRelativePos": 2.245847176079736,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "Intake"
+        }
+      }
+    },
+    {
+      "name": "LevantarMesa",
+      "waypointRelativePos": 2.558139534883725,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
         "data": {
-          "name": "Recolher"
+          "name": "LevantarMesa"
         }
       }
     }

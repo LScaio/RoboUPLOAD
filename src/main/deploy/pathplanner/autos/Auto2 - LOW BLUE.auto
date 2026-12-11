@@ -84,7 +84,11 @@
                     {
                       "type": "named",
                       "data": {
+<<<<<<< HEAD
                         "name": "AlinharDoca"
+=======
+                        "name": "AlinharID3"
+>>>>>>> 5058e77418362ead075eb8ed8600ab1900dd4937
                       }
                     }
                   ]
@@ -141,7 +145,11 @@
                     {
                       "type": "named",
                       "data": {
+<<<<<<< HEAD
                         "name": "AlinharDoca"
+=======
+                        "name": "AlinharID3"
+>>>>>>> 5058e77418362ead075eb8ed8600ab1900dd4937
                       }
                     }
                   ]
@@ -163,7 +171,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "GirarPara90"
+                  "name": "GirarPara0"
                 }
               },
               {
@@ -192,13 +200,13 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "AlinharDoca"
+                        "name": "LevantarMesa"
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "LevantarDoca"
+                        "name": "AlinharID2"
                       }
                     }
                   ]
@@ -217,7 +225,11 @@
                     {
                       "type": "named",
                       "data": {
+<<<<<<< HEAD
                         "name": "GirarPara0"
+=======
+                        "name": "GirarPara-90"
+>>>>>>> 5058e77418362ead075eb8ed8600ab1900dd4937
                       }
                     },
                     {
@@ -249,13 +261,21 @@
                     {
                       "type": "named",
                       "data": {
+<<<<<<< HEAD
                         "name": "AlinharDoca"
+=======
+                        "name": "LevantarMesa"
+>>>>>>> 5058e77418362ead075eb8ed8600ab1900dd4937
                       }
                     },
                     {
                       "type": "named",
                       "data": {
+<<<<<<< HEAD
                         "name": "LevantarDoca"
+=======
+                        "name": "AlinharID2"
+>>>>>>> 5058e77418362ead075eb8ed8600ab1900dd4937
                       }
                     }
                   ]
@@ -266,6 +286,85 @@
                 "data": {
                   "name": "PontuarBraco"
                 }
+<<<<<<< HEAD
+=======
+              },
+              {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "GirarPara0"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "Recolher"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "PontuarPorBaixo6 - BLUE"
+          }
+        },
+        {
+          "type": "sequential",
+          "data": {
+            "commands": [
+              {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "LevantarMesa"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "AlinharID2"
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "PontuarBraco"
+                }
+              },
+              {
+                "type": "parallel",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "GirarPara0"
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "Recolher"
+                      }
+                    }
+                  ]
+                }
+>>>>>>> 5058e77418362ead075eb8ed8600ab1900dd4937
               }
             ]
           }

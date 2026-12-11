@@ -77,7 +77,7 @@
     },
     {
       "name": "LevantarMesa",
-      "waypointRelativePos": 2.7242524916943514,
+      "waypointRelativePos": 2.624584717607957,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
