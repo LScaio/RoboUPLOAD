@@ -8,72 +8,56 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 0.9446084286790672,
-        "y": 6.55
+        "x": 0.45,
+        "y": 6.3
       },
       "isLocked": true,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.2572918191602944,
-        "y": 6.55
+        "x": 0.45,
+        "y": 6.0
       },
       "prevControl": {
-        "x": 0.9507096431766554,
-        "y": 6.55
+        "x": 0.45,
+        "y": 6.25
       },
       "nextControl": {
-        "x": 1.5847421175213343,
-        "y": 6.55
+        "x": 0.45,
+        "y": 5.75
+      },
+      "isLocked": true,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.32272727272445,
+        "y": 4.852272727276553
+      },
+      "prevControl": {
+        "x": 1.2848851382949196,
+        "y": 4.886023690997838
+      },
+      "nextControl": {
+        "x": 3.3011363636335407,
+        "y": 4.820454545458371
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.3722222222213882,
-        "y": 5.670000000002483
+        "x": 3.9215909090909093,
+        "y": 4.852272727276553
       },
       "prevControl": {
-        "x": 2.008563455208724,
-        "y": 5.984866940254583
+        "x": 3.548634253274591,
+        "y": 4.940027234530969
       },
       "nextControl": {
-        "x": 2.831860894050931,
-        "y": 5.2720307074995825
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 3.7488888888888896,
-        "y": 4.861111111111111
-      },
-      "prevControl": {
-        "x": 3.11016553230626,
-        "y": 4.841394387768539
-      },
-      "nextControl": {
-        "x": 4.553960596988249,
-        "y": 4.885962834436925
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 4.511111111111111,
-        "y": 4.861111111111111
-      },
-      "prevControl": {
-        "x": 4.126825377578917,
-        "y": 4.881883312923661
-      },
-      "nextControl": {
-        "x": 4.798888888888889,
-        "y": 4.845555555555555
+        "x": 4.327272727272727,
+        "y": 4.756818181818182
       },
       "isLocked": false,
       "linkedName": null
@@ -84,23 +68,23 @@
         "y": 4.16
       },
       "prevControl": {
-        "x": 5.033732150739879,
+        "x": 5.028245097090216,
         "y": 4.16
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "PointPontuarID6"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],
   "constraintZones": [
     {
       "name": "Constraints Zone",
-      "minWaypointRelativePos": 3.255813953488374,
-      "maxWaypointRelativePos": 4.203599550056243,
+      "minWaypointRelativePos": 1.8717660292463443,
+      "maxWaypointRelativePos": 3.203599550056243,
       "constraints": {
         "maxVelocity": 1.0,
-        "maxAcceleration": 1.5,
+        "maxAcceleration": 1.0,
         "maxAngularVelocity": 540.0,
         "maxAngularAcceleration": 720.0,
         "nominalVoltage": 12.0,
@@ -123,7 +107,7 @@
     },
     {
       "name": "LevantarMesa",
-      "waypointRelativePos": 4.3410852713178265,
+      "waypointRelativePos": 3.612208258527825,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
@@ -149,7 +133,7 @@
   "folder": "PontuarPorBaixo - RED",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -33.90579595186593
+    "rotation": 0.0
   },
-  "useDefaultConstraints": false
+  "useDefaultConstraints": true
 }

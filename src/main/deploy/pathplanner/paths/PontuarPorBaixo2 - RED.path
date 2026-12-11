@@ -8,40 +8,40 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.122439048495285,
-        "y": 4.389738298796993
-      },
-      "isLocked": true,
-      "linkedName": "StartPointID6"
-    },
-    {
-      "anchor": {
-        "x": 3.655555555555556,
-        "y": 4.55
-      },
-      "prevControl": {
-        "x": 4.203716546895083,
-        "y": 4.941629170429866
-      },
-      "nextControl": {
-        "x": 3.0164625994052003,
-        "y": 4.0934052254737905
+        "x": 4.9,
+        "y": 4.16
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.655555555555556,
-        "y": 3.64
+        "x": 3.1579545454545457,
+        "y": 4.16
       },
       "prevControl": {
-        "x": 3.4323789587057703,
-        "y": 3.752659693850766
+        "x": 4.128409090909091,
+        "y": 4.152272727272727
       },
       "nextControl": {
-        "x": 4.069686210621352,
-        "y": 3.43094657113473
+        "x": 2.1875,
+        "y": 4.167727272727273
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.0147727272727276,
+        "y": 3.3090909090909086
+      },
+      "prevControl": {
+        "x": 2.4579545454545455,
+        "y": 3.4761363636363636
+      },
+      "nextControl": {
+        "x": 3.585792371018111,
+        "y": 3.1377850159672933
       },
       "isLocked": false,
       "linkedName": null
@@ -49,15 +49,15 @@
     {
       "anchor": {
         "x": 5.8,
-        "y": 4.16
+        "y": 3.5
       },
       "prevControl": {
-        "x": 5.044896706104175,
-        "y": 3.865136161438402
+        "x": 5.036363636363635,
+        "y": 3.5
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "PointPontuarID6"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],
@@ -77,7 +77,7 @@
     },
     {
       "name": "LevantarMesa",
-      "waypointRelativePos": 2.504983388704316,
+      "waypointRelativePos": 2.752244165170555,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",

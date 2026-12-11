@@ -82,8 +82,8 @@
   "eventMarkers": [
     {
       "name": "Intake",
-      "waypointRelativePos": 2.8571428571428643,
-      "endWaypointRelativePos": 4.230343300110776,
+      "waypointRelativePos": 1.8959025470653372,
+      "endWaypointRelativePos": 3.083056478405316,
       "command": {
         "type": "named",
         "data": {
