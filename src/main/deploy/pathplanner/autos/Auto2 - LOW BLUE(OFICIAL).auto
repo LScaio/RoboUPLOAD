@@ -21,13 +21,13 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "LevantarMesa"
+                        "name": "LevantarDoca"
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "AlinharID3"
+                        "name": "AlinharDoca"
                       }
                     }
                   ]
@@ -49,7 +49,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "GirarPara0"
+                  "name": "GirarPara90"
                 }
               },
               {
@@ -78,13 +78,13 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "LevantarMesa"
+                        "name": "LevantarDoca"
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "AlinharID3"
+                        "name": "AlinharDoca"
                       }
                     }
                   ]
@@ -106,7 +106,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "GirarPara0"
+                  "name": "GirarPara90"
                 }
               },
               {
@@ -135,13 +135,13 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "LevantarMesa"
+                        "name": "LevantarDoca"
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "AlinharID3"
+                        "name": "AlinharDoca"
                       }
                     }
                   ]
@@ -163,7 +163,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "GirarPara0"
+                  "name": "GirarPara90"
                 }
               },
               {
@@ -192,13 +192,13 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "LevantarMesa"
+                        "name": "AlinharDoca"
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "AlinharID2"
+                        "name": "LevantarDoca"
                       }
                     }
                   ]
@@ -217,7 +217,7 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "GirarPara-90"
+                        "name": "GirarPara0"
                       }
                     },
                     {
@@ -249,13 +249,13 @@
                     {
                       "type": "named",
                       "data": {
-                        "name": "LevantarMesa"
+                        "name": "AlinharDoca"
                       }
                     },
                     {
                       "type": "named",
                       "data": {
-                        "name": "AlinharID2"
+                        "name": "LevantarDoca"
                       }
                     }
                   ]
@@ -265,82 +265,6 @@
                 "type": "named",
                 "data": {
                   "name": "PontuarBraco"
-                }
-              },
-              {
-                "type": "parallel",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "GirarPara0"
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "Recolher"
-                      }
-                    }
-                  ]
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "PontuarPorBaixo6 - BLUE"
-          }
-        },
-        {
-          "type": "sequential",
-          "data": {
-            "commands": [
-              {
-                "type": "parallel",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "LevantarMesa"
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "AlinharID2"
-                      }
-                    }
-                  ]
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "PontuarBraco"
-                }
-              },
-              {
-                "type": "parallel",
-                "data": {
-                  "commands": [
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "GirarPara0"
-                      }
-                    },
-                    {
-                      "type": "named",
-                      "data": {
-                        "name": "Recolher"
-                      }
-                    }
-                  ]
                 }
               }
             ]

@@ -60,7 +60,7 @@ public class DriveIOSim implements DriveIO {
       offsetRight += sim.getRightPositionMeters();
       sim.setState(VecBuilder.fill(
         permitida.getX(), permitida.getY(), permitida.getRotation().getRadians(),
-        0.0, 0.0, 0.0, 0.0));
+        sim.getLeftVelocityMetersPerSecond(), sim.getRightVelocityMetersPerSecond(), 0.0, 0.0));
       }
       poseRealPub.set(sim.getPose());
       

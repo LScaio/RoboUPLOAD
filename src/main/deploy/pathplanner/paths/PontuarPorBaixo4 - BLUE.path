@@ -3,61 +3,61 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.1,
-        "y": 4.15
+        "x": 2.35,
+        "y": 1.06
       },
       "prevControl": null,
       "nextControl": {
-        "x": 1.340767873481754,
-        "y": 4.217311448499301
-      },
-      "isLocked": false,
-      "linkedName": "StartPointID3"
-    },
-    {
-      "anchor": {
-        "x": 2.9244444444473054,
-        "y": 4.15
-      },
-      "prevControl": {
-        "x": 2.3366340969734063,
-        "y": 4.256564643792385
-      },
-      "nextControl": {
-        "x": 3.1704347199169733,
-        "y": 4.10540421124863
+        "x": 2.332413538519242,
+        "y": 1.3093806655949611
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 4.588888888891751,
-        "y": 3.5
+        "x": 4.573863636363637,
+        "y": 2.2988636363636363
       },
       "prevControl": {
-        "x": 4.76441066574302,
-        "y": 3.9327868355500497
+        "x": 4.574183060124481,
+        "y": 2.0488638404267974
       },
       "nextControl": {
-        "x": 4.253100907403855,
-        "y": 2.6720422358359053
+        "x": 4.573544212602792,
+        "y": 2.5488634323004753
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.2,
-        "y": 3.5
+        "x": 3.5397727272727275,
+        "y": 3.6034090909090906
       },
       "prevControl": {
-        "x": 1.7765048763128413,
-        "y": 3.367051189150683
+        "x": 4.283940343872142,
+        "y": 3.7021894798497272
+      },
+      "nextControl": {
+        "x": 2.9736599288025545,
+        "y": 3.528263597918285
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.85,
+        "y": 1.4
+      },
+      "prevControl": {
+        "x": 1.8693181818181819,
+        "y": 2.3545454545454545
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "EndPointID2"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],
@@ -76,13 +76,13 @@
       }
     },
     {
-      "name": "LevantarMesa",
-      "waypointRelativePos": 2.6644518272425244,
+      "name": "LevantarDoca",
+      "waypointRelativePos": 2.850498338870432,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
         "data": {
-          "name": "LevantarMesa"
+          "name": "LevantarDoca"
         }
       }
     }

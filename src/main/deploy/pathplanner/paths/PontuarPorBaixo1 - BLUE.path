@@ -8,7 +8,7 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.3,
+        "x": 6.238802945553046,
         "y": 6.55
       },
       "isLocked": false,
@@ -16,104 +16,74 @@
     },
     {
       "anchor": {
-        "x": 5.9,
+        "x": 5.7,
         "y": 6.55
       },
       "prevControl": {
-        "x": 6.218278389396027,
-        "y": 6.55
+        "x": 6.015125714608949,
+        "y": 6.5598658142685675
       },
       "nextControl": {
-        "x": 5.3137955732371465,
-        "y": 6.55
+        "x": 5.082954545454757,
+        "y": 6.530681818183699
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 4.254503538509286,
-        "y": 5.439849505080129
+        "x": 3.651136363636575,
+        "y": 5.098863636365517
       },
       "prevControl": {
-        "x": 4.702576953203271,
-        "y": 5.935836617126432
+        "x": 4.017045454545881,
+        "y": 5.393181818185581
       },
       "nextControl": {
-        "x": 3.9917344800948085,
-        "y": 5.14898184334409
+        "x": 3.0391239537954697,
+        "y": 4.606592784968723
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.5634488967558973,
-        "y": 4.977288736809717
+        "x": 2.69659090909112,
+        "y": 3.6909090909109716
       },
       "prevControl": {
-        "x": 3.8087238296763064,
-        "y": 5.033941328129727
+        "x": 2.803621324441957,
+        "y": 4.081570106941526
       },
       "nextControl": {
-        "x": 3.275948934715048,
-        "y": 4.910883182601272
+        "x": 2.537500000000211,
+        "y": 3.1102272727291536
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 2.6133333333328683,
-        "y": 4.876666666665125
+        "x": 2.35,
+        "y": 1.4
       },
       "prevControl": {
-        "x": 2.8568601558248004,
-        "y": 4.933188226507216
-      },
-      "nextControl": {
-        "x": 2.164337594936623,
-        "y": 4.772456628374792
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 1.2,
-        "y": 4.15
-      },
-      "prevControl": {
-        "x": 1.75596761804375,
-        "y": 4.474427935047931
+        "x": 2.3863636363638476,
+        "y": 1.9806818181836991
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "EndPointID3"
+      "linkedName": "EndPointDoca"
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [
-    {
-      "name": "Constraints Zone",
-      "minWaypointRelativePos": 3.66555924695461,
-      "maxWaypointRelativePos": 4.163898117386504,
-      "constraints": {
-        "maxVelocity": 1.0,
-        "maxAcceleration": 1.5,
-        "maxAngularVelocity": 540.0,
-        "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    }
-  ],
+  "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [
     {
       "name": "Intake",
-      "waypointRelativePos": 2.8571428571428643,
-      "endWaypointRelativePos": 4.230343300110776,
+      "waypointRelativePos": 1.8959025470653372,
+      "endWaypointRelativePos": 3.083056478405316,
       "command": {
         "type": "named",
         "data": {
@@ -122,13 +92,13 @@
       }
     },
     {
-      "name": "LevantarMesa",
-      "waypointRelativePos": 4.296788482834991,
+      "name": "LevantarDoca",
+      "waypointRelativePos": 3.2459605026930003,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
         "data": {
-          "name": "LevantarMesa"
+          "name": "LevantarDoca"
         }
       }
     }
