@@ -3,57 +3,57 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.075,
-        "y": 2.84
-      },
-      "prevControl": null,
-      "nextControl": {
-        "x": 1.075,
-        "y": 3.094863539326243
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 1.075,
-        "y": 3.5
-      },
-      "prevControl": {
-        "x": 1.075,
-        "y": 3.25
-      },
-      "nextControl": {
-        "x": 1.075,
-        "y": 3.75
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
-        "x": 2.691111111115244,
-        "y": 4.363333333330548
-      },
-      "prevControl": {
-        "x": 1.750365501812201,
-        "y": 4.448303904493404
-      },
-      "nextControl": {
-        "x": 3.8966666666708,
-        "y": 4.254444444441659
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
         "x": 2.35,
         "y": 1.2
       },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.332413538519242,
+        "y": 1.449380665594961
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 4.573863636363637,
+        "y": 2.2988636363636363
+      },
       "prevControl": {
-        "x": 2.35,
-        "y": 2.3990145130352416
+        "x": 4.574183060124481,
+        "y": 2.0488638404267974
+      },
+      "nextControl": {
+        "x": 4.573544212602792,
+        "y": 2.5488634323004753
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.5397727272727275,
+        "y": 3.6034090909090906
+      },
+      "prevControl": {
+        "x": 4.283940343872142,
+        "y": 3.7021894798497272
+      },
+      "nextControl": {
+        "x": 2.9736599288025545,
+        "y": 3.528263597918285
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.85,
+        "y": 1.4
+      },
+      "prevControl": {
+        "x": 1.8693181818181819,
+        "y": 2.3545454545454545
       },
       "nextControl": null,
       "isLocked": false,

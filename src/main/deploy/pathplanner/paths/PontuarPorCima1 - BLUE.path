@@ -24,7 +24,7 @@
         "y": 6.55
       },
       "nextControl": {
-        "x": 5.8500000000000005,
+        "x": 5.85,
         "y": 6.55
       },
       "isLocked": false,
@@ -32,44 +32,44 @@
     },
     {
       "anchor": {
-        "x": 5.234234234234235,
-        "y": 2.0810810810810807
-      },
-      "prevControl": {
-        "x": 5.873169538959154,
-        "y": 2.0889691712628697
-      },
-      "nextControl": {
-        "x": 3.318693693693694,
-        "y": 2.057432432432432
-      },
-      "isLocked": false,
-      "linkedName": null
-    },
-    {
-      "anchor": {
         "x": 2.753333333333334,
-        "y": 2.2555555555555546
+        "y": 5.321590909090909
       },
       "prevControl": {
-        "x": 3.1746367345063695,
-        "y": 1.9795017845916423
+        "x": 3.1132759408843,
+        "y": 5.849551006882454
       },
       "nextControl": {
-        "x": 2.2544483985765127,
-        "y": 2.5824436536180304
+        "x": 2.465909090909091,
+        "y": 4.9
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.45,
-        "y": 2.84
+        "x": 2.4579545454545455,
+        "y": 3.213636363636364
       },
       "prevControl": {
-        "x": 2.0653194785054314,
-        "y": 2.84
+        "x": 2.4759319637137236,
+        "y": 3.71700407489335
+      },
+      "nextControl": {
+        "x": 2.434090909090909,
+        "y": 2.5454545454545454
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 2.3545454545454545,
+        "y": 1.3125
+      },
+      "prevControl": {
+        "x": 2.4102272727272727,
+        "y": 2.08409090909091
       },
       "nextControl": null,
       "isLocked": false,
@@ -77,53 +77,13 @@
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [
-    {
-      "name": "PrimeiraReta",
-      "minWaypointRelativePos": 0.0,
-      "maxWaypointRelativePos": 2.0099667774086374,
-      "constraints": {
-        "maxVelocity": 2.0,
-        "maxAcceleration": 2.5,
-        "maxAngularVelocity": 520.0,
-        "maxAngularAcceleration": 740.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    },
-    {
-      "name": "PegarBlocos",
-      "minWaypointRelativePos": 1.95,
-      "maxWaypointRelativePos": 2.67,
-      "constraints": {
-        "maxVelocity": 1.0,
-        "maxAcceleration": 0.75,
-        "maxAngularVelocity": 540.0,
-        "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    },
-    {
-      "name": "CurvaAlinhar",
-      "minWaypointRelativePos": 0,
-      "maxWaypointRelativePos": 0,
-      "constraints": {
-        "maxVelocity": 2.0,
-        "maxAcceleration": 2.5,
-        "maxAngularVelocity": 400.0,
-        "maxAngularAcceleration": 450.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    }
-  ],
+  "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [
     {
       "name": "Intake",
       "waypointRelativePos": 2.0393700787401574,
-      "endWaypointRelativePos": 2.746400885935771,
+      "endWaypointRelativePos": 3.1023339317773795,
       "command": {
         "type": "named",
         "data": {
@@ -138,7 +98,7 @@
       "command": {
         "type": "named",
         "data": {
-          "name": "LevantarMesa"
+          "name": "LevantarDoca"
         }
       }
     }

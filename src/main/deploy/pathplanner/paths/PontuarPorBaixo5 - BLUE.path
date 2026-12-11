@@ -3,25 +3,41 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 2.35,
-        "y": 1.05
+        "x": 1.85,
+        "y": 1.2
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.341111111107914,
-        "y": 1.5866666666641764
+        "x": 1.498113616485456,
+        "y": 1.3492960639690463
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.647777777774581,
-        "y": 1.1588888888863993
+        "x": 4.446590909088584,
+        "y": 1.988636363634235
       },
       "prevControl": {
-        "x": 3.6322222222190264,
-        "y": 2.5666666666641778
+        "x": 4.537482279502868,
+        "y": 1.3569413392549574
+      },
+      "nextControl": {
+        "x": 4.287499999997675,
+        "y": 3.0943181818160532
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 1.85,
+        "y": 1.4
+      },
+      "prevControl": {
+        "x": 2.1477272727249477,
+        "y": 2.2193181818160532
       },
       "nextControl": null,
       "isLocked": false,
@@ -56,7 +72,7 @@
     "velocity": 0,
     "rotation": 0.0
   },
-  "reversed": true,
+  "reversed": false,
   "folder": "PontuarPorBaixo - BLUE",
   "idealStartingState": {
     "velocity": 0,

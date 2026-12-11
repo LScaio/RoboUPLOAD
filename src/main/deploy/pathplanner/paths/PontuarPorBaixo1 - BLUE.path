@@ -8,90 +8,76 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.55,
-        "y": 6.3
+        "x": 6.238802945553046,
+        "y": 6.55
       },
       "isLocked": false,
       "linkedName": "StartPoint"
     },
     {
       "anchor": {
-        "x": 6.55,
-        "y": 6.05
+        "x": 5.7,
+        "y": 6.55
       },
       "prevControl": {
-        "x": 6.55,
-        "y": 6.388283391287815
+        "x": 6.015125714608949,
+        "y": 6.5598658142685675
       },
       "nextControl": {
-        "x": 6.55,
-        "y": 5.711716608712185
+        "x": 5.082954545454757,
+        "y": 6.530681818183699
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 4.892222222218169,
-        "y": 4.876666666663883
+        "x": 3.651136363636575,
+        "y": 5.098863636365517
       },
       "prevControl": {
-        "x": 5.506666666670022,
-        "y": 4.876666666664536
+        "x": 4.017045454545881,
+        "y": 5.393181818185581
       },
       "nextControl": {
-        "x": 4.043161012250592,
-        "y": 4.876666666662981
+        "x": 3.0391239537954697,
+        "y": 4.606592784968723
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 3.165555555551501,
-        "y": 4.845555555552773
+        "x": 2.69659090909112,
+        "y": 3.6909090909109716
       },
       "prevControl": {
-        "x": 3.6402549406078113,
-        "y": 4.845555555552773
+        "x": 2.803621324441957,
+        "y": 4.081570106941526
       },
       "nextControl": {
-        "x": 2.690856170495191,
-        "y": 4.845555555552773
+        "x": 2.537500000000211,
+        "y": 3.1102272727291536
       },
       "isLocked": false,
       "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.2,
-        "y": 4.15
+        "x": 2.35,
+        "y": 1.4
       },
       "prevControl": {
-        "x": 1.8671146642884136,
-        "y": 4.15
+        "x": 2.3863636363638476,
+        "y": 1.9806818181836991
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "EndPointDoca"
     }
   ],
   "rotationTargets": [],
-  "constraintZones": [
-    {
-      "name": "Constraints Zone",
-      "minWaypointRelativePos": 2.055370985603543,
-      "maxWaypointRelativePos": 2.9944629014396447,
-      "constraints": {
-        "maxVelocity": 1.0,
-        "maxAcceleration": 1.0,
-        "maxAngularVelocity": 540.0,
-        "maxAngularAcceleration": 720.0,
-        "nominalVoltage": 12.0,
-        "unlimited": false
-      }
-    }
-  ],
+  "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [
     {
@@ -106,13 +92,13 @@
       }
     },
     {
-      "name": "LevantarMesa",
-      "waypointRelativePos": 3.4950166112956778,
+      "name": "LevantarDoca",
+      "waypointRelativePos": 3.2459605026930003,
       "endWaypointRelativePos": null,
       "command": {
         "type": "named",
         "data": {
-          "name": "LevantarMesa"
+          "name": "LevantarDoca"
         }
       }
     }
