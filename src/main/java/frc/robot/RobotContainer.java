@@ -166,8 +166,7 @@ public class RobotContainer {
     double braco = arm.getPositionMeters() - ArmConstants.POSITION_OFFSET_METERS;       
     Logger.recordOutput("Robo/Componentes", new Pose3d[] {
         new Pose3d(0, 0, h / ElevatorConstants.STAGE_MULTIPLIER, new Rotation3d()),        
-        new Pose3d(0, 0, h, new Rotation3d()),                                             
-        new Pose3d(braco * ArmConstants.MIDDLE_STAGE_FRACTION, 0, h, new Rotation3d()),    
+        new Pose3d(0, 0, h, new Rotation3d()),                                                 
         new Pose3d(braco, 0, h, new Rotation3d()),
         poseIntake(h,braco)                                       
     });

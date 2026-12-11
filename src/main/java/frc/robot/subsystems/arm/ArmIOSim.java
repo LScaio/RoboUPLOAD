@@ -11,7 +11,7 @@ public class ArmIOSim implements ArmIO{
     DCMotor.getNEO(1),
     ArmConstants.REDUCTION / ArmConstants.STAGE_MULTIPLIER,
     ArmConstants.ARM_MASS_KG,
-    ArmConstants.SPOOL_RADIUS_METERS,
+    ArmConstants.LEAD_RADIUS_METERS,
     ArmConstants.MIN_DISTANCE_METERS,
     ArmConstants.MAX_DISTANCE_METERS,
     false,

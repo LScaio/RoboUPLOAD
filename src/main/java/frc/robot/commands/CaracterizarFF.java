@@ -9,15 +9,9 @@ import frc.robot.subsystems.drive.Drive;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Mede kS e kV da tração. Adaptado de DriveCommands.feedforwardCharacterization, do template de
- * tank do AdvantageKit (FRC 6328, licença BSD).
- *
- * <p>Como usar: segure o botão; a tensão sobe devagar. Solte ANTES da parede. Os valores aparecem
- * no console do Driver Station e no dashboard.
- */
+
 public final class CaracterizarFF {
-  /** Quanto a tensão sobe por segundo. A 6328 usa 0.1; numa sala pequena, 0.3 a 0.5. */
+  
   private static final double TAXA_VOLTS_POR_SEGUNDO = 0.3;
 
   private CaracterizarFF() {}
@@ -28,7 +22,7 @@ public final class CaracterizarFF {
     Timer timer = new Timer();
 
     return Commands.sequence(
-            // 1) Zera tudo
+            
             Commands.runOnce(
                 () -> {
                   velocidades.clear();
@@ -36,7 +30,7 @@ public final class CaracterizarFF {
                   timer.restart();
                 }),
 
-            // 2) Sobe a tensão devagar e guarda (velocidade, tensão) a cada 20 ms
+            
             Commands.run(
                     () -> {
                       double volts = timer.get() * TAXA_VOLTS_POR_SEGUNDO;
@@ -46,7 +40,7 @@ public final class CaracterizarFF {
                     },
                     tracao)
 
-                // 3) Quando parar: para o robô, calcula a reta e mostra kS e kV
+                
                 .finallyDo(
                     () -> {
                       tracao.setVolts(0, 0);
